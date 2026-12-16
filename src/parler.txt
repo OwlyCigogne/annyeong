@@ -1,0 +1,529 @@
+# Bonjour, merci, pardon|안녕|les mots de tous les jours
+= Dire bonjour
+> Le même mot sert le matin, l’après-midi et le soir. On incline un peu la tête en le disant.
+w 안녕하세요|bonjour|Mot à mot : « êtes-vous en paix ? ». On répond par le même mot.
+w 안녕|salut|Seulement entre amis ou à un enfant. Sert aussi à dire « salut » en partant.
+q Tu entres dans un magasin. Tu dis…|안녕하세요;안녕|안녕 est trop familier pour une personne que tu ne connais pas.
+= Deux façons de dire au revoir
+> Tout dépend de <b>qui part</b>. À la personne qui s’en va, on souhaite « va en paix ». À celle qui reste, « reste en paix ».
++ L’autre part → 안녕히 가세요   L’autre reste → 안녕히 계세요
+w 안녕히 가세요|au revoir (à qui part)
+w 안녕히 계세요|au revoir (à qui reste)
+? 가 veut dire « aller ». Tu entends 가 ? La personne s’en va.
+q Tu sors d’un café. La serveuse reste. Tu lui dis…|안녕히 계세요;안녕히 가세요|Elle reste : 계세요. Elle, elle te répondra 안녕히 가세요.
+= Merci et pardon
+w 감사합니다|merci (très poli)
+w 고마워요|merci (poli, plus doux)
+w 죄송합니다|pardon (très poli)
+w 미안해요|désolée, désolé
+w 괜찮아요|ça va, ce n’est pas grave|Sert aussi à refuser gentiment : « non merci, ça ira ».
+q Quelqu’un te bouscule et dit 죄송합니다. Tu réponds…|괜찮아요;감사합니다;안녕|« Ce n’est pas grave. »
+= Oui et non
+w 네|oui|Veut aussi dire « je t’écoute » au téléphone ou dans une conversation.
+w 아니요|non
+p 네 , 괜찮아요 .|Oui, ça va.
+p 아니요 , 괜찮아요 .|Non merci, ça ira.
+# Je suis…|저|se présenter
+= Le verbe va à la fin
+> En français : « je <b>suis</b> Anna ». En coréen : « moi, Anna <b>suis</b> ». Le verbe est toujours le dernier mot.
++ 저는 + nom + 이에요 / 예요
+* 저·는 안나·예요 .|Je suis Anna.
+* 저·는 학생·이에요 .|Je suis étudiante.
+w 저|je, moi (poli)
+w 학생|étudiante, étudiant
+w 회사원|employée, employé de bureau
+w 프랑스|France
+w 이름|nom, prénom
+? Le coréen ne change pas selon le genre : 학생 vaut pour une étudiante et pour un étudiant.
+= 이에요 ou 예요 ?
+> C’est le même verbe « être ». On choisit selon la dernière lettre du mot juste avant.
++ consonne en bas → 이에요   voyelle → 예요
+* 프랑스 사람·이에요 .|Je suis française.
+* 의사·예요 .|Elle est médecin.
+? Ce verbe ne change jamais selon la personne : je suis, tu es, elle est, c’est toujours pareil.
+x 저·는 의사·이에요 .|저·는 의사·예요 .|의사 finit par une voyelle : on met 예요.|Je suis médecin.
+q 학생…|이에요;예요|학생 finit par la consonne ㅇ : 이에요.
+= 는 ou 은 : « quant à… »
+> Cette petite syllabe se colle au mot dont on parle. Elle n’a pas d’équivalent en français : c’est comme dire « moi, … ».
++ voyelle → 는   consonne → 은
+* 제 이름·은 안나·예요 .|Je m’appelle Anna.
+* 민수 씨·는 한국 사람·이에요 .|Minsu est coréen.
+w 제|mon, ma, mes (poli)
+w 씨|après un prénom, par politesse|On dit 민수 씨, jamais seulement 민수 à quelqu’un qu’on connaît peu.
+w 선생님|professeure, professeur
+x 제 이름·는 안나·예요 .|제 이름·은 안나·예요 .|이름 finit par une consonne : on met 은.|Je m’appelle Anna.
+= Poser la question
+> Rien ne change, sauf la voix : elle monte à la fin.
+* 민수 씨·는 학생·이에요 ?|Minsu est étudiant ?
+w 만나서 반가워요|ravie, ravi de te rencontrer
+p 저·는 프랑스 사람·이에요 .|Je suis française.
+p 유나 씨·는 회사원·이에요 .|Yuna est employée de bureau.
+p 유나 씨·는 의사·예요 ?|Yuna est médecin ?
+p 제 이름·은 유나·예요 .|Je m’appelle Yuna.
+# Poli ou familier ?|요|choisir le bon ton
+= Trois façons de dire la même chose
+> En coréen, la fin du verbe montre ta relation avec la personne. Le sens ne change pas.
++ 고마워 (ami)   고마워요 (poli)   감사합니다 (très poli)
+? La règle la plus utile : tu ne sais pas laquelle choisir ? Prends la forme en <b>요</b>. Elle est polie et naturelle presque partout.
+w 고마워|merci (entre amis)
+q Tu remercies une vendeuse. Laquelle est à éviter ?|고마워;고마워요;감사합니다|Sans 요, c’est réservé aux amis et aux enfants.
+= 저 ou 나, 예요 ou 야
+> Entre amis proches, « je » devient 나 et le verbe perd son 요.
++ 저는 안나예요 → 나는 안나야
+* 저·는 안나·예요 .|Je suis Anna. (poli)
+* 나·는 안나·야 .|Je suis Anna. (entre amis)
+w 나|je, moi (entre amis)
+w 너|tu, toi (entre amis)
+w 친구|amie, ami
+? Dans les séries, quand deux personnages passent de 요 à la forme familière, leur relation vient de changer !
+= Le piège du « vous »
+> Le mot 당신 (« vous » dans les dictionnaires) sonne souvent froid ou agressif. On dit plutôt le <b>prénom + 씨</b>, ou le titre de la personne, même en lui parlant.
+* 민수 씨·는 학생·이에요 ?|Minsu, vous êtes étudiant ?
+q Tu veux demander à Yuna, ta collègue, si elle est coréenne. Tu dis…|유나 씨는 한국 사람이에요?;당신은 한국 사람이에요?;너는 한국 사람이야?|On utilise son prénom avec 씨, même en lui parlant.
+= La forme en 니다
+> On l’entend dans les annonces, aux informations, dans les discours : c’est la forme la plus officielle. 이에요 devient <b>입니다</b>.
+* 저·는 안나·입니다 .|Je suis Anna. (officiel)
+w 진짜|vraiment, pour de vrai
+w 진짜요?|c’est vrai ? (poli)
+p 저·는 학생·입니다 .|Je suis étudiante. (officiel)
+p 나·는 학생·이야 .|Je suis étudiante. (entre amis)
+p 유나·는 제 친구·예요 .|Yuna est mon amie.
+# Qu’est-ce que c’est ?|뭐|ceci, cela, qui, quoi
+= Ceci, cela, là-bas
+> Le coréen compte trois distances. <b>이</b> : près de moi. <b>그</b> : près de toi. <b>저</b> : loin de nous deux.
+w 이거|ceci (près de moi)
+w 그거|cela (près de toi)
+w 저거|cela là-bas (loin de nous)
+q Ton amie tient un sac. Tu en parles en disant…|그거;이거;저거|Près d’elle, donc 그거.
+= Quoi ? Qui ?
+> Le mot de la question prend la place de la réponse. L’ordre ne change pas.
++ 이거 + 뭐 + 예요 ?   이거 + 책 + 이에요 .
+* 이거 뭐·예요 ?|Qu’est-ce que c’est ?
+* 이거·는 책·이에요 .|C’est un livre.
+w 누구|qui
+w 핸드폰|téléphone portable|De l’anglais « hand phone » : « téléphone à main ».
+x 뭐·예요 이거·는 책 ?|이거 뭐·예요 ?|Le verbe reste à la fin, et 뭐 se place juste devant.|Qu’est-ce que c’est ?
+= Ce n’est pas…
+> Pour « ne pas être », il y a un verbe à part : <b>아니에요</b>. Le mot d’avant prend 이 ou 가.
++ consonne + 이 아니에요   voyelle + 가 아니에요
+* 저·는 학생·이 아니에요 .|Je ne suis pas étudiante.
+* 이거·는 커피·가 아니에요 .|Ce n’est pas du café.
+w 아니에요|ce n’est pas ; mais non !
+x 저·는 의사·이 아니에요 .|저·는 의사·가 아니에요 .|의사 finit par une voyelle : on met 가.|Je ne suis pas médecin.
+p 그거·는 제 가방·이에요 .|C’est mon sac.
+p 저거 뭐·예요 ?|C’est quoi, là-bas ?
+p 누구·예요 ?|Qui est-ce ?
+p 이거·는 물·이 아니에요 .|Ce n’est pas de l’eau.
+p 이거·는 제 핸드폰·이 아니에요 .|Ce n’est pas mon téléphone.
+# Il y a, j’ai|있|있어요, 없어요, où ?
+= Un seul verbe pour « avoir » et « il y a »
+> <b>있어요</b> veut dire « il y a » et « j’ai ». Le contraire est un autre verbe : <b>없어요</b>.
++ chose + 이 / 가 + 있어요
+* 고양이·가 있어요 .|J’ai un chat. / Il y a un chat.
+* 시간·이 없어요 .|Je n’ai pas le temps.
+w 있어요|il y a ; avoir
+w 없어요|il n’y a pas ; ne pas avoir
+w 고양이|chat
+w 시간|temps (les heures)
+w 돈|argent
+? 이 / 가 marque ce qui existe ou ce qui fait l’action : 이 après une consonne, 가 après une voyelle.
+x 저·는 돈·이 안 있어요 .|저·는 돈·이 없어요 .|« Ne pas avoir » se dit 없어요, en un seul mot.|Je n’ai pas d’argent.
+= Demander si un magasin a quelque chose
+* 물 있어요 ?|Vous avez de l’eau ?
+? À l’oral, on laisse souvent tomber 이 / 가. C’est normal et poli.
+q Le vendeur répond 없어요. Cela veut dire…|il n’y en a pas;il y en a;c’est cher|없어요 : il n’y en a pas.
+= Où est-ce ?
+> Le lieu prend <b>에</b>, qui veut dire « à, dans ». Il se colle juste après.
++ chose + 이 / 가 + lieu + 에 + 있어요
+* 화장실·이 어디·에 있어요 ?|Où sont les toilettes ?
+* 화장실·은 저기·에 있어요 .|Les toilettes sont là-bas.
+w 어디|où
+w 저기|là-bas
+w 거기|là (près de toi)
+x 화장실·이 에 어디 있어요 ?|화장실·이 어디·에 있어요 ?|에 se colle après le lieu, pas avant.|Où sont les toilettes ?
+p 친구·가 집·에 있어요 .|Mon ami est à la maison.
+p 커피 있어요 ?|Vous avez du café ?
+p 돈·이 없어요 .|Je n’ai pas d’argent.
+p 지하철역·이 어디·에 있어요 ?|Où est la station de métro ?
+p 고양이·가 방·에 있어요 .|Le chat est dans la chambre.
+w 지하철역|station de métro||지하철력
+# Les verbes en 요|해|faire, aller, manger
+= Comment marche un verbe
+> Dans le dictionnaire, tous les verbes finissent par <b>다</b> : 가다, aller. On enlève 다, il reste le <b>radical</b>, puis on ajoute la fin.
++ radical avec ㅏ ou ㅗ → 아요   les autres → 어요   하 → 해요
+w 먹어요|manger|Dictionnaire : 먹다. Radical 먹 → 먹어요.
+w 자요|dormir|Dictionnaire : 자다. 자 + 아요 se fond en 자요.
+w 해요|faire|Dictionnaire : 하다. C’est le verbe le plus utile du coréen.
+w 봐요|regarder, voir|Dictionnaire : 보다. 보 + 아요 se fond en 봐요.
+w 마셔요|boire|Dictionnaire : 마시다. 마시 + 어요 se fond en 마셔요.
+q 먹다 (manger) devient…|먹어요;먹아요;먹해요|Le radical 먹 a un ㅓ, pas un ㅏ ni un ㅗ : 어요.
+? Une seule forme pour je, tu, elle, nous : 먹어요 ne change jamais. On comprend grâce à la situation.
+= 하다, la machine à verbes
+> Un nom + 하다, et tu as un verbe !
++ 공부 (études) + 해요 = 공부해요 (étudier)
+w 공부해요|étudier
+w 일해요|travailler
+w 좋아해요|aimer (quelque chose, quelqu’un)
+* 저·는 공부해요 .|J’étudie.
+* 지금 뭐 해요 ?|Tu fais quoi, là ?
+w 지금|maintenant
+= Aller et venir
+w 가요|aller
+w 와요|venir|Dictionnaire : 오다. 오 + 아요 se fond en 와요.
+w 같이|ensemble|On dit [가치] : devant 이, ㅌ devient ㅊ.
+* 저·는 집·에 가요 .|Je rentre à la maison.
+* 같이 가요 !|Allons-y ensemble !
+? La même forme sert aussi à proposer : 같이 가요 ! se dit avec entrain.
+p 유나 씨·가 와요 .|Yuna arrive.
+p 민수 씨·는 지금 일해요 .|Minsu travaille en ce moment.
+p 친구·가 지금 자요 .|Mon amie dort en ce moment.
+p 같이 공부해요 !|Étudions ensemble !
+p 학생·이 집·에 가요 .|L’étudiant rentre à la maison.
+# Ce que je fais|를|l’objet avec 을 / 를
+= Marquer l’objet
+> En français, c’est la place qui montre ce qu’on mange. En coréen, c’est une petite syllabe collée au mot : <b>을</b> ou <b>를</b>.
++ consonne → 을   voyelle → 를
+* 밥·을 먹어요 .|Je mange (du riz, un repas).
+* 커피·를 마셔요 .|Je bois du café.
+w 영화|film
+w 드라마|série, drama
+x 커피·을 마셔요 .|커피·를 마셔요 .|커피 finit par une voyelle : on met 를.|Je bois du café.
+q 책…|을;를|책 finit par une consonne : 책을.
+= L’ordre : qui, quoi, action
++ 저는 + 커피를 + 좋아해요
+* 저·는 커피·를 좋아해요 .|J’aime le café.
+* 유나 씨·는 음악·을 들어요 .|Yuna écoute de la musique.
+w 들어요|écouter|Dictionnaire : 듣다. Verbe irrégulier : le ㄷ devient ㄹ.
+w 읽어요|lire|Dictionnaire : 읽다.
+w 배워요|apprendre|Dictionnaire : 배우다.
+w 사요|acheter|Attention à l’oreille : 사요 (acheter), 싸요 (pas cher).
+x 저·는 좋아해요 커피·를 .|저·는 커피·를 좋아해요 .|Le verbe va toujours à la fin.|J’aime le café.
+= 을 / 를 disparaît souvent à l’oral
+> Entre amis ou au café, on dit 밥 먹어요 sans 을. Apprends-le quand même : à l’écrit et à l’examen, il compte.
+* 뭐 먹어요 ?|Tu manges quoi ?
+p 저·는 한국어·를 배워요 .|J’apprends le coréen.
+p 친구·가 빵·을 사요 .|Mon amie achète du pain.
+p 저·는 드라마·를 좋아해요 .|J’aime les séries.
+p 민수 씨·는 책·을 읽어요 .|Minsu lit un livre.
+p 유나 씨·는 영화·를 봐요 .|Yuna regarde un film.
+p 같이 음악·을 들어요 !|Écoutons de la musique ensemble !
+# Compter les choses|둘|les nombres coréens
+= Deux séries de nombres
+> Le coréen a deux séries. Celle-ci sert à <b>compter</b> les choses, les personnes, et à dire l’heure et l’âge.
+w 하나|un
+w 둘|deux
+w 셋|trois
+w 넷|quatre
+w 다섯|cinq
+w 여섯|six
+w 일곱|sept
+w 여덟|huit|Le ㅂ ne s’entend pas : [여덜].
+w 아홉|neuf
+w 열|dix
+? Après dix, on assemble : 열하나 (11), 열둘 (12). Vingt se dit 스물.
+= Le petit mot qui compte
+> On ne dit pas « deux pommes » mais « pomme, deux <b>pièces</b> ». Le petit mot change selon ce qu’on compte.
++ chose + nombre + compteur
+w 개|pièce (pour les objets)|Le même mot que « chien » : le contexte suffit.
+w 명|personne (pour compter les gens)
+w 잔|tasse, verre
+w 병|bouteille
+* 사과 두 개|deux pommes
+* 친구 세 명|trois amis
+* 커피 한 잔|un café
+= Cinq nombres raccourcis
+> Devant un compteur, ces nombres perdent leur fin.
++ 하나 → 한   둘 → 두   셋 → 세   넷 → 네   스물 → 스무
+x 커피 하나 잔|커피 한 잔|Devant un compteur, 하나 devient 한.|un café
+x 두 사과 개|사과 두 개|D’abord la chose, puis le nombre et son compteur.|deux pommes
+q « Trois bouteilles d’eau » se dit…|물 세 병;물 셋 병;세 물 병|La chose, puis 세 (la forme courte de 셋), puis 병.
+= Demander combien, dire son âge
+w 몇|combien (un petit nombre)
+w 살|an (pour l’âge)
+* 몇 명·이에요 ?|Vous êtes combien ?
+* 저·는 스무 살·이에요 .|J’ai vingt ans.
+? 몇 명이에요 ? est la première question qu’on te posera au restaurant. Réponds 한 명이에요, 두 명이에요…
+p 두 명·이에요 .|Nous sommes deux.
+p 몇 살·이에요 ?|Tu as quel âge ?
+p 고양이·가 두 마리 있어요 .|J’ai deux chats.
+p 물 세 병 있어요 ?|Vous avez trois bouteilles d’eau ?
+p 친구·가 네 명 있어요 .|J’ai quatre amis.
+w 마리|animal (pour compter les animaux)
+# Commander|주|au café et au restaurant
+= « Donnez-moi… »
+> Le mot magique est <b>주세요</b>, « donnez-moi, s’il vous plaît ». Il se met à la fin, après ce que tu veux.
++ chose + nombre + compteur + 주세요
+* 커피 한 잔 주세요 .|Un café, s’il vous plaît.
+* 물 좀 주세요 .|De l’eau, s’il vous plaît.
+w 주세요|donnez-moi, s’il vous plaît
+w 좀|un peu|Rend la demande plus douce.
+w 여기요!|s’il vous plaît ! (pour appeler)|Mot à mot « ici ! ». C’est normal et poli au restaurant.
+w 메뉴판|carte, menu
+x 주세요 커피 한 잔 .|커피 한 잔 주세요 .|주세요 va à la fin, comme tous les verbes.|Un café, s’il vous plaît.
+= « Et » entre deux choses
+> <b>하고</b> se colle après le premier nom.
+* 비빔밥 하나·하고 맥주 두 병 주세요 .|Un bibimbap et deux bières, s’il vous plaît.
+w 비빔밥|bibimbap (riz, légumes, œuf, piment)||비빔빱
+w 맥주|bière
+w 김밥|kimbap (rouleau de riz aux algues)
+w 라면|nouilles instantanées
+w 떡볶이|tteokbokki (pâtes de riz au piment)
+= Goûter, réagir, payer
+w 맛있어요|c’est bon
+w 매워요|c’est piquant, ça pique
+w 잘 먹겠습니다|bon appétit (avant de manger)|Mot à mot : « je vais bien manger ». On le dit à qui offre ou prépare le repas.
+w 계산해 주세요|l’addition, s’il vous plaît
+* 이거 매워요 ?|C’est piquant, ça ?
+q Tu veux appeler le serveur. Tu dis…|여기요!;주세요!;맛있어요!|여기요 ! C’est la façon normale d’appeler. Souvent, il y a aussi une sonnette sur la table.
+p 메뉴판 좀 주세요 .|La carte, s’il vous plaît.
+p 김밥 하나·하고 라면 하나 주세요 .|Un kimbap et un ramyeon, s’il vous plaît.
+p 물 두 잔 주세요 .|Deux verres d’eau, s’il vous plaît.
+p 떡볶이·는 매워요 ?|Le tteokbokki, c’est piquant ?
+p 정말 맛있어요 .|C’est vraiment bon.
+w 정말|vraiment
+# Combien ça coûte ?|원|les nombres chinois et l’argent
+= La deuxième série de nombres
+> Elle vient du chinois. Elle sert pour <b>l’argent, les dates, les minutes et les numéros</b>.
+w 일|un (série 2)
+w 이|deux (série 2) ; dent
+w 삼|trois (série 2)
+w 사|quatre (série 2)
+w 오|cinq (série 2)
+w 육|six (série 2)
+w 칠|sept (série 2)
+w 팔|huit (série 2)
+w 구|neuf (série 2)
+w 십|dix (série 2)
++ 십일 = 11   이십 = 20   삼십오 = 35
+q Comment dit-on 42 ?|사십이;이십사;사이십|Quatre-dix-deux : 사 + 십 + 이.
+= Les grands nombres
+> Un won vaut très peu : les prix se comptent en milliers. Attention, le coréen a un mot à part pour <b>dix mille</b>.
+w 백|cent
+w 천|mille
+w 만|dix mille
+w 원|won (la monnaie)
++ 오천 원 = 5 000   만 원 = 10 000   삼만 원 = 30 000
+? On dit 만 원, 천 원, 백 원, sans 일 devant.
+q 이만 오천 원, c’est…|25 000 wons;2 500 wons;250 000 wons|이만 = 2 × 10 000, 오천 = 5 000.
+= Au marché
+* 이거 얼마·예요 ?|C’est combien ?
+* 이 가방·은 삼만 원·이에요 .|Ce sac coûte trente mille wons.
+w 얼마|combien (le prix)
+w 너무|trop ; vraiment très
+w 깎아 주세요|baissez le prix, s’il vous plaît|Au marché seulement, jamais dans un grand magasin.
+? Devant un nom, « ce, cette » se dit 이 : 이 가방, ce sac. 이거 s’emploie tout seul.
+p 너무 비싸요 .|C’est trop cher.
+p 좀 깎아 주세요 .|Baissez un peu le prix, s’il vous plaît.
+p 커피·는 오천 원·이에요 .|Le café coûte cinq mille wons.
+p 이거 만 원·이에요 ?|Ça coûte dix mille wons ?
+p 이 빵·은 싸요 .|Ce pain n’est pas cher.
+# L’heure et les jours|시|quand ?
+= Quelle heure est-il ?
+> L’heure mélange les deux séries ! Les heures se disent en nombres coréens, les minutes en nombres chinois.
++ nombre coréen + 시   nombre chinois + 분
+* 지금 몇 시·예요 ?|Quelle heure est-il ?
+* 두 시 십 분·이에요 .|Il est deux heures dix.
+* 세 시 반·이에요 .|Il est trois heures et demie.
+w 시|heure (sur l’horloge)
+w 분|minute
+w 반|demi, demie
+x 삼 시·예요 .|세 시·예요 .|Pour les heures, on prend la série coréenne : 세.|Il est trois heures.
+= Hier, aujourd’hui, demain
+w 어제|hier
+w 오늘|aujourd’hui
+w 내일|demain
+w 아침|matin ; petit-déjeuner
+w 저녁|soir ; dîner
+* 내일 만나요 !|On se voit demain !
+w 만나요|rencontrer, se voir
+= Les jours de la semaine
+> Ils finissent tous par <b>요일</b>. Seule la première syllabe change.
+w 월요일|lundi
+w 화요일|mardi
+w 수요일|mercredi
+w 목요일|jeudi
+w 금요일|vendredi
+w 토요일|samedi
+w 일요일|dimanche
+* 오늘·은 월요일·이에요 .|Aujourd’hui, c’est lundi.
+* 토요일·에 시간 있어요 ?|Tu as du temps samedi ?
+? « Lundi », « à trois heures » : on ajoute 에. Mais jamais après 오늘, 어제 et 내일.
+x 내일·에 만나요 .|내일 만나요 .|Après 내일, pas de 에.|On se voit demain.
+p 내일·은 금요일·이에요 .|Demain, c’est vendredi.
+p 여섯 시·에 만나요 !|On se voit à six heures !
+p 일요일·에 뭐 해요 ?|Tu fais quoi dimanche ?
+p 오늘 저녁·에 시간·이 없어요 .|Je n’ai pas le temps ce soir.
+p 아침·에 커피·를 마셔요 .|Le matin, je bois du café.
+# Se déplacer|역|métro, gauche, droite
+= 에 ou 에서 ?
+> Les deux se traduisent par « à ». <b>에</b> : là où l’on va, là où se trouve quelque chose. <b>에서</b> : là où l’on <b>fait</b> une action.
++ lieu + 에 + 가요, 와요, 있어요   lieu + 에서 + autre action
+* 학교·에 가요 .|Je vais à l’école.
+* 학교·에서 공부해요 .|J’étudie à l’école.
+w 학교|école
+w 식당|restaurant
+x 식당·에 밥·을 먹어요 .|식당·에서 밥·을 먹어요 .|Manger est une action : 에서.|Je mange au restaurant.
+q 집… 자요 (je dors à la maison)|에서;에|Dormir est une action : 집에서 자요.
+= Prendre le métro
+> « Prendre » un transport se dit <b>타요</b>, avec 을 / 를.
+* 지하철·을 타요 .|Je prends le métro.
+* 서울역·에 어떻게 가요 ?|Comment va-t-on à la gare de Séoul ?
+w 타요|prendre (un transport)
+w 역|gare, station
+w 택시|taxi
+w 공항|aéroport
+w 어떻게|comment
+= Gauche, droite
+> Pour une direction, on ajoute <b>으로</b>. 가세요 est la forme polie pour dire à quelqu’un d’aller quelque part.
+* 왼쪽·으로 가세요 .|Allez à gauche.
+* 오른쪽·으로 가세요 .|Allez à droite.
+w 왼쪽|gauche
+w 오른쪽|droite
+w 쭉|tout droit|쭉 가세요 : allez tout droit.
+q On te dit 오른쪽으로 가세요. Tu vas…|à droite;à gauche;tout droit|오른쪽 : à droite.
+p 버스·를 타요 .|Je prends le bus.
+p 공항·에 어떻게 가요 ?|Comment va-t-on à l’aéroport ?
+p 집·에서 영화·를 봐요 .|Je regarde un film à la maison.
+p 쭉 가세요 .|Allez tout droit.
+p 친구·가 식당·에서 일해요 .|Mon amie travaille au restaurant.
+# Je ne veux pas, je veux|싶|안, 못 et 고 싶어요
+= Dire non avec 안
+> <b>안</b> se met juste devant le verbe, détaché.
++ 안 + verbe
+* 저·는 고기·를 안 먹어요 .|Je ne mange pas de viande.
+* 안 매워요 .|Ce n’est pas piquant.
+w 술|alcool
+x 저·는 고기·를 먹어요 안 .|저·는 고기·를 안 먹어요 .|안 se met juste devant le verbe.|Je ne mange pas de viande.
+? Avec les verbes faits d’un nom + 해요, 안 se glisse au milieu : 공부 안 해요.
+x 안 공부해요 .|공부 안 해요 .|Avec nom + 해요, 안 se met devant 해요.|Je n’étudie pas.
+= 못 : je ne peux pas
+> <b>안</b> : je ne le fais pas. <b>못</b> : je n’y arrive pas, ou ce n’est pas possible.
+* 오늘 못 가요 .|Je ne peux pas y aller aujourd’hui.
+* 저·는 한국어·를 잘 못해요 .|Je ne parle pas bien coréen.
+w 잘|bien
+q Tu es allergique et tu ne peux pas en manger. Tu dis…|못 먹어요;안 먹어요|안 먹어요 veut dire « je n’en mange pas », par choix. 못 먹어요 : « je ne peux pas ».
+= J’ai envie de…
+> On prend le radical du verbe et on ajoute <b>고 싶어요</b>. Le radical ne change pas, c’est facile !
++ 가다 → 가 + 고 싶어요   먹다 → 먹 + 고 싶어요
+* 한국·에 가·고 싶어요 .|J’ai envie d’aller en Corée.
+* 뭐 먹·고 싶어요 ?|Tu as envie de manger quoi ?
+w 싶어요|avoir envie de (après 고)
+x 한국·에 가요·고 싶어요 .|한국·에 가·고 싶어요 .|On part du radical 가, pas de la forme en 요.|J’ai envie d’aller en Corée.
+p 자·고 싶어요 .|J’ai envie de dormir.
+p 저·는 술·을 안 마셔요 .|Je ne bois pas d’alcool.
+p 비빔밥·을 먹·고 싶어요 .|J’ai envie de manger un bibimbap.
+p 내일 못 만나요 .|On ne peut pas se voir demain.
+p 한국어·를 배우·고 싶어요 .|J’ai envie d’apprendre le coréen.
+# Raconter hier|했|le passé
+= Le passé avec ㅆ
+> Prends la forme en 요 que tu connais, glisse un <b>ㅆ</b> sous la dernière syllabe du verbe, puis ajoute 어요.
++ 가요 → 갔어요   먹어요 → 먹었어요   해요 → 했어요
+* 어제 영화·를 봤어요 .|Hier, j’ai regardé un film.
+* 한국·에 갔어요 .|Je suis allée en Corée.
+w 갔어요|être allée, être allé
+w 먹었어요|avoir mangé
+w 했어요|avoir fait
+w 봤어요|avoir vu, avoir regardé
+w 왔어요|être venue, être venu
+w 만났어요|avoir rencontré, avoir vu quelqu’un
+q 마셔요 (boire) au passé devient…|마셨어요;마셔었어요;마시했어요|마셔 + ㅆ + 어요 = 마셨어요.
+= La question qui ne parle pas de repas
+* 밥 먹었어요 ?|Tu as mangé ?
+> Les Coréens posent souvent cette question pour prendre des nouvelles, un peu comme « ça va ? ». Réponds simplement 네, 먹었어요.
+w 재미있어요|c’est amusant, intéressant
+w 지난주|la semaine dernière
+* 재미있었어요 .|C’était bien.
+x 어제 영화·를 봐요 .|어제 영화·를 봤어요 .|어제 (hier) demande le passé : 봤어요.|Hier, j’ai regardé un film.
+p 어제 친구·를 만났어요 .|Hier, j’ai vu une amie.
+p 어제 뭐 했어요 ?|Tu as fait quoi hier ?
+p 집·에서 공부했어요 .|J’ai étudié à la maison.
+p 지난주·에 부산·에 갔어요 .|La semaine dernière, je suis allée à Busan.
+p 유나 씨·는 안 왔어요 .|Yuna n’est pas venue.
+w 부산|Busan (grand port du sud)
+# Les projets|할|le futur
+= Ce que je vais faire
+> On prend le radical, on ajoute <b>ㄹ 거예요</b> après une voyelle, <b>을 거예요</b> après une consonne.
++ 가다 → 갈 거예요   먹다 → 먹을 거예요
+* 내일 뭐 할 거예요 ?|Tu vas faire quoi demain ?
+* 비빔밥·을 먹을 거예요 .|Je vais manger un bibimbap.
+w 갈 거예요|aller (futur) : je vais aller
+w 할 거예요|faire (futur) : je vais faire
+w 볼 거예요|regarder (futur) : je vais regarder
+? On écrit 거예요 mais on dit [꺼예요].
+q 만나다 (rencontrer) au futur devient…|만날 거예요;만나을 거예요;만났어요|Le radical 만나 finit par une voyelle : on glisse un ㄹ dessous.
+= Proposer avec 까요
+> Change la fin en <b>ㄹ까요 / 을까요</b> et ta phrase devient une proposition : « on… ? »
+* 같이 갈까요 ?|On y va ensemble ?
+* 커피 마실까요 ?|On boit un café ?
+q Quelqu’un te dit 같이 먹을까요 ? Il…|te propose de manger ensemble;raconte son repas;refuse de manger|까요 propose de faire quelque chose ensemble.
+= Les mots du calendrier
+w 주말|week-end
+w 다음 주|la semaine prochaine
+w 여행|voyage
+w 생일|anniversaire
+* 주말·에 영화·를 볼 거예요 .|Ce week-end, je vais regarder un film.
+p 다음 주·에 한국·에 갈 거예요 .|La semaine prochaine, je vais en Corée.
+p 내일 친구·를 만날 거예요 .|Demain, je vais voir une amie.
+p 주말·에 뭐 할 거예요 ?|Tu vas faire quoi ce week-end ?
+p 같이 영화 볼까요 ?|On regarde un film ensemble ?
+p 저·는 안 갈 거예요 .|Je ne vais pas y aller.
+# La famille et les séries|오빠|les mots des dramas
+= On ne s’appelle pas par son prénom
+> Pour une personne plus âgée dont on est proche, le titre remplace le prénom. Et le mot dépend aussi de <b>qui parle</b>.
++ Une femme dit 오빠, 언니   Un homme dit 형, 누나
+w 언니|grande sœur (dit par une femme)
+w 누나|grande sœur (dit par un homme)
+w 형|grand frère (dit par un homme)
+w 동생|petite sœur, petit frère
+w 엄마|maman
+w 가족|famille
+? 언니 et 오빠 ne sont pas réservés à la famille : on les dit aussi à une amie ou un ami un peu plus âgé.
+q Une femme parle à sa grande sœur. Elle dit…|언니;누나;오빠|누나 désigne aussi la grande sœur, mais dans la bouche d’un homme.
+= « Notre » maman
+> Pour la famille, la maison ou le pays, les Coréens disent <b>우리</b>, « notre », même s’ils parlent seulement d’eux.
+* 우리 엄마·는 선생님·이에요 .|Ma maman est professeure.
+w 우리|nous, notre
+p 제 동생·은 학생·이에요 .|Ma petite sœur est étudiante.
+= Ce qu’on entend dans les séries
+w 사랑해요|je t’aime (poli)
+w 대박!|génial ! incroyable !|Familier.
+w 화이팅!|courage ! allez !|De l’anglais « fighting ». On le dit avant un examen ou un match.
+w 아이고|oh là là|De fatigue, de surprise, de pitié : il sert à tout.
+w 잠깐만요|un instant, s’il vous plaît
+q Ton amie passe un examen demain. Tu lui dis…|화이팅!;대박!;아이고|화이팅 ! C’est l’encouragement le plus courant.
+p 언니·가 있어요 ?|Tu as une grande sœur ?
+p 오빠 , 어디·예요 ?|Grand frère, tu es où ?
+p 가족·이 몇 명·이에요 ?|Vous êtes combien dans ta famille ?
+p 우리 언니·는 서울·에서 일해요 .|Ma grande sœur travaille à Séoul.
+# Décrire|날씨|le temps, les goûts
+= L’adjectif est un verbe
+> En coréen, « être grand » est un seul mot, qui se conjugue comme un verbe. Pas besoin de « être ».
++ 크다 → 커요   작다 → 작아요   춥다 → 추워요
+* 방·이 작아요 .|La chambre est petite.
+* 오늘 너무 추워요 .|Il fait trop froid aujourd’hui.
+w 커요|c’est grand
+w 작아요|c’est petit
+w 추워요|il fait froid, j’ai froid
+w 더워요|il fait chaud, j’ai chaud
+w 예뻐요|c’est joli
+x 방·이 작아요·이에요 .|방·이 작아요 .|작아요 contient déjà « être ».|La chambre est petite.
+= J’aime ou c’est bien ?
+> <b>좋아요</b> décrit : « c’est bien, ça me plaît », avec 이 / 가. <b>좋아해요</b> est une action : « j’aime », avec 을 / 를.
+* 날씨·가 좋아요 .|Il fait beau.
+* 커피·를 좋아해요 .|J’aime le café.
+w 날씨|temps (la météo)
+x 저·는 김치·가 좋아해요 .|저·는 김치·를 좋아해요 .|Avec 좋아해요, l’objet prend 을 / 를.|J’aime le kimchi.
+= Relier deux idées
+> Deux petits mots se mettent au début de la deuxième phrase.
+w 그리고|et, et puis
+w 하지만|mais
+w 어려워요|c’est difficile
+w 쉬워요|c’est facile
+w 아주|très
+* 한국어·는 어려워요 . 하지만 재미있어요 .|Le coréen est difficile. Mais c’est intéressant.
+p 이 영화·는 아주 재미있어요 .|Ce film est très intéressant.
+p 오늘 날씨·가 아주 좋아요 .|Il fait très beau aujourd’hui.
+p 이 가방·은 예뻐요 . 하지만 비싸요 .|Ce sac est joli. Mais il est cher.
+p 한글·은 쉬워요 .|Le hangeul est facile.
+p 집·이 아주 커요 .|La maison est très grande.
+w 한글|le hangeul, l’alphabet coréen

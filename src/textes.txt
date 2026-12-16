@@ -1,0 +1,54 @@
+# Une rencontre|3|안녕
+A 안녕하세요? 저는 유나예요.|Bonjour ! Je suis Yuna.
+B 안녕하세요? 제 이름은 토마예요.|Bonjour ! Je m’appelle Thomas.
+A 토마 씨는 어느 나라 사람이에요?|Thomas, tu viens de quel pays ?
+B 저는 프랑스 사람이에요. 유나 씨는 학생이에요?|Je suis français. Yuna, tu es étudiante ?
+A 아니요, 저는 회사원이에요.|Non, je suis employée de bureau.
+B 만나서 반가워요!|Ravi de te rencontrer !
+q Quel est le métier de Yuna ?|employée de bureau;étudiante;professeure
+q D’où vient Thomas ?|de France;de Corée;on ne sait pas
+# Au restaurant|9|밥
+B 어서 오세요! 몇 명이에요?|Bienvenue ! Vous êtes combien ?
+A 두 명이에요. 메뉴판 좀 주세요.|Nous sommes deux. La carte, s’il vous plaît.
+B 네, 여기 있어요.|Oui, la voici.
+A 떡볶이는 매워요?|Le tteokbokki, c’est piquant ?
+B 네, 좀 매워요. 비빔밥은 안 매워요.|Oui, un peu. Le bibimbap n’est pas piquant.
+A 그럼 비빔밥 두 개하고 물 한 병 주세요.|Alors deux bibimbaps et une bouteille d’eau, s’il vous plaît.
+q Pourquoi choisit-elle le bibimbap ?|il n’est pas piquant;il est moins cher;il n’y a plus de tteokbokki
+q Que boivent-elles ?|de l’eau;de la bière;du café
+# Au marché|10|원
+A 아저씨, 이 가방 얼마예요?|Monsieur, combien coûte ce sac ?
+B 삼만 원이에요.|Trente mille wons.
+A 너무 비싸요. 좀 깎아 주세요.|C’est trop cher. Baissez un peu le prix, s’il vous plaît.
+B 그럼 이만 오천 원이에요.|Alors vingt-cinq mille wons.
+A 좋아요. 이거 주세요.|D’accord. Je prends celui-ci.
+B 감사합니다. 안녕히 가세요!|Merci. Au revoir !
+q Combien paie-t-elle ?|25 000 wons;30 000 wons;20 000 wons
+q Qui part à la fin ?|la cliente;le vendeur;personne
+# Un rendez-vous|12|역
+A 민수 씨, 토요일에 시간 있어요?|Minsu, tu as du temps samedi ?
+B 네, 있어요. 왜요?|Oui. Pourquoi ?
+A 같이 영화 봐요!|Regardons un film ensemble !
+B 좋아요. 몇 시에 만나요?|D’accord. On se voit à quelle heure ?
+A 다섯 시 반에 서울역에서 만나요.|On se voit à cinq heures et demie à la gare de Séoul.
+B 네, 지하철을 타고 갈게요.|D’accord, je viendrai en métro.
+q À quelle heure se voient-ils ?|à 5 h 30;à 5 h;à 6 h 30
+q Comment vient Minsu ?|en métro;en bus;en taxi
+# Hier|14|어제
+B 유나 씨, 어제 뭐 했어요?|Yuna, tu as fait quoi hier ?
+A 친구를 만났어요. 같이 영화를 봤어요.|J’ai vu une amie. On a regardé un film ensemble.
+B 영화는 재미있었어요?|Le film était bien ?
+A 아니요, 재미없었어요. 하지만 저녁은 정말 맛있었어요.|Non, il n’était pas bien. Mais le dîner était vraiment bon.
+B 뭐 먹었어요?|Vous avez mangé quoi ?
+A 김치찌개를 먹었어요.|On a mangé du ragoût de kimchi.
+q Qu’est-ce qui n’était pas bien ?|le film;le dîner;l’amie
+q Qu’ont-elles mangé ?|un ragoût de kimchi;un bibimbap;du pain
+# Le voyage|15|여행
+A 토마 씨, 주말에 뭐 할 거예요?|Thomas, tu vas faire quoi ce week-end ?
+B 부산에 갈 거예요. 바다를 보고 싶어요.|Je vais aller à Busan. J’ai envie de voir la mer.
+A 기차를 탈 거예요?|Tu vas prendre le train ?
+B 네, 아침 일곱 시 기차를 탈 거예요.|Oui, je vais prendre le train de sept heures du matin.
+A 부산은 음식이 정말 맛있어요.|À Busan, la cuisine est vraiment bonne.
+B 유나 씨도 같이 갈까요?|Yuna, on y va ensemble, toi aussi ?
+q Pourquoi va-t-il à Busan ?|pour voir la mer;pour travailler;pour son anniversaire
+q Quand part le train ?|à 7 h du matin;à 7 h du soir;à 9 h du matin

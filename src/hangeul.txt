@@ -1,0 +1,275 @@
+# Tes six premières voyelles|아|a, eo, o, u, eu, i
+= Le coréen s’écrit par blocs
+> Le hangeul est un vrai alphabet : chaque dessin est un son. Il y a 24 lettres de base, et on peut toutes les apprendre.
+> On ne les met pas en ligne comme en français. On les range dans un <b>bloc</b>, et un bloc = une syllabe.
++ ㅎ + ㅏ + ㄴ = 한   (h + a + n = han)
+> Un bloc commence toujours par une consonne. S’il n’y a pas de consonne, on met un rond muet, <b>ㅇ</b>, pour garder la place.
+q À quoi sert le ㅇ dans 아 ?|Il garde la place, il ne se prononce pas;Il se lit « o »;Il se lit « ng »|Au début d’un bloc, ㅇ est muet : 아 se lit simplement « a ».
+= Les voyelles debout : ㅏ ㅓ ㅣ
+> Ces voyelles sont des traits debout. La consonne se met <b>à gauche</b>.
+L ㅏ|아|a|comme dans « ami »
+L ㅓ|어|eo|comme le « o » de « pomme », bouche ouverte, lèvres détendues
+L ㅣ|이|i|comme dans « midi »
+? Le petit trait montre la différence : à droite, c’est ㅏ (a). À gauche, c’est ㅓ (eo).
+o 아 어
+o 아 이 어
+= Les voyelles couchées : ㅗ ㅜ ㅡ
+> Ces voyelles sont des traits couchés. La consonne se met <b>au-dessus</b>.
+L ㅗ|오|o|comme le « o » de « vélo », lèvres bien rondes
+L ㅜ|우|u|comme « ou » dans « loup »
+L ㅡ|으|eu|dis « ou », mais étire les lèvres comme pour sourire
+? Le petit trait monte pour ㅗ (o) et descend pour ㅜ (ou). ㅡ n’a pas de petit trait.
+o 오 우
+o 우 으
+= Le piège : ㅓ ou ㅗ ?
+> Pour une oreille française, les deux ressemblent à « o ». Regarde-toi dans un miroir : pour ㅗ, tes lèvres forment un rond. Pour ㅓ, elles restent détendues et la bouche s’ouvre.
+o 어 오
+o 어 오
+q Dans quel son les lèvres sont-elles bien rondes ?|오;어|오, comme dans « vélo ». Pour 어, la bouche est ouverte et détendue.
+= Tes premiers mots
+w 아이|enfant
+w 오이|concombre
+w 이|deux ; dent|Le même mot a plusieurs sens, comme souvent en coréen.
+w 오|cinq
+# Cinq consonnes|나|ㄱ ㄴ ㄷ ㄹ ㅁ
+= La consonne et la voyelle
+> On met la consonne à gauche d’une voyelle debout, ou au-dessus d’une voyelle couchée.
++ ㄴ + ㅏ = 나 (na)   ㄴ + ㅗ = 노 (no)
+L ㄴ|나|n|comme dans « nez »
+L ㅁ|마|m|comme dans « main »
+o 나 마
+b 나
+b 모
+= ㄱ et ㄷ : entre deux sons
+> <b>ㄱ</b> est entre « k » et « g ». En début de mot, il ressemble à un k très doux. Entre deux voyelles, c’est un vrai « g ».
+> <b>ㄷ</b> fait pareil entre « t » et « d ».
+L ㄱ|가|g|entre « k » et « g », sans souffle fort
+L ㄷ|다|d|entre « t » et « d », sans souffle fort
+? Dans 가구 (meuble), le premier ㄱ sonne presque « k », le second « g ». C’est la même lettre.
+o 가 다
+o 나 다
+= ㄹ : ni r, ni l
+> La langue tape une seule fois derrière les dents du haut, comme le « r » espagnol de « pero ». Ce n’est jamais le r français de la gorge.
+L ㄹ|라|r|un « r » tapé du bout de la langue
+o 라 나
+o 다 라
+q Comment dit-on le ㄹ de 라 ?|La langue tape une fois derrière les dents;Avec la gorge, comme en français;Comme un « l » très long|Un seul petit coup de langue, très rapide.
+= Lis tes premiers vrais mots
+w 나무|arbre
+w 나라|pays
+w 머리|tête ; cheveux
+w 다리|jambe ; pont
+w 고기|viande
+w 구두|chaussures habillées
+# Encore quatre consonnes|하|ㅂ ㅅ ㅈ ㅎ
+= ㅂ et ㅈ
+> <b>ㅂ</b> est entre « p » et « b ». <b>ㅈ</b> est entre « tch » et « dj ». Comme ㄱ et ㄷ, ils sont plus doux entre deux voyelles.
+L ㅂ|바|b|entre « p » et « b »
+L ㅈ|자|j|entre « tch » et « dj »
+o 바 마
+o 자 다
+= ㅅ et ㅎ
+> <b>ㅅ</b> est un « s » léger. Devant ㅣ, il devient presque « ch » : 시 se dit « chi ».
+> <b>ㅎ</b> est un « h » qu’on entend vraiment : souffle un peu d’air, comme pour faire de la buée.
+L ㅅ|사|s|un « s » léger ; « ch » devant ㅣ
+L ㅎ|하|h|un vrai souffle, comme dans l’anglais « hello »
+o 사 자
+o 하 아
+? ㅅ ressemble à une personne debout. ㅈ, c’est ㅅ avec un toit.
+q Comment lis-tu 시 ?|chi;si;ti|Devant ㅣ, ㅅ se prononce presque « ch ». On l’écrit quand même « si » en lettres latines.
+= Des mots que tu reconnais déjà
+w 바나나|banane
+w 버스|bus
+w 주스|jus
+w 모자|chapeau
+w 바다|mer
+w 하나|un (pour compter)
+w 비|pluie
+b 모자
+# Les voyelles avec un petit « y »|야|ㅑ ㅕ ㅛ ㅠ
+= Un trait de plus, un « y » de plus
+> Ajoute un deuxième petit trait, et la voyelle commence par « y », comme dans « yaourt ».
++ ㅏ a → ㅑ ya   ㅓ eo → ㅕ yeo   ㅗ o → ㅛ yo   ㅜ u → ㅠ yu
+L ㅑ|야|ya|comme dans « yaourt »
+L ㅕ|여|yeo|« y » + le « o » ouvert de « pomme »
+L ㅛ|요|yo|« y » + le « o » de « vélo »
+L ㅠ|유|yu|comme « you »
+o 야 여
+o 요 유
+o 여 요
+? Tu vas voir 요 partout : c’est la petite fin qui rend une phrase polie.
+q Que se passe-t-il quand on ajoute un deuxième petit trait ?|On ajoute le son « y » devant;Le son devient plus long;Rien ne change|ㅏ « a » devient ㅑ « ya ».
+= Des mots avec y
+w 우유|lait
+w 여자|femme
+w 야구|baseball|C’est le sport le plus populaire en Corée.
+w 요리|cuisine (préparer à manger)
+w 여기|ici
+w 휴지|mouchoir en papier, papier toilette
+b 우유
+# Les consonnes soufflées|카|ㅋ ㅌ ㅍ ㅊ
+= Un trait de plus, du souffle en plus
+> Mets ta main devant ta bouche. Avec ces quatre lettres, tu dois sentir l’air.
++ ㄱ → ㅋ   ㄷ → ㅌ   ㅂ → ㅍ   ㅈ → ㅊ
+L ㅋ|카|k|un « k » avec beaucoup d’air
+L ㅌ|타|t|un « t » avec beaucoup d’air
+L ㅍ|파|p|un « p » avec beaucoup d’air
+L ㅊ|차|ch|« tch » avec beaucoup d’air
+? ㅋㅋㅋ dans un message veut dire « mdr » : c’est le bruit d’un rire.
+= Doux ou soufflé ?
+> Écoute bien l’air après la consonne. Le son soufflé est aussi dit un peu plus haut.
+o 가 카
+o 다 타
+o 바 파
+o 자 차
+q Quelle lettre est la version soufflée de ㅂ ?|ㅍ;ㅃ;ㅁ|ㅂ → ㅍ : la même bouche, avec plus d’air.
+= Des mots faciles à deviner
+w 커피|café
+w 토마토|tomate
+w 피자|pizza
+w 카드|carte
+w 치마|jupe
+w 기차|train
+w 포도|raisin
+b 커피
+# Les consonnes serrées|까|ㄲ ㄸ ㅃ ㅆ ㅉ
+= Deux fois la lettre, zéro souffle
+> On serre la gorge, on bloque un tout petit instant, puis on lâche d’un coup, sans air.
+> Bonne nouvelle : le « k » de « café », le « t » de « table » et le « p » de « papa », dits à la française, en sont très proches !
+L ㄲ|까|kk|le « c » sec de « café »
+L ㄸ|따|tt|le « t » sec de « table »
+L ㅃ|빠|pp|le « p » sec de « papa »
+L ㅆ|싸|ss|un « s » fort et tendu
+L ㅉ|짜|jj|un « tch » sec, sans air
+o 가 까
+o 다 따
+o 사 싸
+= Les trois cousines
+> Voilà le plus grand piège du coréen. Il y a trois sons là où le français n’en a que deux.
++ 가 doux   카 soufflé   까 serré
+? Le test de la main : beaucoup d’air pour 카, un peu pour 가, rien pour 까.
+o 가 카 까
+o 바 파 빠
+o 자 차 짜
+q Lequel se dit sans aucun souffle ?|까;카;가|La lettre double est serrée : pas d’air du tout.
+= Des mots avec des sons serrés
+w 아빠|papa
+w 오빠|grand frère (dit par une femme)|On l’entend sans arrêt dans les séries. Une femme le dit aussi à un ami ou à un petit ami un peu plus âgé.
+w 토끼|lapin
+w 코끼리|éléphant
+w 또|encore, de nouveau
+w 싸요|c’est bon marché
+w 비싸요|c’est cher
+b 토끼
+# Les voyelles composées|왜|ㅐ ㅔ ㅘ ㅝ ㅢ…
+= ㅐ et ㅔ : le son « è »
+> Aujourd’hui, presque tous les Coréens prononcent ces deux lettres pareil. Il faut juste retenir l’orthographe.
+L ㅐ|애|ae|comme « è » dans « mère »
+L ㅔ|에|e|presque pareil : « è » ou « é »
+L ㅖ|예|ye|« y » + « è »
+L ㅒ|얘|yae|« yè » aussi ; il est rare
+w 네|oui
+w 개|chien
+w 노래|chanson
+w 어제|hier
+= Le son « w » : deux voyelles collées
+> Dis vite les deux voyelles l’une après l’autre, elles se fondent.
++ ㅗ + ㅏ = ㅘ (wa)   ㅜ + ㅓ = ㅝ (wo)   ㅜ + ㅣ = ㅟ (wi)
+L ㅘ|와|wa|comme « oi » dans « oiseau »
+L ㅝ|워|wo|« w » + le « o » ouvert de « pomme »
+L ㅟ|위|wi|comme le mot « oui »
+L ㅚ|외|oe|« wè », comme dans « ouais »
+L ㅙ|왜|wae|« wè » aussi
+L ㅞ|웨|we|« wè » encore : les trois se prononcent pareil
+o 와 워
+o 위 워 와
+w 사과|pomme
+w 왜|pourquoi
+w 뭐|quoi
+w 회사|entreprise, bureau
+w 돼지|cochon
+= ㅢ : un son qui change
+> Dis ㅡ puis ㅣ très vite, sans arrondir les lèvres. C’est le cas en début de mot.
+L ㅢ|의|ui|ㅡ + ㅣ très vite
+o 의 위
+w 의자|chaise
+w 의사|médecin
+q Que veux-tu retenir sur 왜, 외 et 웨 ?|Ils se prononcent presque pareil;Ce sont trois sons très différents;Ils sont muets|Les trois se disent « wè ». Seule l’orthographe change.
+# La consonne du bas|한|le batchim : ㄴ ㅁ ㅇ ㄹ
+= Un étage en dessous
+> Une consonne peut se placer <b>en bas du bloc</b>. Elle s’appelle <b>batchim</b> (받침, « le support »).
++ ㅅ + ㅏ + ㄴ = 산 (san, montagne)
+> On ne la sépare pas : 산 est une seule syllabe, dite d’un coup.
+w 산|montagne
+w 눈|œil ; neige
+w 문|porte
+b 산
+= ㅇ en bas devient « ng »
+> Muet en haut, ㅇ se prononce <b>« ng »</b> en bas, comme à la fin de « parking ».
+w 방|chambre, pièce
+w 가방|sac
+w 빵|pain|Le mot vient du portugais « pão ».
+o 반 방
+o 산 상
+q Dans 안녕, où est-ce que ㅇ se prononce ?|En bas de 녕;En haut de 안;Nulle part|안 : le ㅇ du haut est muet. 녕 : celui du bas se dit « ng ».
+= ㅁ et ㄹ en bas
+> Avec <b>ㅁ</b>, ferme vraiment la bouche. Avec <b>ㄹ</b>, garde la langue collée en haut : c’est un « l ».
+w 물|eau
+w 사람|personne
+w 김치|kimchi
+w 서울|Séoul
+w 한국|Corée du Sud
+o 감 간 강
+o 물 문
+b 물
+# Les sons qui s’arrêtent|밥|le batchim : ㄱ ㄷ ㅂ et la liaison
+= On bloque, on ne lâche pas
+> En bas d’un bloc, ㄱ, ㄷ et ㅂ se coupent net. La bouche se met en place, mais on n’entend pas la fin.
+w 밥|riz cuit ; repas
+w 책|livre
+w 집|maison
+w 약|médicament
+o 밥 밤
+o 박 밥 밧
+q Comment dit-on la fin de 밥 ?|On ferme les lèvres sans les rouvrir;Comme « pe » dans « soupe »;On ne dit pas la lettre|Les lèvres se ferment et le son s’arrête là.
+= Sept sons, pas plus
+> Beaucoup de lettres s’écrivent en bas, mais il n’y a que <b>sept sons</b> possibles : ㄱ ㄴ ㄷ ㄹ ㅁ ㅂ ㅇ.
++ ㅅ ㅆ ㅈ ㅊ ㅌ ㅎ en bas → son ㄷ   ㅋ ㄲ → ㄱ   ㅍ → ㅂ
+w 옷|vêtement
+w 꽃|fleur
+w 앞|devant
+w 부엌|cuisine (la pièce)
+q 낫, 낮 et 낯 ont trois lettres différentes en bas. On les prononce…|tous les trois pareil;de trois façons;avec un « s » à la fin|Les trois se disent [낟], avec un arrêt net.
+= La liaison, comme en français
+> Si le bloc suivant commence par ㅇ, la consonne du bas <b>glisse</b> à sa place. C’est comme « les amis » → « lé-zami ».
++ 음악 → [으막]   한국어 → [한구거]
+w 음악|musique
+w 한국어|le coréen (la langue)
+w 단어|mot
+q Comment prononce-t-on 옷이 ?|[오시];[옫이];[옷히]|Le ㅅ glisse dans le rond vide : 오시.
+q Comment prononce-t-on 물이 ?|[무리];[물리];[무이]|Le ㄹ glisse et redevient un r tapé.
+# Les sons qui se mélangent|감|lire comme on parle
+= Devant ㄴ et ㅁ, le son passe par le nez
+> Quand ㄱ, ㄷ ou ㅂ rencontre ㄴ ou ㅁ, il devient plus facile à dire.
++ ㅂ + ㄴ → [ㅁㄴ]   ㄱ + ㅁ → [ㅇㅁ]   ㄷ + ㄴ → [ㄴㄴ]
+w 감사합니다|merci (très poli)
+w 작년|l’année dernière
+w 한국말|le coréen (parlé)
+q On écrit 감사합니다. Que dit-on ?|감사함니다;감사합이다;감사하니다|Le ㅂ devant ㄴ se dit ㅁ.
+= Le ㅎ souffle ou disparaît
+> Contre ㄱ, ㄷ, ㅂ ou ㅈ, le ㅎ se fond en une lettre soufflée. Entre deux voyelles, en bas d’un bloc, il disparaît.
++ ㄱ + ㅎ → [ㅋ]   ㅎ + 아 → [아]
+w 축하해요|félicitations
+w 좋아요|c’est bien, d’accord
+w 백화점|grand magasin
+q Comment prononce-t-on 좋아요 ?|[조아요];[조하요];[졷아요]|Le ㅎ du bas disparaît devant une voyelle.
+= Lis les panneaux
+> Tu sais lire le hangeul ! Voici ce que tu verras partout à Séoul.
+w 화장실|toilettes
+w 입구|entrée
+w 출구|sortie
+w 지하철|métro
+w 약국|pharmacie
+w 편의점|supérette ouverte tard
+q Tu cherches la sortie du métro. Quel panneau suis-tu ?|출구;입구;약국|출구, la sortie. 입구, c’est l’entrée.
+b 출구

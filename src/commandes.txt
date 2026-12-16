@@ -1,0 +1,54 @@
+1|김밥 하나 주세요.|g1|Un kimbap, s’il vous plaît.
+1|물 하나 주세요.|e1|Une eau, s’il vous plaît.
+1|라면 두 개 주세요.|r2|Deux ramyeons, s’il vous plaît.
+1|만두 하나 주세요.|m1|Un ravioli, s’il vous plaît.
+1|김밥 둘 주세요.|g2|Deux kimbaps, s’il vous plaît.
+1|물 둘 주세요.|e2|Deux eaux, s’il vous plaît.
+1|만두 셋 주세요.|m3|Trois raviolis, s’il vous plaît.
+1|라면 하나 주세요.|r1|Un ramyeon, s’il vous plaît.
+2|만두 네 개 주세요.|m4|Quatre raviolis, s’il vous plaît.
+2|물 세 병 주세요.|e3|Trois bouteilles d’eau, s’il vous plaît.
+2|맥주 두 병 주세요.|b2|Deux bouteilles de bière, s’il vous plaît.
+2|김밥 세 줄 주세요.|g3|Trois rouleaux de kimbap, s’il vous plaît.
+2|만두 다섯 개 주세요.|m5|Cinq raviolis, s’il vous plaît.
+2|라면 네 그릇 주세요.|r4|Quatre bols de ramyeon, s’il vous plaît.
+2|맥주 다섯 병 주세요.|b5|Cinq bouteilles de bière, s’il vous plaît.
+2|김밥 네 줄 주세요.|g4|Quatre rouleaux de kimbap, s’il vous plaît.
+3|라면 하나하고 물 두 병 주세요.|r1 e2|Un ramyeon et deux bouteilles d’eau, s’il vous plaît.
+3|김밥 두 줄하고 만두 세 개 주세요.|g2 m3|Deux rouleaux de kimbap et trois raviolis, s’il vous plaît.
+3|만두 여섯 개하고 맥주 한 병 주세요.|m6 b1|Six raviolis et une bière, s’il vous plaît.
+3|물 네 병하고 김밥 다섯 줄 주세요.|e4 g5|Quatre bouteilles d’eau et cinq rouleaux de kimbap, s’il vous plaît.
+3|맥주 세 병하고 라면 두 그릇 주세요.|b3 r2|Trois bières et deux bols de ramyeon, s’il vous plaît.
+3|김밥 한 줄하고 물 세 병 주세요.|g1 e3|Un rouleau de kimbap et trois bouteilles d’eau, s’il vous plaît.
+3|라면 세 그릇하고 만두 일곱 개 주세요.|r3 m7|Trois bols de ramyeon et sept raviolis, s’il vous plaît.
+3|만두 여덟 개하고 물 한 병 주세요.|m8 e1|Huit raviolis et une bouteille d’eau, s’il vous plaît.
+4|여기요! 김밥 두 줄, 라면 한 그릇, 그리고 물 세 병 주세요.|g2 r1 e3|S’il vous plaît ! Deux kimbaps, un ramyeon et trois bouteilles d’eau.
+4|만두 네 개하고 라면 두 그릇, 맥주 한 병 주세요.|m4 r2 b1|Quatre raviolis, deux ramyeons et une bière, s’il vous plaît.
+4|물 두 병, 맥주 두 병, 김밥 세 줄 주세요.|e2 b2 g3|Deux eaux, deux bières et trois kimbaps, s’il vous plaît.
+4|라면 네 그릇하고 만두 아홉 개, 물 네 병 주세요.|r4 m9 e4|Quatre ramyeons, neuf raviolis et quatre eaux, s’il vous plaît.
+4|저기요! 맥주 세 병하고 만두 다섯 개, 김밥 한 줄 주세요.|b3 m5 g1|Excusez-moi ! Trois bières, cinq raviolis et un kimbap, s’il vous plaît.
+4|김밥 네 줄하고 물 한 병, 라면 세 그릇 주세요.|g4 e1 r3|Quatre kimbaps, une eau et trois ramyeons, s’il vous plaît.
+5|김밥 두 줄 주세요. 아, 아니요. 세 줄 주세요.|g3|Deux kimbaps. Ah non, trois, s’il vous plaît.
+5|맥주 두 병 주세요. 아니요, 맥주 말고 물 두 병 주세요.|e2|Deux bières. Non, pas de la bière : deux eaux, s’il vous plaît.
+5|라면 한 그릇하고 만두 네 개 주세요. 아, 만두는 여섯 개 주세요.|r1 m6|Un ramyeon et quatre raviolis. Ah, pour les raviolis, six, s’il vous plaît.
+5|물 세 병 주세요. 그리고 김밥 한 줄도 주세요.|e3 g1|Trois eaux, s’il vous plaît. Et aussi un kimbap.
+5|만두 다섯 개 주세요. 아니요, 만두 말고 라면 두 그릇 주세요.|r2|Cinq raviolis. Non, pas de raviolis : deux ramyeons, s’il vous plaît.
+5|김밥 한 줄하고 맥주 한 병 주세요. 아, 맥주 한 병 더 주세요.|g1 b2|Un kimbap et une bière. Ah, encore une bière, s’il vous plaît.
+6|우리는 세 명이에요. 라면 세 그릇 주세요. 저는 물도 주세요.|r3 e1|Nous sommes trois. Trois ramyeons, s’il vous plaît. Pour moi, une eau aussi.
+6|저는 술을 못 마셔요. 물 한 병하고 만두 여덟 개 주세요.|e1 m8|Je ne peux pas boire d’alcool. Une eau et huit raviolis, s’il vous plaît.
+6|라면은 매워요? 그럼 라면 말고 김밥 두 줄 주세요.|g2|Le ramyeon est piquant ? Alors pas de ramyeon, deux kimbaps, s’il vous plaît.
+6|친구는 라면 한 그릇, 저는 김밥 두 줄 주세요. 맥주는 두 병 주세요.|r1 g2 b2|Un ramyeon pour mon amie, deux kimbaps pour moi. Et deux bières, s’il vous plaît.
+6|배가 안 고파요. 만두 두 개만 주세요.|m2|Je n’ai pas faim. Seulement deux raviolis, s’il vous plaît.
+6|네 명이에요. 물은 네 병, 김밥은 다섯 줄 주세요.|e4 g5|Nous sommes quatre. Quatre eaux et cinq kimbaps, s’il vous plaît.
+7|모두 오천 원이에요.|5000|Ça fait cinq mille wons en tout.
+7|모두 만 이천 원이에요.|12000|Ça fait douze mille wons en tout.
+7|모두 팔천오백 원이에요.|8500|Ça fait huit mille cinq cents wons en tout.
+7|모두 이만 삼천 원이에요.|23000|Ça fait vingt-trois mille wons en tout.
+7|모두 만 육천 원이에요.|16000|Ça fait seize mille wons en tout.
+7|모두 삼만 칠천 원이에요.|37000|Ça fait trente-sept mille wons en tout.
+8|모두 사만 구천오백 원이에요.|49500|Ça fait quarante-neuf mille cinq cents wons en tout.
+8|모두 십이만 원이에요.|120000|Ça fait cent vingt mille wons en tout.
+8|모두 만 천팔백 원이에요.|11800|Ça fait onze mille huit cents wons en tout.
+8|모두 육만 이천칠백 원이에요.|62700|Ça fait soixante-deux mille sept cents wons en tout.
+8|모두 이만 구백 원이에요.|20900|Ça fait vingt mille neuf cents wons en tout.
+8|모두 십오만 사천 원이에요.|154000|Ça fait cent cinquante-quatre mille wons en tout.

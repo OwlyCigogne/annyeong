@@ -1,0 +1,1888 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1d1a4b">
+<title>Annyeong</title>
+<meta name="description" content="Apprendre le coréen en français, depuis zéro : le hangeul, les premières phrases, l’écoute et la révision.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Ccircle cx='60' cy='60' r='52' fill='%232f4a43' stroke='%232e1f3b' stroke-width='7'/%3E%3Ccircle cx='60' cy='60' r='40' fill='%23fffdf6'/%3E%3Crect x='38' y='28' width='18' height='16' rx='4' fill='%23ffd23f'/%3E%3Crect x='62' y='28' width='18' height='16' rx='4' fill='%23ff8b3d'/%3E%3Ccircle cx='43' cy='66' r='8' fill='%232e1f3b'/%3E%3Ccircle cx='77' cy='66' r='8' fill='%232e1f3b'/%3E%3Cpath d='M48 80q12 13 24 0' fill='none' stroke='%232e1f3b' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Jua&family=Noto+Sans+KR:wght@500;700&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* la nuit : enc = texte clair, trait = contours, encre = texte posé sur une couleur vive */
+:root{color-scheme:dark;--enc:#fff5ea;--trait:#120c2b;--encre:#2e1f3b;--fond:#241d4d;--carte:#3a3070;--doux:#2d2559;--gris:#c8bee0;--corail:#ff9186;--corail2:#d9635c;--jade:#7fe0bd;--jade1:#23565c;--rouge:#ffa196;--rouge1:#5c2b50;--soleil:#ffd166;--bleu:#a3d3ff;--tuile:#56617c;--fun:"Lilita One",Jua,Rubik,system-ui,sans-serif;--txt:Rubik,"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;--ko:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic","Noto Sans CJK KR",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--fond);scroll-padding-top:76px}
+body{margin:0;color:var(--enc);font:18px/1.45 var(--txt);min-height:100vh;min-height:100svh;display:flex;flex-direction:column;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,p,ul{margin:0}h1,h2,h3,button,.fun{font-family:var(--fun);font-weight:400}
+h2{font-size:27px;line-height:1.15;text-wrap:balance}h3{font-size:21px;line-height:1.2}
+[hidden]{display:none!important}[lang=ko]{font-family:var(--ko);font-weight:500;word-break:keep-all}
+button{font-size:20px;min-height:54px;padding:10px 18px;border:3px solid var(--trait);border-radius:18px;background:var(--corail);color:var(--encre);box-shadow:inset 0 -5px 0 var(--corail2);cursor:pointer;line-height:1.2;touch-action:manipulation}
+button:active{transform:translateY(2px)}button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:4px solid var(--bleu);outline-offset:2px}
+button.alt,button.li,.opts button,.tuiles button,.pose button,.tab button,.seg button,.pave button{color:var(--enc)}
+button.alt{background:var(--carte);box-shadow:inset 0 -5px 0 var(--doux)}
+button.txt{color:var(--enc);background:none;border-color:transparent;box-shadow:none;font:500 17px/1.2 var(--txt);text-decoration:underline;text-underline-offset:4px;min-height:46px}
+button:disabled{background:#332a63;color:#b3a8d3;box-shadow:none;cursor:default}
+@media(hover:hover){button:not(.txt):not(:disabled):hover{filter:brightness(1.04)}}
+header{position:relative;z-index:3;width:100%;max-width:680px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top)) 16px 6px;display:flex;align-items:center;gap:12px;min-height:66px}
+header h1{font-size:37px;line-height:1;flex:1}header button{flex:none;min-height:48px;font-size:17px;padding:6px 14px 8px}header .ic{width:52px;padding:0;display:grid;place-items:center}header svg{width:26px;height:26px;display:block}
+header .rt{display:flex;align-items:center;gap:5px;padding-left:9px}header .rt svg{width:20px;height:20px}header .rt+h1{font-size:27px;text-align:right}
+body:not(.acc) header{position:sticky;top:0;background:var(--fond)}
+.lg{display:inline-flex;white-space:nowrap}.lg i{font-style:normal;display:inline-block;color:#ff7b6b;-webkit-text-stroke:.16em var(--trait);paint-order:stroke fill;transform:rotate(-7deg);margin-right:.035em}
+.lg i:nth-child(4n+2){color:#ffd166;transform:rotate(5deg) translateY(.05em)}.lg i:nth-child(4n+3){color:#6fd3ae;transform:rotate(-4deg)}.lg i:nth-child(4n+4){color:#8dc3f5;transform:rotate(7deg) translateY(-.04em)}
+.barre{flex:1;height:20px;border:3px solid var(--trait);border-radius:11px;background:var(--carte);overflow:hidden}.barre i{display:block;height:100%;width:0;background:#6fd3ae;transition:width .35s}
+#tps{font:500 17px var(--txt);flex:none;min-width:46px;text-align:right}
+body{--sc:clamp(190px,calc(100svh - 425px),400px)}body.deb{--sc:clamp(170px,calc(100svh - 484px),400px)}
+#scene{position:absolute;inset:0 0 auto;height:calc(66px + var(--sc));overflow:hidden}#scene>svg{width:100%;height:100%;display:block}
+body.acc main{margin-top:var(--sc)}
+main{position:relative;flex:1;width:100%;max-width:680px;margin:0 auto;display:flex;flex-direction:column}
+/* l'accueil : la page commence par une colline où sont posés les personnages */
+.sol{display:none;position:absolute;z-index:2;left:50%;width:100vw;transform:translateX(-50%);top:-30px;height:44px}.acc .sol{display:block}.sol svg{width:100%;height:100%;display:block}
+.perso{position:absolute;z-index:1;bottom:calc(100% + 12px);width:104px;cursor:pointer;border:0;background:none;box-shadow:none;padding:0;min-height:0;filter:none!important}.perso svg{width:100%;display:block;animation:souffle 2.6s ease-in-out infinite alternate;transform-origin:50% 100%}.perso.g{left:18px}.perso.d{right:24px;width:94px}.perso.d svg{animation-delay:-1.3s}.perso.hop svg{animation:hop .5s}
+.bulle{position:absolute;z-index:4;bottom:calc(100% + 128px);left:16px;right:16px;margin:auto;width:fit-content;background:var(--carte);border:3px solid var(--trait);border-radius:16px;padding:6px 16px;text-align:center;font-size:17px}.bulle b{font-size:22px;display:block}
+@keyframes souffle{to{transform:scale(1.025,.965)}}@keyframes hop{40%{transform:translateY(-18px)}}@keyframes pop{0%{transform:scale(.94)}60%{transform:scale(1.02)}}
+#app{flex:1;display:flex;flex-direction:column;gap:14px;padding:12px 16px calc(18px + env(safe-area-inset-bottom));background:var(--fond)}.acc #app{padding-top:30px;box-shadow:0 0 0 100vmax var(--fond);clip-path:inset(0 -100vmax -100vmax)}
+#app>*{width:100%;max-width:560px;margin-left:auto;margin-right:auto}
+.grand{min-height:82px;font-size:27px;padding:10px 14px 16px}.grand small{display:block;font:500 16px/1.3 var(--txt);margin-top:2px}
+.deux{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.c{text-align:center}.gris{color:var(--gris);font-size:16px}
+.ask{text-align:center;font-size:21px;font-weight:500;line-height:1.3;text-wrap:balance}
+.hz{font:700 clamp(54px,19vw,96px)/1.15 var(--ko);text-align:center}.hz.l{font-size:clamp(36px,11vw,58px)}.hz.xl{font-size:clamp(28px,8vw,38px)}
+.lat{font-size:21px;font-weight:500;color:var(--bleu);text-align:center;line-height:1.3}.dit{font:500 18px var(--ko);color:var(--gris)}
+.fr{font-size:25px;font-weight:700;text-align:center;line-height:1.25;text-wrap:balance}
+.opts{display:grid;gap:10px}.opts.g2{grid-template-columns:1fr 1fr}.opts.g3{grid-template-columns:repeat(3,1fr)}
+.opts button{background:var(--carte);box-shadow:inset 0 -5px 0 var(--doux);font:500 19px/1.25 var(--txt);min-height:60px;padding:9px 12px 13px}.opts button[lang]{font:700 24px/1.25 var(--ko)}.opts.sy button{font-size:46px;min-height:104px}
+.son{color:var(--encre)!important;align-self:center;width:116px!important;height:116px;border-radius:50%;padding:0;display:grid;place-items:center;background:var(--soleil);box-shadow:inset 0 -6px 0 #d9a52f}.son svg{width:56px;height:56px}
+.son.p{width:60px!important;height:54px;min-height:0;border-radius:17px;flex:none;box-shadow:inset 0 -4px 0 #d9a52f}.son.p svg{width:30px;height:30px}
+.feuille{background:var(--carte);border:4px solid var(--trait);border-radius:24px;padding:16px;display:flex;flex-direction:column;gap:9px;align-items:center;animation:pop .25s}.feuille>p{text-align:center}.note{font-size:17px;line-height:1.4}
+.res{font:400 27px/1.2 var(--fun);text-align:center;display:flex;align-items:center;justify-content:center;gap:8px}.res svg{width:74px;flex:none}.res.ok{color:var(--jade)}.res.no{color:var(--rouge)}
+.pied{margin-top:auto!important;display:flex;flex-direction:column;gap:4px;padding-top:8px}.pied button:not(.txt){width:100%;min-height:62px;font-size:23px}
+.jeu .pied{position:sticky;bottom:0;background:linear-gradient(transparent,var(--fond) 10px);padding:12px 0 calc(8px + env(safe-area-inset-bottom));margin-bottom:calc(-10px - env(safe-area-inset-bottom));z-index:2}
+.quiz #app>.ask+*:not(.opts):not(.tuiles),.quiz #app>.opts,.quiz #app>.tuiles{margin-top:auto}
+/* explications */
+.exp{display:flex;flex-direction:column;gap:12px}.exp>p{font-size:18px}.exp b{font-weight:700}
+.for{color:var(--encre);background:var(--soleil);border:3px solid var(--trait);border-radius:16px;padding:10px 12px;display:flex;flex-wrap:wrap;gap:4px 22px;justify-content:center;font-weight:700;font-size:18px;text-align:center}
+.ast{border-left:5px solid #6fd3ae;padding:2px 0 2px 12px;font-size:17px}
+.ex{background:var(--carte);border:3px solid var(--trait);border-radius:18px;padding:10px 12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center}.ex [lang]{font-size:23px;font-weight:700;line-height:1.35}.ex .lat{text-align:left;font-size:17px}.ex .f{font-size:17px}.ex .mm,.feuille .mm{grid-column:1/-1}
+.mm{display:flex;flex-wrap:wrap;gap:5px;justify-content:flex-start;margin-top:4px}.feuille .mm{justify-content:center}.mm span{background:var(--fond);border:2px solid #5b4f95;border-radius:10px;padding:3px 8px 4px;text-align:center;font-size:15px;line-height:1.2}.mm b{display:block;font:700 18px/1.25 var(--ko)}.mm .pt{background:var(--jade1);border-color:#4c9c8f}
+.ls{display:grid;gap:9px}.lt{display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--carte);border:3px solid var(--trait);border-radius:18px;padding:8px 10px}.lt>svg{width:58px;height:58px}.lt b{font-size:20px;color:var(--bleu)}.lt p{font-size:16px;line-height:1.3}
+.mot{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;background:var(--carte);border:3px solid var(--trait);border-radius:18px;padding:9px 12px}.mot [lang]{font-size:26px;font-weight:700;line-height:1.25}.mot .lat{text-align:left;font-size:17px;display:inline}.mot .f{font-weight:500}.mot .n{font-size:16px;color:var(--gris);line-height:1.35;grid-column:1/-1}
+/* tuiles à poser */
+.pose{min-height:78px;padding:10px;border:3px dashed #7d70b5;border-radius:18px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-content:center;align-items:center;background:#2c2459}.tuiles{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.tuiles button,.pose button{font:700 24px/1.2 var(--ko);min-height:56px;min-width:56px;padding:6px 13px 10px;background:var(--carte);box-shadow:inset 0 -4px 0 var(--doux)}.tuiles button:disabled{opacity:.3}.pose .hz{font-size:54px;min-height:62px}
+.tuiles.lt2 button{font-size:30px;min-width:64px;min-height:64px}
+/* listes */
+.grp{display:grid}.li{display:flex;align-items:center;gap:12px;text-align:left;background:none;border:0;border-bottom:2px solid #423878;border-radius:0;box-shadow:none;font:400 17px/1.3 var(--txt);padding:10px 2px;min-height:70px;width:100%}.li>b{flex:none;width:54px;height:54px;border:3px solid var(--trait);border-radius:16px;background:var(--carte);display:grid;place-items:center;font:700 26px/1 var(--ko)}.li.ok>b{color:var(--encre);background:#6fd3ae}.li.ici>b{color:var(--encre);background:var(--corail)}.li>span{flex:1}.li strong{display:block;font-size:19px;font-weight:500;line-height:1.25}.li small{font-size:16px;color:var(--gris)}
+.li::after{content:"";width:10px;height:10px;border:solid var(--gris);border-width:3px 3px 0 0;transform:rotate(45deg);margin-right:6px;flex:none}.li.s::after{display:none}
+.tab{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:8px}.tab button{background:var(--carte);box-shadow:inset 0 -4px 0 var(--doux);padding:6px 2px 9px;display:grid;justify-items:center}.tab svg{width:38px;height:38px}.tab small{font:500 15px var(--txt);color:var(--bleu)}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:7px}.seg button{background:var(--carte);box-shadow:inset 0 -5px 0 var(--doux);padding:8px 2px 12px;font-size:18px}.seg button[aria-pressed=true]{color:var(--encre);background:#6fd3ae;box-shadow:inset 0 -5px 0 #3f9f7d}
+.rg{background:var(--carte);border:3px solid var(--trait);border-radius:20px;padding:13px 14px;display:grid;gap:9px}.rg>b{font-weight:700}
+input{width:100%;min-height:56px;font:500 19px var(--txt);border:3px solid var(--trait);border-radius:16px;background:var(--carte);color:var(--enc);padding:6px 16px}input::placeholder{color:#b9aed6}
+.alerte{background:var(--rouge1);border:3px solid var(--trait);border-radius:16px;padding:10px 14px;font-size:17px;text-align:center}
+.chif{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);text-align:center;gap:8px}.chif b{display:block;font:400 36px/1.1 var(--fun);color:var(--jade)}.chif span{font-size:16px;color:var(--gris);line-height:1.25;display:block}
+/* tracé */
+#app>.ardoise{width:min(100%,46svh,400px);aspect-ratio:1;background:var(--carte);border:4px solid var(--trait);border-radius:24px;position:relative;touch-action:none;user-select:none;-webkit-user-select:none;cursor:crosshair}.ardoise svg{width:100%;height:100%;display:block;overflow:visible}.ardoise .t{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:11;stroke:#544a8c}.ardoise .t.fait{stroke:var(--enc)}.ardoise .t.ici{stroke:#ffd9a0}.ardoise .doigt{fill:none;stroke:var(--corail2);stroke-width:8;stroke-linecap:round;stroke-linejoin:round}
+/* le stand */
+.stand{position:relative;border:4px solid var(--trait);border-radius:22px;overflow:hidden;background:#5a3b6e;min-height:150px;display:flex;align-items:flex-end;gap:8px;padding:38px 12px 0}.stand::before{content:"";position:absolute;inset:0 0 auto;height:30px;background:repeating-linear-gradient(90deg,#ff7b3d 0 34px,#fff 34px 68px);border-bottom:4px solid var(--trait)}.stand>svg{width:104px;flex:none;margin-bottom:-6px}.stand .par{flex:1;background:var(--carte);border:3px solid var(--trait);border-radius:18px;padding:9px;margin-bottom:16px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:16px;min-height:74px;text-align:center}
+.plats{display:grid;gap:8px}.plat{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--carte);border:3px solid var(--trait);border-radius:18px;padding:4px 8px}.plat>svg{width:52px;height:46px}.plat [lang]{font-size:20px}.qte{display:flex;align-items:center;gap:6px}.qte button{min-height:48px;width:48px;padding:0 0 4px;font-size:26px}.qte b{width:30px;text-align:center;font:400 26px var(--fun)}
+.prix{font:400 40px/1.2 var(--fun);text-align:center;min-height:52px}.pave{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.pave button{background:var(--carte);box-shadow:inset 0 -5px 0 var(--doux);font-size:26px}
+.ligne{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;background:var(--carte);border:3px solid var(--trait);border-radius:6px 20px 20px 20px;padding:9px 12px;width:92%!important;margin-left:0!important}.ligne.b{border-radius:20px 6px 20px 20px;background:var(--jade1);margin-left:auto!important;margin-right:0!important}.ligne [lang]{font-size:21px;font-weight:700;line-height:1.4}.ligne .lat{text-align:left;font-size:16px}.ligne .f{font-size:17px}
+.juste,.faux{color:var(--encre)!important}.juste{background:#6fd3ae!important}.faux{background:#ffb3a8!important}
+dialog{border:4px solid var(--trait);border-radius:24px;background:var(--fond);color:var(--enc);padding:22px 20px;width:min(92vw,400px);text-align:center}dialog::backdrop{background:rgba(10,6,28,.7)}dialog p{margin:8px 0 16px}dialog button{width:100%;margin-top:10px}
+a{color:var(--bleu)}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(min-width:700px){#app{padding-left:26px;padding-right:26px}.perso{width:128px}.perso.d{width:116px}.perso.g{left:60px}.perso.d{right:70px}.bulle{bottom:calc(100% + 160px)}body:not(.acc) #app{padding-top:22px}}
+@media(max-height:620px){.son:not(.p){width:88px!important;height:88px}.opts.sy button{min-height:84px}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+.duo{display:flex;justify-content:center;gap:10px;height:124px}.duo svg{height:100%;flex:none}.jx{align-items:stretch}.jx .duo{height:92px}.pf{font-size:21px}
+.vd{display:inline-block;min-width:1.5em;border-bottom:5px solid var(--corail2)}.mmb{grid-column:1/-1;justify-self:start;min-height:40px!important;padding:4px 0}
+.li.pt{min-height:54px;padding:6px 2px}.li.pt>b{width:38px;height:38px;border-radius:12px;font:400 18px/1 var(--fun)}.li b.pe{font-size:18px}.ligne.lit{outline:4px solid var(--soleil);outline-offset:1px}
+@media(max-width:350px){.deux button{padding-left:4px;padding-right:4px;font-size:15px}}
+/* même épaisseur de trait pour le décor et les personnages */
+#scene svg *{vector-effect:non-scaling-stroke}
+</style>
+</head>
+<body>
+<div id="scene" aria-hidden="true"></div>
+<header id="haut"></header>
+<main><div class="sol" aria-hidden="true"></div><section id="app"></section></main>
+<dialog id="dq" aria-labelledby="dqt"><h2 id="dqt"></h2><p id="dqp"></p><button type="button" id="dqn"></button><button type="button" class="alt" id="dqo"></button></dialog>
+<div id="dire" class="vh" aria-live="polite"></div>
+<script id="hangeul" type="text/plain">
+# Tes six premières voyelles|아|a, eo, o, u, eu, i
+= Le coréen s’écrit par blocs
+> Le hangeul est un vrai alphabet : chaque dessin est un son. Il y a 24 lettres de base, et on peut toutes les apprendre.
+> On ne les met pas en ligne comme en français. On les range dans un <b>bloc</b>, et un bloc = une syllabe.
++ ㅎ + ㅏ + ㄴ = 한   (h + a + n = han)
+> Un bloc commence toujours par une consonne. S’il n’y a pas de consonne, on met un rond muet, <b>ㅇ</b>, pour garder la place.
+q À quoi sert le ㅇ dans 아 ?|Il garde la place, il ne se prononce pas;Il se lit « o »;Il se lit « ng »|Au début d’un bloc, ㅇ est muet : 아 se lit simplement « a ».
+= Les voyelles debout : ㅏ ㅓ ㅣ
+> Ces voyelles sont des traits debout. La consonne se met <b>à gauche</b>.
+L ㅏ|아|a|comme dans « ami »
+L ㅓ|어|eo|comme le « o » de « pomme », bouche ouverte, lèvres détendues
+L ㅣ|이|i|comme dans « midi »
+? Le petit trait montre la différence : à droite, c’est ㅏ (a). À gauche, c’est ㅓ (eo).
+o 아 어
+o 아 이 어
+= Les voyelles couchées : ㅗ ㅜ ㅡ
+> Ces voyelles sont des traits couchés. La consonne se met <b>au-dessus</b>.
+L ㅗ|오|o|comme le « o » de « vélo », lèvres bien rondes
+L ㅜ|우|u|comme « ou » dans « loup »
+L ㅡ|으|eu|dis « ou », mais étire les lèvres comme pour sourire
+? Le petit trait monte pour ㅗ (o) et descend pour ㅜ (ou). ㅡ n’a pas de petit trait.
+o 오 우
+o 우 으
+= Le piège : ㅓ ou ㅗ ?
+> Pour une oreille française, les deux ressemblent à « o ». Regarde-toi dans un miroir : pour ㅗ, tes lèvres forment un rond. Pour ㅓ, elles restent détendues et la bouche s’ouvre.
+o 어 오
+o 어 오
+q Dans quel son les lèvres sont-elles bien rondes ?|오;어|오, comme dans « vélo ». Pour 어, la bouche est ouverte et détendue.
+= Tes premiers mots
+w 아이|enfant
+w 오이|concombre
+w 이|deux ; dent|Le même mot a plusieurs sens, comme souvent en coréen.
+w 오|cinq
+# Cinq consonnes|나|ㄱ ㄴ ㄷ ㄹ ㅁ
+= La consonne et la voyelle
+> On met la consonne à gauche d’une voyelle debout, ou au-dessus d’une voyelle couchée.
++ ㄴ + ㅏ = 나 (na)   ㄴ + ㅗ = 노 (no)
+L ㄴ|나|n|comme dans « nez »
+L ㅁ|마|m|comme dans « main »
+o 나 마
+b 나
+b 모
+= ㄱ et ㄷ : entre deux sons
+> <b>ㄱ</b> est entre « k » et « g ». En début de mot, il ressemble à un k très doux. Entre deux voyelles, c’est un vrai « g ».
+> <b>ㄷ</b> fait pareil entre « t » et « d ».
+L ㄱ|가|g|entre « k » et « g », sans souffle fort
+L ㄷ|다|d|entre « t » et « d », sans souffle fort
+? Dans 가구 (meuble), le premier ㄱ sonne presque « k », le second « g ». C’est la même lettre.
+o 가 다
+o 나 다
+= ㄹ : ni r, ni l
+> La langue tape une seule fois derrière les dents du haut, comme le « r » espagnol de « pero ». Ce n’est jamais le r français de la gorge.
+L ㄹ|라|r|un « r » tapé du bout de la langue
+o 라 나
+o 다 라
+q Comment dit-on le ㄹ de 라 ?|La langue tape une fois derrière les dents;Avec la gorge, comme en français;Comme un « l » très long|Un seul petit coup de langue, très rapide.
+= Lis tes premiers vrais mots
+w 나무|arbre
+w 나라|pays
+w 머리|tête ; cheveux
+w 다리|jambe ; pont
+w 고기|viande
+w 구두|chaussures habillées
+# Encore quatre consonnes|하|ㅂ ㅅ ㅈ ㅎ
+= ㅂ et ㅈ
+> <b>ㅂ</b> est entre « p » et « b ». <b>ㅈ</b> est entre « tch » et « dj ». Comme ㄱ et ㄷ, ils sont plus doux entre deux voyelles.
+L ㅂ|바|b|entre « p » et « b »
+L ㅈ|자|j|entre « tch » et « dj »
+o 바 마
+o 자 다
+= ㅅ et ㅎ
+> <b>ㅅ</b> est un « s » léger. Devant ㅣ, il devient presque « ch » : 시 se dit « chi ».
+> <b>ㅎ</b> est un « h » qu’on entend vraiment : souffle un peu d’air, comme pour faire de la buée.
+L ㅅ|사|s|un « s » léger ; « ch » devant ㅣ
+L ㅎ|하|h|un vrai souffle, comme dans l’anglais « hello »
+o 사 자
+o 하 아
+? ㅅ ressemble à une personne debout. ㅈ, c’est ㅅ avec un toit.
+q Comment lis-tu 시 ?|chi;si;ti|Devant ㅣ, ㅅ se prononce presque « ch ». On l’écrit quand même « si » en lettres latines.
+= Des mots que tu reconnais déjà
+w 바나나|banane
+w 버스|bus
+w 주스|jus
+w 모자|chapeau
+w 바다|mer
+w 하나|un (pour compter)
+w 비|pluie
+b 모자
+# Les voyelles avec un petit « y »|야|ㅑ ㅕ ㅛ ㅠ
+= Un trait de plus, un « y » de plus
+> Ajoute un deuxième petit trait, et la voyelle commence par « y », comme dans « yaourt ».
++ ㅏ a → ㅑ ya   ㅓ eo → ㅕ yeo   ㅗ o → ㅛ yo   ㅜ u → ㅠ yu
+L ㅑ|야|ya|comme dans « yaourt »
+L ㅕ|여|yeo|« y » + le « o » ouvert de « pomme »
+L ㅛ|요|yo|« y » + le « o » de « vélo »
+L ㅠ|유|yu|comme « you »
+o 야 여
+o 요 유
+o 여 요
+? Tu vas voir 요 partout : c’est la petite fin qui rend une phrase polie.
+q Que se passe-t-il quand on ajoute un deuxième petit trait ?|On ajoute le son « y » devant;Le son devient plus long;Rien ne change|ㅏ « a » devient ㅑ « ya ».
+= Des mots avec y
+w 우유|lait
+w 여자|femme
+w 야구|baseball|C’est le sport le plus populaire en Corée.
+w 요리|cuisine (préparer à manger)
+w 여기|ici
+w 휴지|mouchoir en papier, papier toilette
+b 우유
+# Les consonnes soufflées|카|ㅋ ㅌ ㅍ ㅊ
+= Un trait de plus, du souffle en plus
+> Mets ta main devant ta bouche. Avec ces quatre lettres, tu dois sentir l’air.
++ ㄱ → ㅋ   ㄷ → ㅌ   ㅂ → ㅍ   ㅈ → ㅊ
+L ㅋ|카|k|un « k » avec beaucoup d’air
+L ㅌ|타|t|un « t » avec beaucoup d’air
+L ㅍ|파|p|un « p » avec beaucoup d’air
+L ㅊ|차|ch|« tch » avec beaucoup d’air
+? ㅋㅋㅋ dans un message veut dire « mdr » : c’est le bruit d’un rire.
+= Doux ou soufflé ?
+> Écoute bien l’air après la consonne. Le son soufflé est aussi dit un peu plus haut.
+o 가 카
+o 다 타
+o 바 파
+o 자 차
+q Quelle lettre est la version soufflée de ㅂ ?|ㅍ;ㅃ;ㅁ|ㅂ → ㅍ : la même bouche, avec plus d’air.
+= Des mots faciles à deviner
+w 커피|café
+w 토마토|tomate
+w 피자|pizza
+w 카드|carte
+w 치마|jupe
+w 기차|train
+w 포도|raisin
+b 커피
+# Les consonnes serrées|까|ㄲ ㄸ ㅃ ㅆ ㅉ
+= Deux fois la lettre, zéro souffle
+> On serre la gorge, on bloque un tout petit instant, puis on lâche d’un coup, sans air.
+> Bonne nouvelle : le « k » de « café », le « t » de « table » et le « p » de « papa », dits à la française, en sont très proches !
+L ㄲ|까|kk|le « c » sec de « café »
+L ㄸ|따|tt|le « t » sec de « table »
+L ㅃ|빠|pp|le « p » sec de « papa »
+L ㅆ|싸|ss|un « s » fort et tendu
+L ㅉ|짜|jj|un « tch » sec, sans air
+o 가 까
+o 다 따
+o 사 싸
+= Les trois cousines
+> Voilà le plus grand piège du coréen. Il y a trois sons là où le français n’en a que deux.
++ 가 doux   카 soufflé   까 serré
+? Le test de la main : beaucoup d’air pour 카, un peu pour 가, rien pour 까.
+o 가 카 까
+o 바 파 빠
+o 자 차 짜
+q Lequel se dit sans aucun souffle ?|까;카;가|La lettre double est serrée : pas d’air du tout.
+= Des mots avec des sons serrés
+w 아빠|papa
+w 오빠|grand frère (dit par une femme)|On l’entend sans arrêt dans les séries. Une femme le dit aussi à un ami ou à un petit ami un peu plus âgé.
+w 토끼|lapin
+w 코끼리|éléphant
+w 또|encore, de nouveau
+w 싸요|c’est bon marché
+w 비싸요|c’est cher
+b 토끼
+# Les voyelles composées|왜|ㅐ ㅔ ㅘ ㅝ ㅢ…
+= ㅐ et ㅔ : le son « è »
+> Aujourd’hui, presque tous les Coréens prononcent ces deux lettres pareil. Il faut juste retenir l’orthographe.
+L ㅐ|애|ae|comme « è » dans « mère »
+L ㅔ|에|e|presque pareil : « è » ou « é »
+L ㅖ|예|ye|« y » + « è »
+L ㅒ|얘|yae|« yè » aussi ; il est rare
+w 네|oui
+w 개|chien
+w 노래|chanson
+w 어제|hier
+= Le son « w » : deux voyelles collées
+> Dis vite les deux voyelles l’une après l’autre, elles se fondent.
++ ㅗ + ㅏ = ㅘ (wa)   ㅜ + ㅓ = ㅝ (wo)   ㅜ + ㅣ = ㅟ (wi)
+L ㅘ|와|wa|comme « oi » dans « oiseau »
+L ㅝ|워|wo|« w » + le « o » ouvert de « pomme »
+L ㅟ|위|wi|comme le mot « oui »
+L ㅚ|외|oe|« wè », comme dans « ouais »
+L ㅙ|왜|wae|« wè » aussi
+L ㅞ|웨|we|« wè » encore : les trois se prononcent pareil
+o 와 워
+o 위 워 와
+w 사과|pomme
+w 왜|pourquoi
+w 뭐|quoi
+w 회사|entreprise, bureau
+w 돼지|cochon
+= ㅢ : un son qui change
+> Dis ㅡ puis ㅣ très vite, sans arrondir les lèvres. C’est le cas en début de mot.
+L ㅢ|의|ui|ㅡ + ㅣ très vite
+o 의 위
+w 의자|chaise
+w 의사|médecin
+q Que veux-tu retenir sur 왜, 외 et 웨 ?|Ils se prononcent presque pareil;Ce sont trois sons très différents;Ils sont muets|Les trois se disent « wè ». Seule l’orthographe change.
+# La consonne du bas|한|le batchim : ㄴ ㅁ ㅇ ㄹ
+= Un étage en dessous
+> Une consonne peut se placer <b>en bas du bloc</b>. Elle s’appelle <b>batchim</b> (받침, « le support »).
++ ㅅ + ㅏ + ㄴ = 산 (san, montagne)
+> On ne la sépare pas : 산 est une seule syllabe, dite d’un coup.
+w 산|montagne
+w 눈|œil ; neige
+w 문|porte
+b 산
+= ㅇ en bas devient « ng »
+> Muet en haut, ㅇ se prononce <b>« ng »</b> en bas, comme à la fin de « parking ».
+w 방|chambre, pièce
+w 가방|sac
+w 빵|pain|Le mot vient du portugais « pão ».
+o 반 방
+o 산 상
+q Dans 안녕, où est-ce que ㅇ se prononce ?|En bas de 녕;En haut de 안;Nulle part|안 : le ㅇ du haut est muet. 녕 : celui du bas se dit « ng ».
+= ㅁ et ㄹ en bas
+> Avec <b>ㅁ</b>, ferme vraiment la bouche. Avec <b>ㄹ</b>, garde la langue collée en haut : c’est un « l ».
+w 물|eau
+w 사람|personne
+w 김치|kimchi
+w 서울|Séoul
+w 한국|Corée du Sud
+o 감 간 강
+o 물 문
+b 물
+# Les sons qui s’arrêtent|밥|le batchim : ㄱ ㄷ ㅂ et la liaison
+= On bloque, on ne lâche pas
+> En bas d’un bloc, ㄱ, ㄷ et ㅂ se coupent net. La bouche se met en place, mais on n’entend pas la fin.
+w 밥|riz cuit ; repas
+w 책|livre
+w 집|maison
+w 약|médicament
+o 밥 밤
+o 박 밥 밧
+q Comment dit-on la fin de 밥 ?|On ferme les lèvres sans les rouvrir;Comme « pe » dans « soupe »;On ne dit pas la lettre|Les lèvres se ferment et le son s’arrête là.
+= Sept sons, pas plus
+> Beaucoup de lettres s’écrivent en bas, mais il n’y a que <b>sept sons</b> possibles : ㄱ ㄴ ㄷ ㄹ ㅁ ㅂ ㅇ.
++ ㅅ ㅆ ㅈ ㅊ ㅌ ㅎ en bas → son ㄷ   ㅋ ㄲ → ㄱ   ㅍ → ㅂ
+w 옷|vêtement
+w 꽃|fleur
+w 앞|devant
+w 부엌|cuisine (la pièce)
+q 낫, 낮 et 낯 ont trois lettres différentes en bas. On les prononce…|tous les trois pareil;de trois façons;avec un « s » à la fin|Les trois se disent [낟], avec un arrêt net.
+= La liaison, comme en français
+> Si le bloc suivant commence par ㅇ, la consonne du bas <b>glisse</b> à sa place. C’est comme « les amis » → « lé-zami ».
++ 음악 → [으막]   한국어 → [한구거]
+w 음악|musique
+w 한국어|le coréen (la langue)
+w 단어|mot
+q Comment prononce-t-on 옷이 ?|[오시];[옫이];[옷히]|Le ㅅ glisse dans le rond vide : 오시.
+q Comment prononce-t-on 물이 ?|[무리];[물리];[무이]|Le ㄹ glisse et redevient un r tapé.
+# Les sons qui se mélangent|감|lire comme on parle
+= Devant ㄴ et ㅁ, le son passe par le nez
+> Quand ㄱ, ㄷ ou ㅂ rencontre ㄴ ou ㅁ, il devient plus facile à dire.
++ ㅂ + ㄴ → [ㅁㄴ]   ㄱ + ㅁ → [ㅇㅁ]   ㄷ + ㄴ → [ㄴㄴ]
+w 감사합니다|merci (très poli)
+w 작년|l’année dernière
+w 한국말|le coréen (parlé)
+q On écrit 감사합니다. Que dit-on ?|감사함니다;감사합이다;감사하니다|Le ㅂ devant ㄴ se dit ㅁ.
+= Le ㅎ souffle ou disparaît
+> Contre ㄱ, ㄷ, ㅂ ou ㅈ, le ㅎ se fond en une lettre soufflée. Entre deux voyelles, en bas d’un bloc, il disparaît.
++ ㄱ + ㅎ → [ㅋ]   ㅎ + 아 → [아]
+w 축하해요|félicitations
+w 좋아요|c’est bien, d’accord
+w 백화점|grand magasin
+q Comment prononce-t-on 좋아요 ?|[조아요];[조하요];[졷아요]|Le ㅎ du bas disparaît devant une voyelle.
+= Lis les panneaux
+> Tu sais lire le hangeul ! Voici ce que tu verras partout à Séoul.
+w 화장실|toilettes
+w 입구|entrée
+w 출구|sortie
+w 지하철|métro
+w 약국|pharmacie
+w 편의점|supérette ouverte tard
+q Tu cherches la sortie du métro. Quel panneau suis-tu ?|출구;입구;약국|출구, la sortie. 입구, c’est l’entrée.
+b 출구
+</script>
+<script id="parler" type="text/plain">
+# Bonjour, merci, pardon|안녕|les mots de tous les jours
+= Dire bonjour
+> Le même mot sert le matin, l’après-midi et le soir. On incline un peu la tête en le disant.
+w 안녕하세요|bonjour|Mot à mot : « êtes-vous en paix ? ». On répond par le même mot.
+w 안녕|salut|Seulement entre amis ou à un enfant. Sert aussi à dire « salut » en partant.
+q Tu entres dans un magasin. Tu dis…|안녕하세요;안녕|안녕 est trop familier pour une personne que tu ne connais pas.
+= Deux façons de dire au revoir
+> Tout dépend de <b>qui part</b>. À la personne qui s’en va, on souhaite « va en paix ». À celle qui reste, « reste en paix ».
++ L’autre part → 안녕히 가세요   L’autre reste → 안녕히 계세요
+w 안녕히 가세요|au revoir (à qui part)
+w 안녕히 계세요|au revoir (à qui reste)
+? 가 veut dire « aller ». Tu entends 가 ? La personne s’en va.
+q Tu sors d’un café. La serveuse reste. Tu lui dis…|안녕히 계세요;안녕히 가세요|Elle reste : 계세요. Elle, elle te répondra 안녕히 가세요.
+= Merci et pardon
+w 감사합니다|merci (très poli)
+w 고마워요|merci (poli, plus doux)
+w 죄송합니다|pardon (très poli)
+w 미안해요|désolée, désolé
+w 괜찮아요|ça va, ce n’est pas grave|Sert aussi à refuser gentiment : « non merci, ça ira ».
+q Quelqu’un te bouscule et dit 죄송합니다. Tu réponds…|괜찮아요;감사합니다;안녕|« Ce n’est pas grave. »
+= Oui et non
+w 네|oui|Veut aussi dire « je t’écoute » au téléphone ou dans une conversation.
+w 아니요|non
+p 네 , 괜찮아요 .|Oui, ça va.
+p 아니요 , 괜찮아요 .|Non merci, ça ira.
+# Je suis…|저|se présenter
+= Le verbe va à la fin
+> En français : « je <b>suis</b> Anna ». En coréen : « moi, Anna <b>suis</b> ». Le verbe est toujours le dernier mot.
++ 저는 + nom + 이에요 / 예요
+* 저·는 안나·예요 .|Je suis Anna.
+* 저·는 학생·이에요 .|Je suis étudiante.
+w 저|je, moi (poli)
+w 학생|étudiante, étudiant
+w 회사원|employée, employé de bureau
+w 프랑스|France
+w 이름|nom, prénom
+? Le coréen ne change pas selon le genre : 학생 vaut pour une étudiante et pour un étudiant.
+= 이에요 ou 예요 ?
+> C’est le même verbe « être ». On choisit selon la dernière lettre du mot juste avant.
++ consonne en bas → 이에요   voyelle → 예요
+* 프랑스 사람·이에요 .|Je suis française.
+* 의사·예요 .|Elle est médecin.
+? Ce verbe ne change jamais selon la personne : je suis, tu es, elle est, c’est toujours pareil.
+x 저·는 의사·이에요 .|저·는 의사·예요 .|의사 finit par une voyelle : on met 예요.|Je suis médecin.
+q 학생…|이에요;예요|학생 finit par la consonne ㅇ : 이에요.
+= 는 ou 은 : « quant à… »
+> Cette petite syllabe se colle au mot dont on parle. Elle n’a pas d’équivalent en français : c’est comme dire « moi, … ».
++ voyelle → 는   consonne → 은
+* 제 이름·은 안나·예요 .|Je m’appelle Anna.
+* 민수 씨·는 한국 사람·이에요 .|Minsu est coréen.
+w 제|mon, ma, mes (poli)
+w 씨|après un prénom, par politesse|On dit 민수 씨, jamais seulement 민수 à quelqu’un qu’on connaît peu.
+w 선생님|professeure, professeur
+x 제 이름·는 안나·예요 .|제 이름·은 안나·예요 .|이름 finit par une consonne : on met 은.|Je m’appelle Anna.
+= Poser la question
+> Rien ne change, sauf la voix : elle monte à la fin.
+* 민수 씨·는 학생·이에요 ?|Minsu est étudiant ?
+w 만나서 반가워요|ravie, ravi de te rencontrer
+p 저·는 프랑스 사람·이에요 .|Je suis française.
+p 유나 씨·는 회사원·이에요 .|Yuna est employée de bureau.
+p 유나 씨·는 의사·예요 ?|Yuna est médecin ?
+p 제 이름·은 유나·예요 .|Je m’appelle Yuna.
+# Poli ou familier ?|요|choisir le bon ton
+= Trois façons de dire la même chose
+> En coréen, la fin du verbe montre ta relation avec la personne. Le sens ne change pas.
++ 고마워 (ami)   고마워요 (poli)   감사합니다 (très poli)
+? La règle la plus utile : tu ne sais pas laquelle choisir ? Prends la forme en <b>요</b>. Elle est polie et naturelle presque partout.
+w 고마워|merci (entre amis)
+q Tu remercies une vendeuse. Laquelle est à éviter ?|고마워;고마워요;감사합니다|Sans 요, c’est réservé aux amis et aux enfants.
+= 저 ou 나, 예요 ou 야
+> Entre amis proches, « je » devient 나 et le verbe perd son 요.
++ 저는 안나예요 → 나는 안나야
+* 저·는 안나·예요 .|Je suis Anna. (poli)
+* 나·는 안나·야 .|Je suis Anna. (entre amis)
+w 나|je, moi (entre amis)
+w 너|tu, toi (entre amis)
+w 친구|amie, ami
+? Dans les séries, quand deux personnages passent de 요 à la forme familière, leur relation vient de changer !
+= Le piège du « vous »
+> Le mot 당신 (« vous » dans les dictionnaires) sonne souvent froid ou agressif. On dit plutôt le <b>prénom + 씨</b>, ou le titre de la personne, même en lui parlant.
+* 민수 씨·는 학생·이에요 ?|Minsu, vous êtes étudiant ?
+q Tu veux demander à Yuna, ta collègue, si elle est coréenne. Tu dis…|유나 씨는 한국 사람이에요?;당신은 한국 사람이에요?;너는 한국 사람이야?|On utilise son prénom avec 씨, même en lui parlant.
+= La forme en 니다
+> On l’entend dans les annonces, aux informations, dans les discours : c’est la forme la plus officielle. 이에요 devient <b>입니다</b>.
+* 저·는 안나·입니다 .|Je suis Anna. (officiel)
+w 진짜|vraiment, pour de vrai
+w 진짜요?|c’est vrai ? (poli)
+p 저·는 학생·입니다 .|Je suis étudiante. (officiel)
+p 나·는 학생·이야 .|Je suis étudiante. (entre amis)
+p 유나·는 제 친구·예요 .|Yuna est mon amie.
+# Qu’est-ce que c’est ?|뭐|ceci, cela, qui, quoi
+= Ceci, cela, là-bas
+> Le coréen compte trois distances. <b>이</b> : près de moi. <b>그</b> : près de toi. <b>저</b> : loin de nous deux.
+w 이거|ceci (près de moi)
+w 그거|cela (près de toi)
+w 저거|cela là-bas (loin de nous)
+q Ton amie tient un sac. Tu en parles en disant…|그거;이거;저거|Près d’elle, donc 그거.
+= Quoi ? Qui ?
+> Le mot de la question prend la place de la réponse. L’ordre ne change pas.
++ 이거 + 뭐 + 예요 ?   이거 + 책 + 이에요 .
+* 이거 뭐·예요 ?|Qu’est-ce que c’est ?
+* 이거·는 책·이에요 .|C’est un livre.
+w 누구|qui
+w 핸드폰|téléphone portable|De l’anglais « hand phone » : « téléphone à main ».
+x 뭐·예요 이거·는 책 ?|이거 뭐·예요 ?|Le verbe reste à la fin, et 뭐 se place juste devant.|Qu’est-ce que c’est ?
+= Ce n’est pas…
+> Pour « ne pas être », il y a un verbe à part : <b>아니에요</b>. Le mot d’avant prend 이 ou 가.
++ consonne + 이 아니에요   voyelle + 가 아니에요
+* 저·는 학생·이 아니에요 .|Je ne suis pas étudiante.
+* 이거·는 커피·가 아니에요 .|Ce n’est pas du café.
+w 아니에요|ce n’est pas ; mais non !
+x 저·는 의사·이 아니에요 .|저·는 의사·가 아니에요 .|의사 finit par une voyelle : on met 가.|Je ne suis pas médecin.
+p 그거·는 제 가방·이에요 .|C’est mon sac.
+p 저거 뭐·예요 ?|C’est quoi, là-bas ?
+p 누구·예요 ?|Qui est-ce ?
+p 이거·는 물·이 아니에요 .|Ce n’est pas de l’eau.
+p 이거·는 제 핸드폰·이 아니에요 .|Ce n’est pas mon téléphone.
+# Il y a, j’ai|있|있어요, 없어요, où ?
+= Un seul verbe pour « avoir » et « il y a »
+> <b>있어요</b> veut dire « il y a » et « j’ai ». Le contraire est un autre verbe : <b>없어요</b>.
++ chose + 이 / 가 + 있어요
+* 고양이·가 있어요 .|J’ai un chat. / Il y a un chat.
+* 시간·이 없어요 .|Je n’ai pas le temps.
+w 있어요|il y a ; avoir
+w 없어요|il n’y a pas ; ne pas avoir
+w 고양이|chat
+w 시간|temps (les heures)
+w 돈|argent
+? 이 / 가 marque ce qui existe ou ce qui fait l’action : 이 après une consonne, 가 après une voyelle.
+x 저·는 돈·이 안 있어요 .|저·는 돈·이 없어요 .|« Ne pas avoir » se dit 없어요, en un seul mot.|Je n’ai pas d’argent.
+= Demander si un magasin a quelque chose
+* 물 있어요 ?|Vous avez de l’eau ?
+? À l’oral, on laisse souvent tomber 이 / 가. C’est normal et poli.
+q Le vendeur répond 없어요. Cela veut dire…|il n’y en a pas;il y en a;c’est cher|없어요 : il n’y en a pas.
+= Où est-ce ?
+> Le lieu prend <b>에</b>, qui veut dire « à, dans ». Il se colle juste après.
++ chose + 이 / 가 + lieu + 에 + 있어요
+* 화장실·이 어디·에 있어요 ?|Où sont les toilettes ?
+* 화장실·은 저기·에 있어요 .|Les toilettes sont là-bas.
+w 어디|où
+w 저기|là-bas
+w 거기|là (près de toi)
+x 화장실·이 에 어디 있어요 ?|화장실·이 어디·에 있어요 ?|에 se colle après le lieu, pas avant.|Où sont les toilettes ?
+p 친구·가 집·에 있어요 .|Mon ami est à la maison.
+p 커피 있어요 ?|Vous avez du café ?
+p 돈·이 없어요 .|Je n’ai pas d’argent.
+p 지하철역·이 어디·에 있어요 ?|Où est la station de métro ?
+p 고양이·가 방·에 있어요 .|Le chat est dans la chambre.
+w 지하철역|station de métro||지하철력
+# Les verbes en 요|해|faire, aller, manger
+= Comment marche un verbe
+> Dans le dictionnaire, tous les verbes finissent par <b>다</b> : 가다, aller. On enlève 다, il reste le <b>radical</b>, puis on ajoute la fin.
++ radical avec ㅏ ou ㅗ → 아요   les autres → 어요   하 → 해요
+w 먹어요|manger|Dictionnaire : 먹다. Radical 먹 → 먹어요.
+w 자요|dormir|Dictionnaire : 자다. 자 + 아요 se fond en 자요.
+w 해요|faire|Dictionnaire : 하다. C’est le verbe le plus utile du coréen.
+w 봐요|regarder, voir|Dictionnaire : 보다. 보 + 아요 se fond en 봐요.
+w 마셔요|boire|Dictionnaire : 마시다. 마시 + 어요 se fond en 마셔요.
+q 먹다 (manger) devient…|먹어요;먹아요;먹해요|Le radical 먹 a un ㅓ, pas un ㅏ ni un ㅗ : 어요.
+? Une seule forme pour je, tu, elle, nous : 먹어요 ne change jamais. On comprend grâce à la situation.
+= 하다, la machine à verbes
+> Un nom + 하다, et tu as un verbe !
++ 공부 (études) + 해요 = 공부해요 (étudier)
+w 공부해요|étudier
+w 일해요|travailler
+w 좋아해요|aimer (quelque chose, quelqu’un)
+* 저·는 공부해요 .|J’étudie.
+* 지금 뭐 해요 ?|Tu fais quoi, là ?
+w 지금|maintenant
+= Aller et venir
+w 가요|aller
+w 와요|venir|Dictionnaire : 오다. 오 + 아요 se fond en 와요.
+w 같이|ensemble|On dit [가치] : devant 이, ㅌ devient ㅊ.
+* 저·는 집·에 가요 .|Je rentre à la maison.
+* 같이 가요 !|Allons-y ensemble !
+? La même forme sert aussi à proposer : 같이 가요 ! se dit avec entrain.
+p 유나 씨·가 와요 .|Yuna arrive.
+p 민수 씨·는 지금 일해요 .|Minsu travaille en ce moment.
+p 친구·가 지금 자요 .|Mon amie dort en ce moment.
+p 같이 공부해요 !|Étudions ensemble !
+p 학생·이 집·에 가요 .|L’étudiant rentre à la maison.
+# Ce que je fais|를|l’objet avec 을 / 를
+= Marquer l’objet
+> En français, c’est la place qui montre ce qu’on mange. En coréen, c’est une petite syllabe collée au mot : <b>을</b> ou <b>를</b>.
++ consonne → 을   voyelle → 를
+* 밥·을 먹어요 .|Je mange (du riz, un repas).
+* 커피·를 마셔요 .|Je bois du café.
+w 영화|film
+w 드라마|série, drama
+x 커피·을 마셔요 .|커피·를 마셔요 .|커피 finit par une voyelle : on met 를.|Je bois du café.
+q 책…|을;를|책 finit par une consonne : 책을.
+= L’ordre : qui, quoi, action
++ 저는 + 커피를 + 좋아해요
+* 저·는 커피·를 좋아해요 .|J’aime le café.
+* 유나 씨·는 음악·을 들어요 .|Yuna écoute de la musique.
+w 들어요|écouter|Dictionnaire : 듣다. Verbe irrégulier : le ㄷ devient ㄹ.
+w 읽어요|lire|Dictionnaire : 읽다.
+w 배워요|apprendre|Dictionnaire : 배우다.
+w 사요|acheter|Attention à l’oreille : 사요 (acheter), 싸요 (pas cher).
+x 저·는 좋아해요 커피·를 .|저·는 커피·를 좋아해요 .|Le verbe va toujours à la fin.|J’aime le café.
+= 을 / 를 disparaît souvent à l’oral
+> Entre amis ou au café, on dit 밥 먹어요 sans 을. Apprends-le quand même : à l’écrit et à l’examen, il compte.
+* 뭐 먹어요 ?|Tu manges quoi ?
+p 저·는 한국어·를 배워요 .|J’apprends le coréen.
+p 친구·가 빵·을 사요 .|Mon amie achète du pain.
+p 저·는 드라마·를 좋아해요 .|J’aime les séries.
+p 민수 씨·는 책·을 읽어요 .|Minsu lit un livre.
+p 유나 씨·는 영화·를 봐요 .|Yuna regarde un film.
+p 같이 음악·을 들어요 !|Écoutons de la musique ensemble !
+# Compter les choses|둘|les nombres coréens
+= Deux séries de nombres
+> Le coréen a deux séries. Celle-ci sert à <b>compter</b> les choses, les personnes, et à dire l’heure et l’âge.
+w 하나|un
+w 둘|deux
+w 셋|trois
+w 넷|quatre
+w 다섯|cinq
+w 여섯|six
+w 일곱|sept
+w 여덟|huit|Le ㅂ ne s’entend pas : [여덜].
+w 아홉|neuf
+w 열|dix
+? Après dix, on assemble : 열하나 (11), 열둘 (12). Vingt se dit 스물.
+= Le petit mot qui compte
+> On ne dit pas « deux pommes » mais « pomme, deux <b>pièces</b> ». Le petit mot change selon ce qu’on compte.
++ chose + nombre + compteur
+w 개|pièce (pour les objets)|Le même mot que « chien » : le contexte suffit.
+w 명|personne (pour compter les gens)
+w 잔|tasse, verre
+w 병|bouteille
+* 사과 두 개|deux pommes
+* 친구 세 명|trois amis
+* 커피 한 잔|un café
+= Cinq nombres raccourcis
+> Devant un compteur, ces nombres perdent leur fin.
++ 하나 → 한   둘 → 두   셋 → 세   넷 → 네   스물 → 스무
+x 커피 하나 잔|커피 한 잔|Devant un compteur, 하나 devient 한.|un café
+x 두 사과 개|사과 두 개|D’abord la chose, puis le nombre et son compteur.|deux pommes
+q « Trois bouteilles d’eau » se dit…|물 세 병;물 셋 병;세 물 병|La chose, puis 세 (la forme courte de 셋), puis 병.
+= Demander combien, dire son âge
+w 몇|combien (un petit nombre)
+w 살|an (pour l’âge)
+* 몇 명·이에요 ?|Vous êtes combien ?
+* 저·는 스무 살·이에요 .|J’ai vingt ans.
+? 몇 명이에요 ? est la première question qu’on te posera au restaurant. Réponds 한 명이에요, 두 명이에요…
+p 두 명·이에요 .|Nous sommes deux.
+p 몇 살·이에요 ?|Tu as quel âge ?
+p 고양이·가 두 마리 있어요 .|J’ai deux chats.
+p 물 세 병 있어요 ?|Vous avez trois bouteilles d’eau ?
+p 친구·가 네 명 있어요 .|J’ai quatre amis.
+w 마리|animal (pour compter les animaux)
+# Commander|주|au café et au restaurant
+= « Donnez-moi… »
+> Le mot magique est <b>주세요</b>, « donnez-moi, s’il vous plaît ». Il se met à la fin, après ce que tu veux.
++ chose + nombre + compteur + 주세요
+* 커피 한 잔 주세요 .|Un café, s’il vous plaît.
+* 물 좀 주세요 .|De l’eau, s’il vous plaît.
+w 주세요|donnez-moi, s’il vous plaît
+w 좀|un peu|Rend la demande plus douce.
+w 여기요!|s’il vous plaît ! (pour appeler)|Mot à mot « ici ! ». C’est normal et poli au restaurant.
+w 메뉴판|carte, menu
+x 주세요 커피 한 잔 .|커피 한 잔 주세요 .|주세요 va à la fin, comme tous les verbes.|Un café, s’il vous plaît.
+= « Et » entre deux choses
+> <b>하고</b> se colle après le premier nom.
+* 비빔밥 하나·하고 맥주 두 병 주세요 .|Un bibimbap et deux bières, s’il vous plaît.
+w 비빔밥|bibimbap (riz, légumes, œuf, piment)||비빔빱
+w 맥주|bière
+w 김밥|kimbap (rouleau de riz aux algues)
+w 라면|nouilles instantanées
+w 떡볶이|tteokbokki (pâtes de riz au piment)
+= Goûter, réagir, payer
+w 맛있어요|c’est bon
+w 매워요|c’est piquant, ça pique
+w 잘 먹겠습니다|bon appétit (avant de manger)|Mot à mot : « je vais bien manger ». On le dit à qui offre ou prépare le repas.
+w 계산해 주세요|l’addition, s’il vous plaît
+* 이거 매워요 ?|C’est piquant, ça ?
+q Tu veux appeler le serveur. Tu dis…|여기요!;주세요!;맛있어요!|여기요 ! C’est la façon normale d’appeler. Souvent, il y a aussi une sonnette sur la table.
+p 메뉴판 좀 주세요 .|La carte, s’il vous plaît.
+p 김밥 하나·하고 라면 하나 주세요 .|Un kimbap et un ramyeon, s’il vous plaît.
+p 물 두 잔 주세요 .|Deux verres d’eau, s’il vous plaît.
+p 떡볶이·는 매워요 ?|Le tteokbokki, c’est piquant ?
+p 정말 맛있어요 .|C’est vraiment bon.
+w 정말|vraiment
+# Combien ça coûte ?|원|les nombres chinois et l’argent
+= La deuxième série de nombres
+> Elle vient du chinois. Elle sert pour <b>l’argent, les dates, les minutes et les numéros</b>.
+w 일|un (série 2)
+w 이|deux (série 2) ; dent
+w 삼|trois (série 2)
+w 사|quatre (série 2)
+w 오|cinq (série 2)
+w 육|six (série 2)
+w 칠|sept (série 2)
+w 팔|huit (série 2)
+w 구|neuf (série 2)
+w 십|dix (série 2)
++ 십일 = 11   이십 = 20   삼십오 = 35
+q Comment dit-on 42 ?|사십이;이십사;사이십|Quatre-dix-deux : 사 + 십 + 이.
+= Les grands nombres
+> Un won vaut très peu : les prix se comptent en milliers. Attention, le coréen a un mot à part pour <b>dix mille</b>.
+w 백|cent
+w 천|mille
+w 만|dix mille
+w 원|won (la monnaie)
++ 오천 원 = 5 000   만 원 = 10 000   삼만 원 = 30 000
+? On dit 만 원, 천 원, 백 원, sans 일 devant.
+q 이만 오천 원, c’est…|25 000 wons;2 500 wons;250 000 wons|이만 = 2 × 10 000, 오천 = 5 000.
+= Au marché
+* 이거 얼마·예요 ?|C’est combien ?
+* 이 가방·은 삼만 원·이에요 .|Ce sac coûte trente mille wons.
+w 얼마|combien (le prix)
+w 너무|trop ; vraiment très
+w 깎아 주세요|baissez le prix, s’il vous plaît|Au marché seulement, jamais dans un grand magasin.
+? Devant un nom, « ce, cette » se dit 이 : 이 가방, ce sac. 이거 s’emploie tout seul.
+p 너무 비싸요 .|C’est trop cher.
+p 좀 깎아 주세요 .|Baissez un peu le prix, s’il vous plaît.
+p 커피·는 오천 원·이에요 .|Le café coûte cinq mille wons.
+p 이거 만 원·이에요 ?|Ça coûte dix mille wons ?
+p 이 빵·은 싸요 .|Ce pain n’est pas cher.
+# L’heure et les jours|시|quand ?
+= Quelle heure est-il ?
+> L’heure mélange les deux séries ! Les heures se disent en nombres coréens, les minutes en nombres chinois.
++ nombre coréen + 시   nombre chinois + 분
+* 지금 몇 시·예요 ?|Quelle heure est-il ?
+* 두 시 십 분·이에요 .|Il est deux heures dix.
+* 세 시 반·이에요 .|Il est trois heures et demie.
+w 시|heure (sur l’horloge)
+w 분|minute
+w 반|demi, demie
+x 삼 시·예요 .|세 시·예요 .|Pour les heures, on prend la série coréenne : 세.|Il est trois heures.
+= Hier, aujourd’hui, demain
+w 어제|hier
+w 오늘|aujourd’hui
+w 내일|demain
+w 아침|matin ; petit-déjeuner
+w 저녁|soir ; dîner
+* 내일 만나요 !|On se voit demain !
+w 만나요|rencontrer, se voir
+= Les jours de la semaine
+> Ils finissent tous par <b>요일</b>. Seule la première syllabe change.
+w 월요일|lundi
+w 화요일|mardi
+w 수요일|mercredi
+w 목요일|jeudi
+w 금요일|vendredi
+w 토요일|samedi
+w 일요일|dimanche
+* 오늘·은 월요일·이에요 .|Aujourd’hui, c’est lundi.
+* 토요일·에 시간 있어요 ?|Tu as du temps samedi ?
+? « Lundi », « à trois heures » : on ajoute 에. Mais jamais après 오늘, 어제 et 내일.
+x 내일·에 만나요 .|내일 만나요 .|Après 내일, pas de 에.|On se voit demain.
+p 내일·은 금요일·이에요 .|Demain, c’est vendredi.
+p 여섯 시·에 만나요 !|On se voit à six heures !
+p 일요일·에 뭐 해요 ?|Tu fais quoi dimanche ?
+p 오늘 저녁·에 시간·이 없어요 .|Je n’ai pas le temps ce soir.
+p 아침·에 커피·를 마셔요 .|Le matin, je bois du café.
+# Se déplacer|역|métro, gauche, droite
+= 에 ou 에서 ?
+> Les deux se traduisent par « à ». <b>에</b> : là où l’on va, là où se trouve quelque chose. <b>에서</b> : là où l’on <b>fait</b> une action.
++ lieu + 에 + 가요, 와요, 있어요   lieu + 에서 + autre action
+* 학교·에 가요 .|Je vais à l’école.
+* 학교·에서 공부해요 .|J’étudie à l’école.
+w 학교|école
+w 식당|restaurant
+x 식당·에 밥·을 먹어요 .|식당·에서 밥·을 먹어요 .|Manger est une action : 에서.|Je mange au restaurant.
+q 집… 자요 (je dors à la maison)|에서;에|Dormir est une action : 집에서 자요.
+= Prendre le métro
+> « Prendre » un transport se dit <b>타요</b>, avec 을 / 를.
+* 지하철·을 타요 .|Je prends le métro.
+* 서울역·에 어떻게 가요 ?|Comment va-t-on à la gare de Séoul ?
+w 타요|prendre (un transport)
+w 역|gare, station
+w 택시|taxi
+w 공항|aéroport
+w 어떻게|comment
+= Gauche, droite
+> Pour une direction, on ajoute <b>으로</b>. 가세요 est la forme polie pour dire à quelqu’un d’aller quelque part.
+* 왼쪽·으로 가세요 .|Allez à gauche.
+* 오른쪽·으로 가세요 .|Allez à droite.
+w 왼쪽|gauche
+w 오른쪽|droite
+w 쭉|tout droit|쭉 가세요 : allez tout droit.
+q On te dit 오른쪽으로 가세요. Tu vas…|à droite;à gauche;tout droit|오른쪽 : à droite.
+p 버스·를 타요 .|Je prends le bus.
+p 공항·에 어떻게 가요 ?|Comment va-t-on à l’aéroport ?
+p 집·에서 영화·를 봐요 .|Je regarde un film à la maison.
+p 쭉 가세요 .|Allez tout droit.
+p 친구·가 식당·에서 일해요 .|Mon amie travaille au restaurant.
+# Je ne veux pas, je veux|싶|안, 못 et 고 싶어요
+= Dire non avec 안
+> <b>안</b> se met juste devant le verbe, détaché.
++ 안 + verbe
+* 저·는 고기·를 안 먹어요 .|Je ne mange pas de viande.
+* 안 매워요 .|Ce n’est pas piquant.
+w 술|alcool
+x 저·는 고기·를 먹어요 안 .|저·는 고기·를 안 먹어요 .|안 se met juste devant le verbe.|Je ne mange pas de viande.
+? Avec les verbes faits d’un nom + 해요, 안 se glisse au milieu : 공부 안 해요.
+x 안 공부해요 .|공부 안 해요 .|Avec nom + 해요, 안 se met devant 해요.|Je n’étudie pas.
+= 못 : je ne peux pas
+> <b>안</b> : je ne le fais pas. <b>못</b> : je n’y arrive pas, ou ce n’est pas possible.
+* 오늘 못 가요 .|Je ne peux pas y aller aujourd’hui.
+* 저·는 한국어·를 잘 못해요 .|Je ne parle pas bien coréen.
+w 잘|bien
+q Tu es allergique et tu ne peux pas en manger. Tu dis…|못 먹어요;안 먹어요|안 먹어요 veut dire « je n’en mange pas », par choix. 못 먹어요 : « je ne peux pas ».
+= J’ai envie de…
+> On prend le radical du verbe et on ajoute <b>고 싶어요</b>. Le radical ne change pas, c’est facile !
++ 가다 → 가 + 고 싶어요   먹다 → 먹 + 고 싶어요
+* 한국·에 가·고 싶어요 .|J’ai envie d’aller en Corée.
+* 뭐 먹·고 싶어요 ?|Tu as envie de manger quoi ?
+w 싶어요|avoir envie de (après 고)
+x 한국·에 가요·고 싶어요 .|한국·에 가·고 싶어요 .|On part du radical 가, pas de la forme en 요.|J’ai envie d’aller en Corée.
+p 자·고 싶어요 .|J’ai envie de dormir.
+p 저·는 술·을 안 마셔요 .|Je ne bois pas d’alcool.
+p 비빔밥·을 먹·고 싶어요 .|J’ai envie de manger un bibimbap.
+p 내일 못 만나요 .|On ne peut pas se voir demain.
+p 한국어·를 배우·고 싶어요 .|J’ai envie d’apprendre le coréen.
+# Raconter hier|했|le passé
+= Le passé avec ㅆ
+> Prends la forme en 요 que tu connais, glisse un <b>ㅆ</b> sous la dernière syllabe du verbe, puis ajoute 어요.
++ 가요 → 갔어요   먹어요 → 먹었어요   해요 → 했어요
+* 어제 영화·를 봤어요 .|Hier, j’ai regardé un film.
+* 한국·에 갔어요 .|Je suis allée en Corée.
+w 갔어요|être allée, être allé
+w 먹었어요|avoir mangé
+w 했어요|avoir fait
+w 봤어요|avoir vu, avoir regardé
+w 왔어요|être venue, être venu
+w 만났어요|avoir rencontré, avoir vu quelqu’un
+q 마셔요 (boire) au passé devient…|마셨어요;마셔었어요;마시했어요|마셔 + ㅆ + 어요 = 마셨어요.
+= La question qui ne parle pas de repas
+* 밥 먹었어요 ?|Tu as mangé ?
+> Les Coréens posent souvent cette question pour prendre des nouvelles, un peu comme « ça va ? ». Réponds simplement 네, 먹었어요.
+w 재미있어요|c’est amusant, intéressant
+w 지난주|la semaine dernière
+* 재미있었어요 .|C’était bien.
+x 어제 영화·를 봐요 .|어제 영화·를 봤어요 .|어제 (hier) demande le passé : 봤어요.|Hier, j’ai regardé un film.
+p 어제 친구·를 만났어요 .|Hier, j’ai vu une amie.
+p 어제 뭐 했어요 ?|Tu as fait quoi hier ?
+p 집·에서 공부했어요 .|J’ai étudié à la maison.
+p 지난주·에 부산·에 갔어요 .|La semaine dernière, je suis allée à Busan.
+p 유나 씨·는 안 왔어요 .|Yuna n’est pas venue.
+w 부산|Busan (grand port du sud)
+# Les projets|할|le futur
+= Ce que je vais faire
+> On prend le radical, on ajoute <b>ㄹ 거예요</b> après une voyelle, <b>을 거예요</b> après une consonne.
++ 가다 → 갈 거예요   먹다 → 먹을 거예요
+* 내일 뭐 할 거예요 ?|Tu vas faire quoi demain ?
+* 비빔밥·을 먹을 거예요 .|Je vais manger un bibimbap.
+w 갈 거예요|aller (futur) : je vais aller
+w 할 거예요|faire (futur) : je vais faire
+w 볼 거예요|regarder (futur) : je vais regarder
+? On écrit 거예요 mais on dit [꺼예요].
+q 만나다 (rencontrer) au futur devient…|만날 거예요;만나을 거예요;만났어요|Le radical 만나 finit par une voyelle : on glisse un ㄹ dessous.
+= Proposer avec 까요
+> Change la fin en <b>ㄹ까요 / 을까요</b> et ta phrase devient une proposition : « on… ? »
+* 같이 갈까요 ?|On y va ensemble ?
+* 커피 마실까요 ?|On boit un café ?
+q Quelqu’un te dit 같이 먹을까요 ? Il…|te propose de manger ensemble;raconte son repas;refuse de manger|까요 propose de faire quelque chose ensemble.
+= Les mots du calendrier
+w 주말|week-end
+w 다음 주|la semaine prochaine
+w 여행|voyage
+w 생일|anniversaire
+* 주말·에 영화·를 볼 거예요 .|Ce week-end, je vais regarder un film.
+p 다음 주·에 한국·에 갈 거예요 .|La semaine prochaine, je vais en Corée.
+p 내일 친구·를 만날 거예요 .|Demain, je vais voir une amie.
+p 주말·에 뭐 할 거예요 ?|Tu vas faire quoi ce week-end ?
+p 같이 영화 볼까요 ?|On regarde un film ensemble ?
+p 저·는 안 갈 거예요 .|Je ne vais pas y aller.
+# La famille et les séries|오빠|les mots des dramas
+= On ne s’appelle pas par son prénom
+> Pour une personne plus âgée dont on est proche, le titre remplace le prénom. Et le mot dépend aussi de <b>qui parle</b>.
++ Une femme dit 오빠, 언니   Un homme dit 형, 누나
+w 언니|grande sœur (dit par une femme)
+w 누나|grande sœur (dit par un homme)
+w 형|grand frère (dit par un homme)
+w 동생|petite sœur, petit frère
+w 엄마|maman
+w 가족|famille
+? 언니 et 오빠 ne sont pas réservés à la famille : on les dit aussi à une amie ou un ami un peu plus âgé.
+q Une femme parle à sa grande sœur. Elle dit…|언니;누나;오빠|누나 désigne aussi la grande sœur, mais dans la bouche d’un homme.
+= « Notre » maman
+> Pour la famille, la maison ou le pays, les Coréens disent <b>우리</b>, « notre », même s’ils parlent seulement d’eux.
+* 우리 엄마·는 선생님·이에요 .|Ma maman est professeure.
+w 우리|nous, notre
+p 제 동생·은 학생·이에요 .|Ma petite sœur est étudiante.
+= Ce qu’on entend dans les séries
+w 사랑해요|je t’aime (poli)
+w 대박!|génial ! incroyable !|Familier.
+w 화이팅!|courage ! allez !|De l’anglais « fighting ». On le dit avant un examen ou un match.
+w 아이고|oh là là|De fatigue, de surprise, de pitié : il sert à tout.
+w 잠깐만요|un instant, s’il vous plaît
+q Ton amie passe un examen demain. Tu lui dis…|화이팅!;대박!;아이고|화이팅 ! C’est l’encouragement le plus courant.
+p 언니·가 있어요 ?|Tu as une grande sœur ?
+p 오빠 , 어디·예요 ?|Grand frère, tu es où ?
+p 가족·이 몇 명·이에요 ?|Vous êtes combien dans ta famille ?
+p 우리 언니·는 서울·에서 일해요 .|Ma grande sœur travaille à Séoul.
+# Décrire|날씨|le temps, les goûts
+= L’adjectif est un verbe
+> En coréen, « être grand » est un seul mot, qui se conjugue comme un verbe. Pas besoin de « être ».
++ 크다 → 커요   작다 → 작아요   춥다 → 추워요
+* 방·이 작아요 .|La chambre est petite.
+* 오늘 너무 추워요 .|Il fait trop froid aujourd’hui.
+w 커요|c’est grand
+w 작아요|c’est petit
+w 추워요|il fait froid, j’ai froid
+w 더워요|il fait chaud, j’ai chaud
+w 예뻐요|c’est joli
+x 방·이 작아요·이에요 .|방·이 작아요 .|작아요 contient déjà « être ».|La chambre est petite.
+= J’aime ou c’est bien ?
+> <b>좋아요</b> décrit : « c’est bien, ça me plaît », avec 이 / 가. <b>좋아해요</b> est une action : « j’aime », avec 을 / 를.
+* 날씨·가 좋아요 .|Il fait beau.
+* 커피·를 좋아해요 .|J’aime le café.
+w 날씨|temps (la météo)
+x 저·는 김치·가 좋아해요 .|저·는 김치·를 좋아해요 .|Avec 좋아해요, l’objet prend 을 / 를.|J’aime le kimchi.
+= Relier deux idées
+> Deux petits mots se mettent au début de la deuxième phrase.
+w 그리고|et, et puis
+w 하지만|mais
+w 어려워요|c’est difficile
+w 쉬워요|c’est facile
+w 아주|très
+* 한국어·는 어려워요 . 하지만 재미있어요 .|Le coréen est difficile. Mais c’est intéressant.
+p 이 영화·는 아주 재미있어요 .|Ce film est très intéressant.
+p 오늘 날씨·가 아주 좋아요 .|Il fait très beau aujourd’hui.
+p 이 가방·은 예뻐요 . 하지만 비싸요 .|Ce sac est joli. Mais il est cher.
+p 한글·은 쉬워요 .|Le hangeul est facile.
+p 집·이 아주 커요 .|La maison est très grande.
+w 한글|le hangeul, l’alphabet coréen
+</script>
+<script id="textes" type="text/plain">
+# Une rencontre|3|안녕
+A 안녕하세요? 저는 유나예요.|Bonjour ! Je suis Yuna.
+B 안녕하세요? 제 이름은 토마예요.|Bonjour ! Je m’appelle Thomas.
+A 토마 씨는 어느 나라 사람이에요?|Thomas, tu viens de quel pays ?
+B 저는 프랑스 사람이에요. 유나 씨는 학생이에요?|Je suis français. Yuna, tu es étudiante ?
+A 아니요, 저는 회사원이에요.|Non, je suis employée de bureau.
+B 만나서 반가워요!|Ravi de te rencontrer !
+q Quel est le métier de Yuna ?|employée de bureau;étudiante;professeure
+q D’où vient Thomas ?|de France;de Corée;on ne sait pas
+# Au restaurant|9|밥
+B 어서 오세요! 몇 명이에요?|Bienvenue ! Vous êtes combien ?
+A 두 명이에요. 메뉴판 좀 주세요.|Nous sommes deux. La carte, s’il vous plaît.
+B 네, 여기 있어요.|Oui, la voici.
+A 떡볶이는 매워요?|Le tteokbokki, c’est piquant ?
+B 네, 좀 매워요. 비빔밥은 안 매워요.|Oui, un peu. Le bibimbap n’est pas piquant.
+A 그럼 비빔밥 두 개하고 물 한 병 주세요.|Alors deux bibimbaps et une bouteille d’eau, s’il vous plaît.
+q Pourquoi choisit-elle le bibimbap ?|il n’est pas piquant;il est moins cher;il n’y a plus de tteokbokki
+q Que boivent-elles ?|de l’eau;de la bière;du café
+# Au marché|10|원
+A 아저씨, 이 가방 얼마예요?|Monsieur, combien coûte ce sac ?
+B 삼만 원이에요.|Trente mille wons.
+A 너무 비싸요. 좀 깎아 주세요.|C’est trop cher. Baissez un peu le prix, s’il vous plaît.
+B 그럼 이만 오천 원이에요.|Alors vingt-cinq mille wons.
+A 좋아요. 이거 주세요.|D’accord. Je prends celui-ci.
+B 감사합니다. 안녕히 가세요!|Merci. Au revoir !
+q Combien paie-t-elle ?|25 000 wons;30 000 wons;20 000 wons
+q Qui part à la fin ?|la cliente;le vendeur;personne
+# Un rendez-vous|12|역
+A 민수 씨, 토요일에 시간 있어요?|Minsu, tu as du temps samedi ?
+B 네, 있어요. 왜요?|Oui. Pourquoi ?
+A 같이 영화 봐요!|Regardons un film ensemble !
+B 좋아요. 몇 시에 만나요?|D’accord. On se voit à quelle heure ?
+A 다섯 시 반에 서울역에서 만나요.|On se voit à cinq heures et demie à la gare de Séoul.
+B 네, 지하철을 타고 갈게요.|D’accord, je viendrai en métro.
+q À quelle heure se voient-ils ?|à 5 h 30;à 5 h;à 6 h 30
+q Comment vient Minsu ?|en métro;en bus;en taxi
+# Hier|14|어제
+B 유나 씨, 어제 뭐 했어요?|Yuna, tu as fait quoi hier ?
+A 친구를 만났어요. 같이 영화를 봤어요.|J’ai vu une amie. On a regardé un film ensemble.
+B 영화는 재미있었어요?|Le film était bien ?
+A 아니요, 재미없었어요. 하지만 저녁은 정말 맛있었어요.|Non, il n’était pas bien. Mais le dîner était vraiment bon.
+B 뭐 먹었어요?|Vous avez mangé quoi ?
+A 김치찌개를 먹었어요.|On a mangé du ragoût de kimchi.
+q Qu’est-ce qui n’était pas bien ?|le film;le dîner;l’amie
+q Qu’ont-elles mangé ?|un ragoût de kimchi;un bibimbap;du pain
+# Le voyage|15|여행
+A 토마 씨, 주말에 뭐 할 거예요?|Thomas, tu vas faire quoi ce week-end ?
+B 부산에 갈 거예요. 바다를 보고 싶어요.|Je vais aller à Busan. J’ai envie de voir la mer.
+A 기차를 탈 거예요?|Tu vas prendre le train ?
+B 네, 아침 일곱 시 기차를 탈 거예요.|Oui, je vais prendre le train de sept heures du matin.
+A 부산은 음식이 정말 맛있어요.|À Busan, la cuisine est vraiment bonne.
+B 유나 씨도 같이 갈까요?|Yuna, on y va ensemble, toi aussi ?
+q Pourquoi va-t-il à Busan ?|pour voir la mer;pour travailler;pour son anniversaire
+q Quand part le train ?|à 7 h du matin;à 7 h du soir;à 9 h du matin
+</script>
+<script id="commandes" type="text/plain">
+1|김밥 하나 주세요.|g1|Un kimbap, s’il vous plaît.
+1|물 하나 주세요.|e1|Une eau, s’il vous plaît.
+1|라면 두 개 주세요.|r2|Deux ramyeons, s’il vous plaît.
+1|만두 하나 주세요.|m1|Un ravioli, s’il vous plaît.
+1|김밥 둘 주세요.|g2|Deux kimbaps, s’il vous plaît.
+1|물 둘 주세요.|e2|Deux eaux, s’il vous plaît.
+1|만두 셋 주세요.|m3|Trois raviolis, s’il vous plaît.
+1|라면 하나 주세요.|r1|Un ramyeon, s’il vous plaît.
+2|만두 네 개 주세요.|m4|Quatre raviolis, s’il vous plaît.
+2|물 세 병 주세요.|e3|Trois bouteilles d’eau, s’il vous plaît.
+2|맥주 두 병 주세요.|b2|Deux bouteilles de bière, s’il vous plaît.
+2|김밥 세 줄 주세요.|g3|Trois rouleaux de kimbap, s’il vous plaît.
+2|만두 다섯 개 주세요.|m5|Cinq raviolis, s’il vous plaît.
+2|라면 네 그릇 주세요.|r4|Quatre bols de ramyeon, s’il vous plaît.
+2|맥주 다섯 병 주세요.|b5|Cinq bouteilles de bière, s’il vous plaît.
+2|김밥 네 줄 주세요.|g4|Quatre rouleaux de kimbap, s’il vous plaît.
+3|라면 하나하고 물 두 병 주세요.|r1 e2|Un ramyeon et deux bouteilles d’eau, s’il vous plaît.
+3|김밥 두 줄하고 만두 세 개 주세요.|g2 m3|Deux rouleaux de kimbap et trois raviolis, s’il vous plaît.
+3|만두 여섯 개하고 맥주 한 병 주세요.|m6 b1|Six raviolis et une bière, s’il vous plaît.
+3|물 네 병하고 김밥 다섯 줄 주세요.|e4 g5|Quatre bouteilles d’eau et cinq rouleaux de kimbap, s’il vous plaît.
+3|맥주 세 병하고 라면 두 그릇 주세요.|b3 r2|Trois bières et deux bols de ramyeon, s’il vous plaît.
+3|김밥 한 줄하고 물 세 병 주세요.|g1 e3|Un rouleau de kimbap et trois bouteilles d’eau, s’il vous plaît.
+3|라면 세 그릇하고 만두 일곱 개 주세요.|r3 m7|Trois bols de ramyeon et sept raviolis, s’il vous plaît.
+3|만두 여덟 개하고 물 한 병 주세요.|m8 e1|Huit raviolis et une bouteille d’eau, s’il vous plaît.
+4|여기요! 김밥 두 줄, 라면 한 그릇, 그리고 물 세 병 주세요.|g2 r1 e3|S’il vous plaît ! Deux kimbaps, un ramyeon et trois bouteilles d’eau.
+4|만두 네 개하고 라면 두 그릇, 맥주 한 병 주세요.|m4 r2 b1|Quatre raviolis, deux ramyeons et une bière, s’il vous plaît.
+4|물 두 병, 맥주 두 병, 김밥 세 줄 주세요.|e2 b2 g3|Deux eaux, deux bières et trois kimbaps, s’il vous plaît.
+4|라면 네 그릇하고 만두 아홉 개, 물 네 병 주세요.|r4 m9 e4|Quatre ramyeons, neuf raviolis et quatre eaux, s’il vous plaît.
+4|저기요! 맥주 세 병하고 만두 다섯 개, 김밥 한 줄 주세요.|b3 m5 g1|Excusez-moi ! Trois bières, cinq raviolis et un kimbap, s’il vous plaît.
+4|김밥 네 줄하고 물 한 병, 라면 세 그릇 주세요.|g4 e1 r3|Quatre kimbaps, une eau et trois ramyeons, s’il vous plaît.
+5|김밥 두 줄 주세요. 아, 아니요. 세 줄 주세요.|g3|Deux kimbaps. Ah non, trois, s’il vous plaît.
+5|맥주 두 병 주세요. 아니요, 맥주 말고 물 두 병 주세요.|e2|Deux bières. Non, pas de la bière : deux eaux, s’il vous plaît.
+5|라면 한 그릇하고 만두 네 개 주세요. 아, 만두는 여섯 개 주세요.|r1 m6|Un ramyeon et quatre raviolis. Ah, pour les raviolis, six, s’il vous plaît.
+5|물 세 병 주세요. 그리고 김밥 한 줄도 주세요.|e3 g1|Trois eaux, s’il vous plaît. Et aussi un kimbap.
+5|만두 다섯 개 주세요. 아니요, 만두 말고 라면 두 그릇 주세요.|r2|Cinq raviolis. Non, pas de raviolis : deux ramyeons, s’il vous plaît.
+5|김밥 한 줄하고 맥주 한 병 주세요. 아, 맥주 한 병 더 주세요.|g1 b2|Un kimbap et une bière. Ah, encore une bière, s’il vous plaît.
+6|우리는 세 명이에요. 라면 세 그릇 주세요. 저는 물도 주세요.|r3 e1|Nous sommes trois. Trois ramyeons, s’il vous plaît. Pour moi, une eau aussi.
+6|저는 술을 못 마셔요. 물 한 병하고 만두 여덟 개 주세요.|e1 m8|Je ne peux pas boire d’alcool. Une eau et huit raviolis, s’il vous plaît.
+6|라면은 매워요? 그럼 라면 말고 김밥 두 줄 주세요.|g2|Le ramyeon est piquant ? Alors pas de ramyeon, deux kimbaps, s’il vous plaît.
+6|친구는 라면 한 그릇, 저는 김밥 두 줄 주세요. 맥주는 두 병 주세요.|r1 g2 b2|Un ramyeon pour mon amie, deux kimbaps pour moi. Et deux bières, s’il vous plaît.
+6|배가 안 고파요. 만두 두 개만 주세요.|m2|Je n’ai pas faim. Seulement deux raviolis, s’il vous plaît.
+6|네 명이에요. 물은 네 병, 김밥은 다섯 줄 주세요.|e4 g5|Nous sommes quatre. Quatre eaux et cinq kimbaps, s’il vous plaît.
+7|모두 오천 원이에요.|5000|Ça fait cinq mille wons en tout.
+7|모두 만 이천 원이에요.|12000|Ça fait douze mille wons en tout.
+7|모두 팔천오백 원이에요.|8500|Ça fait huit mille cinq cents wons en tout.
+7|모두 이만 삼천 원이에요.|23000|Ça fait vingt-trois mille wons en tout.
+7|모두 만 육천 원이에요.|16000|Ça fait seize mille wons en tout.
+7|모두 삼만 칠천 원이에요.|37000|Ça fait trente-sept mille wons en tout.
+8|모두 사만 구천오백 원이에요.|49500|Ça fait quarante-neuf mille cinq cents wons en tout.
+8|모두 십이만 원이에요.|120000|Ça fait cent vingt mille wons en tout.
+8|모두 만 천팔백 원이에요.|11800|Ça fait onze mille huit cents wons en tout.
+8|모두 육만 이천칠백 원이에요.|62700|Ça fait soixante-deux mille sept cents wons en tout.
+8|모두 이만 구백 원이에요.|20900|Ça fait vingt mille neuf cents wons en tout.
+8|모두 십오만 사천 원이에요.|154000|Ça fait cent cinquante-quatre mille wons en tout.
+</script>
+<script id="gloses" type="text/plain">
+이에요|être
+예요|être
+야|être (ami)
+이야|être (ami)
+입니다|être (officiel)
+안나|Anna
+유나|Yuna
+민수|Minsu
+나는|moi
+사람|personne
+스무|vingt
+한|un
+두|deux
+세|trois
+네|quatre
+여섯|six
+프랑스|France
+한국|Corée
+먹|manger
+자|dormir
+가|aller
+배우|apprendre
+먹을|manger (à venir)
+할|faire (à venir)
+볼|voir (à venir)
+갈|aller (à venir)
+만날|rencontrer (à venir)
+거예요|futur
+마실까요|on boit ?
+볼까요|on regarde ?
+갈까요|on y va ?
+못해요|ne pas savoir faire
+재미있었어요|c’était bien
+공부했어요|avoir étudié
+맛있어요|être bon
+가세요|allez
+깎아|couper (le prix)
+만나요|se voir
+공부|études
+싸요|être bon marché
+비싸요|être cher
+이|ce, cette
+다음|prochain
+주|semaine
+주에|semaine
+안|ne pas
+못|ne pas pouvoir
+오천|cinq mille
+삼만|trente mille
+서울역|gare de Séoul
+버스|bus
+</script>
+<script>
+"use strict";
+/* Les personnages et le décor, dessinés à la main en SVG. Trait commun : contour épais couleur prune. */
+const ENC="#1c1436";
+/* Chacun a sa silhouette et trois humeurs : normale, "ok" (content), "ko" (déçu). */
+const AMIS=(()=>{
+const K5=`stroke="${ENC}" stroke-width="4.500" stroke-linejoin="round" stroke-linecap="round"`;
+const P=(d,f="none",x="")=>`<path d="${d}" fill="${f}" ${K5} ${x}/>`,F=(d,c)=>`<path d="${d}" fill="${c}"/>`;
+const joue=(x,y)=>`<ellipse cx="${x}" cy="${y}" rx="6" ry="4" fill="#ff8e8e"/>`;
+const yeux=(a,b,y,h,r=5.5)=>h==="ok"?P(`M${a-7} ${y+2}q7-10 14 0M${b-7} ${y+2}q7-10 14 0`):[a,b].map(x=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*1.2}" fill="${ENC}"/><circle cx="${x+2}" cy="${y-2.500}" r="2" fill="#fff"/>`).join("")+(h==="ko"?P(`M${a-7} ${y-9}l10-4M${b+7} ${y-9}l-10-4`):"");
+const bouche=(x,y,h)=>h==="ok"?P(`M${x-8} ${y}H${x+8}Q${x+7} ${y+11} ${x} ${y+11}T${x-8} ${y}z`,"#8d2338"):h==="ko"?P(`M${x-6} ${y+6}q6-7 12 0`):P(`M${x-6} ${y+1}q6 6 12 0`);
+const N2={
+/* le tigre des peintures populaires : grosse tête, regard de travers, assis, queue en l'air */
+tigre:h=>P("M108 122Q136 118 128 88Q124 72 134 62","none",'style="stroke-width:16"')+`<path d="M108 122Q136 118 128 88Q124 72 134 62" fill="none" stroke="#f6a23c" stroke-width="8" stroke-linecap="round"/><path d="M123 106l8 4M124 88l8-2" ${K5}/>`
+ +P("M42 88Q28 110 32 134H108Q112 110 98 88z","#f6a23c")+F("M56 96Q70 104 84 96Q90 114 84 131H56Q50 114 56 96z","#fff4e2")+P("M34 106l9 3M33 119l9 1M106 106l-9 3M107 119l-9 1")
+ +P("M44 134Q42 120 54 120T66 134zM74 134Q74 120 86 120T96 134z","#fff4e2")
+ +P("M24 44Q14 22 30 18T50 30zM116 44Q126 22 110 18T90 30z","#f6a23c")+F("M29 36Q24 26 31 24T41 30zM111 36Q116 26 109 24T99 30z","#ffb9b0")
+ +P("M70 24Q122 24 122 64Q122 102 70 102T18 64Q18 24 70 24z","#f6a23c")+F("M70 70Q104 66 102 84Q96 99.500 70 99.500T38 84Q36 66 70 70z","#fff4e2")
+ +P("M20 58l12 3M20 72l11 0M120 58l-12 3M120 72l-11 0M60 42h20M64 50h12")
+ +(h==="ok"?yeux(48,92,62,h):[48,92].map(x=>`<circle cx="${x}" cy="62" r="11" fill="#ffe27a" ${K5}/><circle cx="${x+(h?0:4)}" cy="${h?65:61}" r="5" fill="${ENC}"/>`).join("")+(h?P("M37 48l12-5M103 48l-12-5"):""))
+ +F("M62 72h16q-1 8-8 8t-8-8z",ENC)+(h==="ok"?P("M58 84H82Q80 96 70 96T58 84z","#8d2338"):h==="ko"?P("M62 91q8-7 16 0"):P("M56 82q7 8 14 0 7 8 14 0"))
+ +`<g transform="rotate(-9 70 22)"><ellipse cx="70" cy="25" rx="54" ry="7" fill="#43365a" ${K5}/><path d="M55 24L59-1Q70-5 81-1L85 24Q70 29 55 24z" fill="#352749" ${K5}/><path d="M57 17Q70 22 83 17L84 22Q70 27 56 22z" fill="#7d6a90"/></g>`,
+/* une tranche de kimbap posée de biais : on voit l'épaisseur du rouleau */
+kimbap:h=>P("M50 118v16M78 118v16")+P(h==="ok"?"M20 70L8 52M112 74L130 56":"M20 82L8 94M114 84L128 96")
+ +P("M62 22H86Q122 26 122 72T86 122H62z","#24463f")+P("M96 34Q110 46 112 66","none",'style="stroke:#5d8a7d;stroke-width:4"')
+ +`<ellipse cx="62" cy="72" rx="46" ry="50" fill="#24463f" ${K5}/><ellipse cx="62" cy="72" rx="37" ry="41" fill="#fffdf6"/><g fill="#e6dccb"><ellipse cx="34" cy="58" rx="4" ry="2.300" transform="rotate(-60 34 58)"/><ellipse cx="90" cy="60" rx="4" ry="2.300" transform="rotate(60 90 60)"/><ellipse cx="46" cy="105" rx="4" ry="2.300" transform="rotate(20 46 105)"/><ellipse cx="78" cy="105" rx="4" ry="2.300" transform="rotate(-20 78 105)"/></g>
+ <g ${K5} style="stroke-width:3"><path d="M43 42h14v13H43z" fill="#ffd23f"/><circle cx="65" cy="45" r="7" fill="#5bab5f"/><path d="M73 45h11v11H73z" fill="#ff8b3d"/><path d="M54 55h17v8H54z" fill="#ff9aa8"/></g>`+joue(36,88)+joue(88,88)+yeux(46,78,77,h)+bouche(62,87,h),
+/* la jarre : ventre large, col étroit, couvercle qui se soulève, une feuille de chou qui dépasse */
+onggi:h=>{const l=h==="ok"?-20:h==="ko"?0:-13;return P("M54 128v8M86 128v8","none",'style="stroke-width:9"')+P("M40 46H100Q132 64 126 94Q121 122 98 130H42Q19 122 14 94Q8 64 40 46z","#b5673f")+F("M17 100Q70 124 123 100Q117 120 97 127.500H43Q23 120 17 100z","#94502f")+P("M26 76Q30 62 44 56","none",'style="stroke:#e6ab88;stroke-width:6"')
+ +P("M34 100q7-7 14 0M92 100q7-7 14 0","none",'style="stroke:#7a3f26;stroke-width:4"')+(h==="ko"?"":P("M44 46Q32 36 44 30Q54 20 66 28Q80 18 88 29Q104 28 98 46z","#9bd08a")+P("M58 34v10M78 33v11"))
+ +`<g transform="translate(0 ${l}) rotate(${l} 100 44)">`+P("M32 44Q32 30 70 30T108 44Q106 50 70 50T32 44z","#8c4a2e")+P("M60 30Q60 20 70 20T80 30","#8c4a2e")+"</g>"+joue(38,90)+joue(102,90)+yeux(52,88,78,h,6)+bouche(70,87,h)},
+/* la pie de profil, longue queue bleue, perchée */
+pie:h=>P("M92 96L138 118Q136 128 126 126L84 116z","#6fb0f0")+P("M98 106L128 121","none",'style="stroke-width:3"')+P("M56 124v12M72 124v12M50 136h10M66 136h10","none",'style="stroke:#e8923a;stroke-width:5"')
+ +P("M54 22Q88 20 92 56Q112 84 98 106Q84 128 56 126Q26 124 24 92Q22 78 26 62Q22 24 54 22z","#4d64ab")+F("M30 84Q50 70 64 88Q74 112 60 123.500Q28 124 26.500 92z","#fff")
+ +P(h==="ok"?"M70 78Q96 44 118 46Q112 62 116 70Q100 74 98 92Q84 100 70 78z":"M66 78Q98 72 102 100Q94 114 80 108Q66 98 66 78z","#6fb0f0")+P(h==="ok"?"M82 76Q94 64 106 58":"M78 88Q88 88 94 98","#fff",'style="stroke:#fff"')
+ +(h==="ok"?P("M28 50L4 42 28 60zM28 58L8 66 30 66z","#ffb347"):P("M27 48L4 58 28 62z","#ffb347"))+`<circle cx="50" cy="50" r="12" fill="#fff"/>`+(h==="ok"?P("M43 52q7-10 14 0"):`<ellipse cx="48" cy="50" rx="5.500" ry="6.500" fill="${ENC}"/><circle cx="50" cy="47" r="2" fill="#fff"/>`+(h?P("M40 38l12-4"):""))+joue(62,66)+P("M58 22Q58 10 70 10")};
+const L={tigre:{ko:"호랑이",fr:"tigre"},kimbap:{ko:"김밥",fr:"kimbap, rouleau de riz aux algues"},onggi:{ko:"항아리",fr:"jarre à kimchi"},pie:{ko:"까치",fr:"pie, l’oiseau des bonnes nouvelles"}};
+return {L,svg:(n,h="",x="")=>`<svg class="ami" viewBox="-2 -8 146 150" ${x} aria-hidden="true">${N2[n](h)}</svg>`};
+})();
+
+/* Le décor : Séoul la nuit. Le mont Namsan, la N Seoul Tower allumée et son téléphérique .
+   t va de 0 à 1 : la cabine monte à mesure que les leçons avancent. */
+const paysage=(w,h,t)=>{
+  const large=h/w<.6,H=large?268:Math.max(230,400*h/w),W=large?268*w/h:400,b=H,sx=286,sy=b-128; // pied de la tour
+  const ax=150,ay=b-80,bx=sx-7,by=sy-14,c=.84*Math.min(1,Math.max(0,t)),cx=ax+(bx-ax)*c,cy=ay+(by-ay)*c+Math.sin(Math.PI*c)*9;
+  const T=ENC,S=`stroke="${T}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"`,ly=Math.max(b-268,104);
+  const etoiles=Array.from({length:Math.round(W/44)},(_,i)=>`<circle cx="${((i*.618+.07)%1*W).toFixed(1)}" cy="${(66+(i*.414+.2)%1*(b-250>60?b-250:60)).toFixed(1)}" r="${i%3?1.6:2.6}" fill="#fff1c9"/>`).join("");
+  const ville=[[-330,50,34],[-292,74,28],[-200,60,36],[-160,40,30],[-60,66,30],[-26,46,24],[0,70,30],[32,96,24],[58,62,34],[94,84,24],[120,54,36],[160,70,26],[404,60,30],[436,84,28],[540,52,36],[580,72,28],[690,48,34]]
+    .map(([x,a,l],i)=>`<path d="M${x} ${b-a}h${l}v${a}h-${l}z" fill="#35276b" ${S}/>`+[0,1,2,3,4].map(k=>14*k+18<a?`<path d="M${x+7+(k*i%2)*10} ${b-a+9+14*k}h6v6h-6z" fill="${(k+i)%3?"#ffd166":"#ff9186"}"/>`:"").join("")).join("");
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="nuit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d1a4b"/><stop offset=".6" stop-color="#4a3383"/><stop offset="1" stop-color="#d26a92"/></linearGradient></defs>
+  <rect width="${W}" height="${H}" fill="url(#nuit)"/>${etoiles}<g transform="translate(${(W-400)/2} 0)">
+  <g transform="translate(112 ${ly})"><circle r="40" fill="#ffe9ad" ${S}/><g fill="#f3d18c"><circle cx="-14" cy="-12" r="9"/><circle cx="14" cy="9" r="6.500"/><circle cx="-8" cy="19" r="4.500"/></g></g>
+  <path d="M-1500 ${b}V${b-40}Q-900 ${b-60} -560 ${b-52}Q-380 ${b-118} -190 ${b-74}Q-90 ${b-40} 0 ${b-62}Q70 ${b-104} 138 ${b-70}T400 ${b-84}Q520 ${b-128} 660 ${b-76}Q900 ${b-40} 1900 ${b-58}V${b}z" fill="#6a3f8f" ${S}/>${ville}
+  <path d="M60 ${b}Q170 ${b-22} 226 ${b-92}Q262 ${b-140} 306 ${b-132}Q352 ${b-122} 400 ${b-62}Q450 ${b-12} 540 ${b}z" fill="#2f8078" ${S}/>
+  <g transform="translate(${sx} ${sy})"><path d="M-8 4L-5-50H5L8 4z" fill="#8fe3d2" ${S}/><path d="M-19-50H19L14-66H-14z" fill="#fff1c9" ${S}/><path d="M-17-57H17" ${S}/><path d="M-11-66H11V-74H-11z" fill="#ff7b6b" ${S}/><path d="M-3-74L-1.500-100H1.500L3-74z" fill="#8fe3d2" ${S}/><path d="M0-100V-114" ${S}/><circle cy="-116" r="4" fill="#ff5d5d"/></g>
+  <path d="M${ax} ${ay}Q${(ax+bx)/2} ${(ay+by)/2+18} ${bx} ${by}" fill="none" stroke="${T}" stroke-width="3"/><path d="M${ax} ${ay-5}V${b}" ${S}/>
+  <g transform="translate(${cx} ${cy})"><path d="M0 0V9" ${S}/><rect x="-13" y="9" width="26" height="18" rx="5" fill="#ffd166" ${S}/><path d="M-7 14H7V20H-7z" fill="#fff6d8"/></g></g></svg>`};
+
+/* Le sol de l'accueil : une colline toute simple, de la couleur de la page. */
+const sol=(w,h=44)=>{const d=`M-4 19Q${w/2} 5 ${w+4} 19`;return `<svg viewBox="0 0 ${w} ${h}" aria-hidden="true"><path d="${d}V${h}H-4z" fill="var(--fond)"/><path d="${d}" fill="none" stroke="var(--trait)" stroke-width="4"/></svg>`};
+const LOGO=`<span class="lg" role="img" aria-label="Annyeong">${[..."Annyeong"].map(x=>`<i>${x}</i>`).join("")}</span>`;
+/* ---------- le hangeul : blocs, prononciation, lettres latines ---------- */
+const INI=[..."ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ"],VOY=[..."ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ"],FIN=["",..."ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ"];
+const DUO={"ㄳ":"ㄱㅅ","ㄵ":"ㄴㅈ","ㄶ":"ㄴㅎ","ㄺ":"ㄹㄱ","ㄻ":"ㄹㅁ","ㄼ":"ㄹㅂ","ㄽ":"ㄹㅅ","ㄾ":"ㄹㅌ","ㄿ":"ㄹㅍ","ㅀ":"ㄹㅎ","ㅄ":"ㅂㅅ"};
+const estHan=c=>c>="가"&&c<="힣";
+const coupe=c=>{const n=c.charCodeAt(0)-0xAC00;return [INI[n/588|0],VOY[(n%588)/28|0],FIN[n%28]]};
+const colle=(i,v,f="")=>String.fromCharCode(0xAC00+INI.indexOf(i)*588+VOY.indexOf(v)*28+FIN.indexOf(f));
+const lettres=s=>[...s].filter(estHan).flatMap(c=>{const [i,v,f]=coupe(c);return [i,v,...(f?[...(DUO[f]||f)]:[])]});
+/* remonte des lettres tapées l'une après l'autre en blocs */
+function assemble(l){
+  const b=[];let c=null;
+  for(const x of l){
+    if(VOY.includes(x)){
+      if(c&&c.f){let t=c.f;if(DUO[t]){c.f=DUO[t][0];t=DUO[t][1]}else c.f="";b.push(c={i:t,v:x,f:""})}
+      else if(c&&c.i&&!c.v)c.v=x;else b.push(c={i:"",v:x,f:""});
+    }else{
+      const d=c&&c.f&&Object.keys(DUO).find(k=>DUO[k]===c.f+x);
+      if(c&&c.i&&c.v&&!c.f&&FIN.includes(x))c.f=x;else if(d)c.f=d;else b.push(c={i:x,v:"",f:""});
+    }}
+  return b.map(c=>c.i&&c.v?colle(c.i,c.v,c.f):c.i+c.v).join("");
+}
+/* ce qu'on dit vraiment : liaisons, sons qui passent par le nez, souffle, sons serrés */
+const SERRE={"ㄱ":"ㄲ","ㄷ":"ㄸ","ㅂ":"ㅃ","ㅅ":"ㅆ","ㅈ":"ㅉ"},SOUFFLE={"ㄱ":"ㅋ","ㄷ":"ㅌ","ㅂ":"ㅍ","ㅈ":"ㅊ"};
+const BAS={"ㄲ":"ㄱ","ㅋ":"ㄱ","ㄳ":"ㄱ","ㄺ":"ㄱ","ㅅ":"ㄷ","ㅆ":"ㄷ","ㅈ":"ㄷ","ㅊ":"ㄷ","ㅌ":"ㄷ","ㅎ":"ㄷ","ㅍ":"ㅂ","ㅄ":"ㅂ","ㄿ":"ㅂ","ㄼ":"ㄹ","ㄽ":"ㄹ","ㄾ":"ㄹ","ㅀ":"ㄹ","ㄵ":"ㄴ","ㄶ":"ㄴ","ㄻ":"ㅁ"};
+function dit(mot){
+  const s=[...mot].map(c=>estHan(c)?coupe(c):c);
+  for(let k=0;k<s.length;k++){
+    const a=s[k],b=s[k+1];if(typeof a==="string")continue;
+    if(a[1]==="ㅢ"&&a[0]!=="ㅇ")a[1]="ㅣ";
+    let f=a[2];if(!f)continue;
+    if(!b||typeof b==="string"){a[2]=BAS[f]||f;continue}
+    const i=b[0];
+    if("ㅎㄶㅀ".includes(f)){
+      const r=f==="ㄶ"?"ㄴ":f==="ㅀ"?"ㄹ":"";
+      if(SOUFFLE[i]){b[0]=SOUFFLE[i];a[2]=r;continue}
+      if(i==="ㅅ"){b[0]="ㅆ";a[2]=r;continue}
+      if(i==="ㅇ"){a[2]="";if(r)b[0]=r;continue}
+      f=r||"ㄷ";
+    }else if(i==="ㅎ"){
+      const g=BAS[f]||f,q=f==="ㅈ"||f==="ㄵ"?"ㅈ":g;
+      if(SOUFFLE[q]){b[0]=SOUFFLE[q];a[2]=f==="ㄵ"?"ㄴ":"";continue}
+    }else if(i==="ㅇ"&&f!=="ㅇ"){
+      let t=f;a[2]="";if(DUO[f]){a[2]=DUO[f][0];t=DUO[f][1];if(t==="ㅅ")t="ㅆ"}
+      if(b[1]==="ㅣ"&&t==="ㄷ")t="ㅈ";if(b[1]==="ㅣ"&&t==="ㅌ")t="ㅊ";
+      b[0]=t;continue;
+    }
+    f=BAS[f]||f;
+    if("ㄱㄷㅂ".includes(f)){
+      const nez={"ㄱ":"ㅇ","ㄷ":"ㄴ","ㅂ":"ㅁ"}[f];
+      if(i==="ㄴ"||i==="ㅁ")f=nez;else if(i==="ㄹ"){f=nez;b[0]="ㄴ"}else if(SERRE[i])b[0]=SERRE[i];
+    }else if((f==="ㅁ"||f==="ㅇ")&&i==="ㄹ")b[0]="ㄴ";
+    else if(f==="ㄴ"&&i==="ㄹ"){f="ㄹ"}else if(f==="ㄹ"&&i==="ㄴ")b[0]="ㄹ";
+    a[2]=f;
+  }
+  return s.map(x=>typeof x==="string"?x:colle(...x)).join("");
+}
+const DIRE={"서울역":"서울력","지하철역":"지하철력","비빔밥":"비빔빱","거예요":"꺼예요","잠깐만요":"잠깐만뇨"};
+const prononce=t=>t.split(" ").map(m=>{const k=Object.keys(DIRE).find(k=>m.startsWith(k));return k?dit(DIRE[k]+m.slice(k.length)):dit(m)}).join(" ");
+const LI=["g","kk","n","d","tt","r","m","b","pp","s","ss","","j","jj","ch","k","t","p","h"],LV=["a","ae","ya","yae","eo","e","yeo","ye","o","wa","wae","oe","yo","u","wo","we","wi","yu","eu","ui","i"],LF={"":"","ㄱ":"k","ㄴ":"n","ㄷ":"t","ㄹ":"l","ㅁ":"m","ㅂ":"p","ㅇ":"ng"};
+/* en lettres latines (romanisation officielle : les sons serrés par le voisin ne sont pas notés) */
+function latin(t){
+  return t.split(" ").map(m=>{
+    const a=[...m],b=[...prononce(m)];let r="",av="";
+    b.forEach((c,k)=>{
+      if(!estHan(c)){r+=c;av="";return}
+      let [i,v,f]=coupe(c);const o=estHan(a[k]||"")?coupe(a[k])[0]:"";
+      if(SERRE[o]===i)i=o;
+      r+=(av==="ㄹ"&&i==="ㄹ"?"l":LI[INI.indexOf(i)])+LV[VOY.indexOf(v)]+(LF[f]??"");av=f;
+    });return r}).join(" ").replace(/\b(myeo|mo)t (?=[mn])/g,"$1n "); // 몇 명, 못 만나요 : le t passe par le nez
+}
+
+/* ---------- l'ordre des traits ---------- */
+const rond=(x,y,r)=>Array.from({length:25},(_,i)=>{const a=-Math.PI/2-i*Math.PI/12;return [x+r*Math.cos(a),y+r*Math.sin(a)]}); // sens inverse des aiguilles d'une montre
+const TR={
+ "ㄱ":[[[20,22],[80,22],[80,84]]],"ㄴ":[[[22,18],[22,78],[84,78]]],"ㄷ":[[[20,22],[80,22]],[[20,22],[20,78],[84,78]]],
+ "ㄹ":[[[20,18],[80,18],[80,49]],[[20,49],[80,49]],[[20,49],[20,82],[84,82]]],"ㅁ":[[[22,20],[22,82]],[[22,20],[78,20],[78,82]],[[22,82],[78,82]]],
+ "ㅂ":[[[24,16],[24,84]],[[76,16],[76,84]],[[24,48],[76,48]],[[24,84],[76,84]]],"ㅅ":[[[51,16],[46,44],[16,84]],[[49,40],[84,84]]],"ㅇ":[rond(50,50,32)],
+ "ㅈ":[[[20,22],[78,22],[56,50],[18,84]],[[54,52],[84,84]]],"ㅊ":[[[38,8],[62,8]],[[18,30],[80,30],[56,56],[18,88]],[[54,58],[84,88]]],
+ "ㅋ":[[[20,20],[80,20],[80,86]],[[20,50],[80,50]]],"ㅌ":[[[20,18],[80,18]],[[20,49],[78,49]],[[20,18],[20,82],[84,82]]],
+ "ㅍ":[[[16,22],[84,22]],[[35,22],[35,78]],[[65,22],[65,78]],[[14,78],[86,78]]],"ㅎ":[[[38,8],[62,8]],[[16,29],[84,29]],rond(50,66,22)],
+ "ㅏ":[[[42,8],[42,92]],[[42,48],[76,48]]],"ㅑ":[[[42,8],[42,92]],[[42,36],[76,36]],[[42,62],[76,62]]],"ㅓ":[[[24,48],[58,48]],[[58,8],[58,92]]],"ㅕ":[[[24,36],[58,36]],[[24,62],[58,62]],[[58,8],[58,92]]],
+ "ㅗ":[[[50,26],[50,68]],[[8,68],[92,68]]],"ㅛ":[[[34,28],[34,68]],[[66,28],[66,68]],[[8,68],[92,68]]],"ㅜ":[[[8,32],[92,32]],[[50,32],[50,80]]],"ㅠ":[[[8,32],[92,32]],[[34,32],[34,78]],[[66,32],[66,78]]],
+ "ㅡ":[[[8,50],[92,50]]],"ㅣ":[[[50,8],[50,92]]],
+ "ㅐ":[[[30,12],[30,88]],[[30,48],[64,48]],[[64,8],[64,92]]],"ㅒ":[[[30,12],[30,88]],[[30,36],[64,36]],[[30,60],[64,60]],[[64,8],[64,92]]],
+ "ㅔ":[[[16,48],[44,48]],[[44,12],[44,88]],[[72,8],[72,92]]],"ㅖ":[[[16,36],[44,36]],[[16,60],[44,60]],[[44,12],[44,88]],[[72,8],[72,92]]]};
+{const pose=(k,x,y,l,h)=>TR[k].map(t=>t.map(([a,b])=>[x+a*l/100,y+b*h/100]));
+ for(const [k,b] of [["ㄲ","ㄱ"],["ㄸ","ㄷ"],["ㅃ","ㅂ"],["ㅆ","ㅅ"],["ㅉ","ㅈ"]])TR[k]=[...pose(b,-2,8,52,84),...pose(b,50,8,52,84)];
+ const bas=k=>pose(k,2,30,62,66);
+ Object.assign(TR,{"ㅘ":[...bas("ㅗ"),...pose("ㅏ",44,0,64,100)],"ㅙ":[...bas("ㅗ"),...pose("ㅐ",54,0,54,100)],"ㅚ":[...bas("ㅗ"),...pose("ㅣ",56,0,50,100)],
+  "ㅝ":[...pose("ㅜ",2,38,66,60),[[46,78],[80,78]],[[80,6],[80,96]]],"ㅞ":[...pose("ㅜ",2,38,58,60),[[42,78],[68,78]],[[68,10],[68,94]],[[88,6],[88,98]]],"ㅟ":[...pose("ㅜ",2,30,66,66),...pose("ㅣ",58,0,50,100)],"ㅢ":[...pose("ㅡ",2,26,66,90),...pose("ㅣ",58,0,50,100)]})}
+const chemin=t=>"M"+t.map(p=>p.map(v=>+v.toFixed(1)).join(" ")).join("L");
+const lettreSVG=(k,x="")=>`<svg viewBox="0 0 100 100" ${x} aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">${TR[k].map(t=>`<path d="${chemin(t)}"/>`).join("")}</g></svg>`;
+/* ---------- les données ---------- */
+const bloc=id=>document.getElementById(id).textContent.trim().split("\n").map(l=>l.trim()).filter(Boolean);
+const PONC=/^[.,!?]+$/;
+const ID={},LE=[],MOTS=[],PHR=[],LET={},EXS={};
+/* une phrase : espaces entre les mots, « · » entre un mot et la petite syllabe qui s'y colle */
+function phrase(src,fr,le){
+  const t=[];let ko="";
+  src.split(" ").forEach(m=>{if(PONC.test(m)){ko+=m;return}m.split("·").forEach((x,i)=>{t.push({x,col:i>0});ko+=(i||!ko?"":" ")+x})});
+  return {id:"s:"+ko,ko,fr,t,le,k:"s"};
+}
+for(const [src,pre] of [["hangeul","h"],["parler","p"]]){
+  let L=null,P=null,n=0;
+  const garde=p=>{if(!ID[p.id]){L.phr.push(p);PHR.push(p);ID[p.id]=p}};
+  for(const l of bloc(src)){
+    const c=l[0],r=l.slice(2),q=r.split("|");
+    if(c==="#"){L={id:pre+ ++n,n:q[0],k:q[1],d:q[2],pre,num:n,pt:[],mots:[],phr:[],let:[],i:LE.length};LE.push(L)}
+    else if(c==="="){P={n:r,b:[],q:[],mots:[],let:[]};L.pt.push(P)}
+    else if(c==="L"){const o={id:"l:"+q[0],ja:q[0],ko:q[1],la:q[2],d:q[3],le:L,k:"l"};LET[q[0]]=ID[o.id]=o;P.let.push(o);L.let.push(o);P.b.push({k:"L",o})}
+    else if(c==="w"){
+      let w=ID["w:"+q[0]];
+      if(!w){w={id:"w:"+q[0],ko:q[0],fr:q[1],note:q[2]||"",le:L,k:"w"};MOTS.push(w);ID[w.id]=w}
+      P.mots.push(w);L.mots.push(w)}
+    else if(c===">"||c==="+"||c==="?")P.b.push({k:c,t:r});
+    else if(c==="*"){const p=phrase(q[0],q[1],L);EXS[p.ko]=p;P.b.push({k:"*",p});if(p.t.length>2&&!/ \. /.test(q[0]))garde(p)}
+    else if(c==="p")garde(phrase(q[0],q[1],L));
+    else if(c==="q")P.q.push({k:"qcm",q:q[0],o:q[1].split(";"),e:q[2]});
+    else if(c==="x")P.q.push({k:"err",a:phrase(q[0]),p:phrase(q[1],q[3]),e:q[2]});
+    else if(c==="o")P.q.push({k:"ear",o:r.split(" ")});
+    else if(c==="b")P.q.push({k:"mont",w:r});
+    else throw Error("ligne inconnue : "+l);
+  }}
+const TX=[];for(const l of bloc("textes")){const q=l.slice(2).split("|");
+  if(l[0]==="#")TX.push({n:q[0],ap:+q[1],k:q[2],l:[],q:[]});
+  else if(l[0]==="q")TX[TX.length-1].q.push({k:"qcm",q:q[0],o:q[1].split(";"),e:""});
+  else TX[TX.length-1].l.push({v:l[0],ko:q[0],fr:q[1]})}
+const CM=bloc("commandes").map((l,i)=>{const [n,ko,r,fr]=l.split("|");return {n:+n,ko,r,fr,v:i%2?"M1":"F1"}});
+const GL=Object.fromEntries(bloc("gloses").map(l=>l.split("|")));
+const PART={"는":"ce dont on parle","은":"ce dont on parle","이":"ce qui est ou agit","가":"ce qui est ou agit","을":"objet","를":"objet","에":"à, dans, le","에서":"à (action)","으로":"vers","하고":"et","고":"lien"};
+const court=f=>f.replace(/\s*\(.*?\)/g,"").split(/ ;|,/)[0];
+const glose=t=>t.col&&PART[t.x]||GL[t.x]||(ID["w:"+t.x]?court(ID["w:"+t.x].fr):"");
+const motAmot=p=>`<div class="mm">${p.t.map(t=>`<span class="${t.col&&PART[t.x]?"pt":""}"><b lang="ko">${t.x}</b>${glose(t)}</span>`).join("")}</div>`;
+
+/* ---------- les réponses trompeuses ---------- */
+const PROCHE={"ㄱ":"ㅋㄲ","ㅋ":"ㄱㄲ","ㄲ":"ㄱㅋ","ㄷ":"ㅌㄸ","ㅌ":"ㄷㄸ","ㄸ":"ㄷㅌ","ㅂ":"ㅍㅃ","ㅍ":"ㅂㅃ","ㅃ":"ㅂㅍ","ㅈ":"ㅊㅉ","ㅊ":"ㅈㅉ","ㅉ":"ㅈㅊ","ㅅ":"ㅆㅈ","ㅆ":"ㅅㅉ","ㄴ":"ㄹㅁ","ㅁ":"ㄴㅂ","ㄹ":"ㄴㄷ","ㅇ":"ㅎㄴ","ㅎ":"ㅇㅂ","ㅏ":"ㅓㅑ","ㅓ":"ㅗㅏㅕ","ㅗ":"ㅓㅜㅛ","ㅜ":"ㅡㅗㅠ","ㅡ":"ㅜㅣ","ㅣ":"ㅡㅟ","ㅑ":"ㅕㅏ","ㅕ":"ㅛㅑㅓ","ㅛ":"ㅕㅠㅗ","ㅠ":"ㅛㅜ","ㅐ":"ㅏㅣ","ㅔ":"ㅣㅓ","ㅖ":"ㅕㅣ","ㅒ":"ㅑㅣ","ㅘ":"ㅝㅗ","ㅝ":"ㅘㅜ","ㅟ":"ㅢㅜ","ㅢ":"ㅟㅡ","ㅚ":"ㅟㅗ","ㅙ":"ㅘㅟ","ㅞ":"ㅟㅝ"};
+const BASP={"ㄴ":"ㅁㅇ","ㅁ":"ㄴㅇ","ㅇ":"ㄴㅁ","ㄹ":"ㄴㅁ","ㄱ":"ㅂㅇ","ㅂ":"ㄱㅁ","ㄷ":"ㄱㄴ","ㅅ":"ㄱㄴ"};
+/* des écritures voisines, qui ne se prononcent pas pareil */
+function sosies(ko,n=3){
+  const out=new Set(),c=[...ko],dits=new Set([prononce(ko)]);
+  for(let g=0;g<120&&out.size<n;g++){
+    const i=Math.random()*c.length|0;if(!estHan(c[i]))continue;
+    let [a,v,f]=coupe(c[i]);const r=Math.random();
+    if(r<.42&&PROCHE[a])a=hasard([...PROCHE[a]]);else if(r<.85&&PROCHE[v])v=hasard([...PROCHE[v]]);else if(BASP[f])f=hasard([...BASP[f]]);else continue;
+    const m=c.map((x,k)=>k===i?colle(a,v,f):x).join(""),d=prononce(m);if(!dits.has(d)){dits.add(d);out.add(m)}
+  }
+  return [...out];
+}
+/* les mots trop proches par le sens ne sont pas proposés ensemble */
+const racine=f=>f.replace(/\(.*?\)/g,"").toLowerCase().split(/[^a-zàâçéèêëîïôûùüÿœæ]+/).filter(x=>x.length>3);
+const MEME=["이거 그거 저거 여기 저기 거기","안녕하세요 안녕 만나서 반가워요","감사합니다 고마워요 고마워","죄송합니다 미안해요 괜찮아요","저 나 제 우리 너","개 명 잔 병 마리 살","오빠 형 동생 언니 누나","눈 이","몇 얼마 뭐","시 시간 지금 날씨 분","정말 진짜 진짜요? 아주 너무","네 넷 사","하나 일","둘 이","셋 삼","다섯 오","여섯 육","일곱 칠","여덟 팔","아홉 구","열 십","사요 싸요 비싸요 깎아 주세요","밥 먹어요 아침 저녁","학교 공부해요","요리 부엌","집 방","역 지하철역 지하철 기차","있어요 하나","아빠 엄마 가족","봐요 봤어요 볼 거예요","가요 갔어요 갈 거예요","해요 했어요 할 거예요","와요 왔어요","먹어요 먹었어요","만나요 만났어요","아니요 아니에요 없어요","여기요! 여기 주세요 계산해 주세요","좋아요 좋아해요 사랑해요 네 괜찮아요","커피 잔","옷 치마","커요 작아요","단어 한국말 한국어 한글","사람 명","친구 동생","김밥 밥 비빔밥 떡볶이 라면"].map(g=>g.split(/ (?!거예요|주세요|반가워요)/));
+const semblable=(a,b)=>a.fr===b.fr||MEME.some(g=>g.includes(a.ko)&&g.includes(b.ko))||a.ko.startsWith("안녕")&&b.ko.startsWith("안녕")||racine(a.fr).some(x=>racine(b.fr).includes(x));
+function autres(o,n=3){
+  const ok=MOTS.filter(x=>x!==o&&!semblable(o,x)),pres=melange(ok.filter(x=>st.c[x.id]||x.le===o.le)),out=[];
+  for(const x of [...pres,...melange(ok)]){if(out.length===n)break;if(!out.includes(x)&&!out.some(y=>semblable(x,y)))out.push(x)}
+  return out;
+}
+/* mauvaises petites syllabes : choisies pour ne jamais donner une phrase juste */
+const CONTR={"는":["은","를","에"],"은":["는","을","에"],"이":["가","을","에서"],"가":["이","를","에서"],"을":["를","이","에서"],"를":["을","가","에서"],"에":["에서","하고","이에요"],"에서":["에","를","하고"],"이에요":["예요","먹어요","주세요"],"예요":["이에요","먹어요","주세요"],"으로":["에서","을","하고"],"하고":["를","에서","은"],"고":["를","에","은"],"야":["이야","는","를"],"이야":["야","은","을"],"입니다":["을","은","하고"]};
+/* deux lettres qui se prononcent pareil aujourd'hui ne sont jamais opposées */
+const PAREIL=["ㅐㅔ","ㅒㅖ","ㅚㅙㅞ"],sonne=(a,b)=>PAREIL.some(g=>g.includes(a.ja)&&g.includes(b.ja));
+
+/* ---------- la mémoire ---------- */
+const CLE="annyeong-v1",PAUSE=[0,1,3,7,14,30,90],MIN=[5,10,15,20,30];
+/* niv niveau de départ, le leçons finies (%), po point atteint, c cartes {palier, date}, er difficultés, mn durée, lat lettres latines, lent voix lente, st niveau du stand, rp vitesse du stand, ch record du chrono */
+const vide=()=>({v:1,niv:null,le:{},po:{},c:{},er:{},mn:10,lat:true,lent:false,st:1,rp:0,ch:0});
+let st=vide(),garde=true;
+const ent=(x,a,b)=>{x=Math.floor(Number(x));return x>=a?Math.min(x,b):a};
+const jour=(n=0)=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+n);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+function propre(o){ // ne garde que ce qui a la bonne forme
+  const s=vide();if(!o||o.v!==1)return s;
+  if([0,1,2].includes(o.niv))s.niv=o.niv;
+  for(const L of LE){if(o.le&&L.id in o.le)s.le[L.id]=ent(o.le[L.id],0,100);if(o.po&&L.id in o.po)s.po[L.id]=ent(o.po[L.id],0,L.pt.length)}
+  for(const k in o.c||{})if(ID[k]&&o.c[k]&&/^\d{4}-\d\d-\d\d$/.test(o.c[k].d))s.c[k]={p:ent(o.c[k].p,1,6),d:o.c[k].d};
+  for(const k in o.er||{})if(ID[k])s.er[k]=ent(o.er[k],1,5);
+  s.mn=MIN.includes(o.mn)?o.mn:10;s.lat=o.lat!==false;s.lent=!!o.lent;s.st=ent(o.st,1,8);s.rp=ent(o.rp,0,3);s.ch=ent(o.ch,0,99999);
+  return s;
+}
+function sauve(){try{localStorage.setItem(CLE,JSON.stringify(st));garde=true}catch(e){garde=false}}
+try{st=propre(JSON.parse(localStorage.getItem(CLE)))}catch(e){if(e.name!=="SyntaxError")garde=false}
+const retient=(k,p=1)=>{if(!st.c[k])st.c[k]={p,d:jour(PAUSE[p])}};
+const aRevoir=()=>Object.keys(st.c).filter(k=>st.c[k].d<=jour()).sort((a,b)=>st.c[a].d<st.c[b].d?-1:st.c[a].d>st.c[b].d?1:st.c[a].p-st.c[b].p);
+const durs=()=>Object.keys(st.er).sort((a,b)=>st.er[b]-st.er[a]);
+const prochaine=()=>LE.find(L=>!(L.id in st.le));
+/* ---------- le son ---------- */
+/* nom du fichier : une empreinte du texte (et de la voix), pour éviter les noms coréens dans les adresses */
+function empreinte(t){let a=0x811c9dc5,b=0x1234567;for(const c of t){const n=c.codePointAt(0);a=Math.imul(a^n,0x01000193)>>>0;b=Math.imul(b^n,0x85ebca6b)>>>0;b=(b^(b>>>13))>>>0}return a.toString(36)+b.toString(36)}
+const fichier=(t,v="F1")=>empreinte((v==="F1"?"":v+":")+t);
+const lecteur=new Audio();lecteur.preservesPitch=true;let tour=0,ouvert=false;
+const MUET="data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQIAAACAgA==";
+addEventListener("click",()=>{if(ouvert)return;ouvert=true;if(!lecteur.src){lecteur.src=MUET;const p=lecteur.play();p&&p.catch(()=>{ouvert=false})}},true); // les téléphones n'autorisent le son qu'après un premier toucher
+const voixKo=()=>window.speechSynthesis?speechSynthesis.getVoices().find(v=>/^ko/i.test(v.lang)):null;
+if(window.speechSynthesis)speechSynthesis.getVoices();
+/* rend "ok", "touche" (il faut toucher le bouton) ou "ko" (son introuvable) ; la voix coréenne de l'appareil sert de secours */
+async function joue(t,v,vit=1){
+  const moi=++tour;lecteur.pause();if(window.speechSynthesis)speechSynthesis.cancel();
+  try{
+    lecteur.src="sons/"+fichier(t,v)+".mp3";lecteur.defaultPlaybackRate=lecteur.playbackRate=(st.lent?.75:1)*vit;await lecteur.play();return "ok";
+  }catch(e){
+    if(moi!==tour||e.name==="AbortError")return "ok";
+    if(e.name==="NotAllowedError")return "touche";
+    const k=voixKo();if(!k)return "ko";
+    const u=new SpeechSynthesisUtterance(t);u.voice=k;u.lang=k.lang;u.rate=(st.lent?.6:.85)*vit;speechSynthesis.speak(u);return "ok";
+  }
+}
+
+/* ---------- outils d'écran ---------- */
+const app=document.getElementById("app"),haut=document.getElementById("haut"),$=s=>app.querySelector(s);
+const ic=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const HP=ic('<path d="M4 9.500h3.500L12 5.500v13l-4.500-4H4z" fill="currentColor"/><path d="M15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/>');
+const melange=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a},hasard=a=>a[Math.random()*a.length|0];
+const ech=t=>t.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const sur=(s,f)=>app.querySelectorAll(s).forEach((e,i)=>e.addEventListener("click",()=>f(e,i)));
+const annonce=t=>{document.getElementById("dire").textContent=t};
+const bson=(t,c="p",v="")=>`<button type="button" class="son ${c}" data-son="${ech(t)}" ${v?`data-v="${v}"`:""} aria-label="Écouter">${HP}</button>`;
+const lat=(t,c="")=>st.lat?`<p class="lat ${c}" lang="ko-Latn">${latin(t)}</p>`:"";
+/* les lettres coréennes au milieu d'un texte français prennent la police coréenne */
+const riche=t=>t.replace(/(<[^>]*>)|([ㄱ-ㆎ가-힣]+(?:[ ][ㄱ-ㆎ가-힣]+)*)/g,(m,a,b)=>a||`<span lang="ko">${b}</span>`);
+let touches=null,S=null,retour=null,tVue=0;
+app.addEventListener("click",e=>{if(S&&e.isTrusted&&performance.now()-tVue<260){e.stopImmediatePropagation();e.preventDefault()}},true); // un double toucher ne répond pas à la question suivante
+app.addEventListener("click",e=>{const b=e.target.closest("[data-son]");if(b)ecoute(b.dataset.son,b.dataset.v)});
+async function ecoute(t,v,vit){
+  const vue=tVue,r=await joue(t,v,vit),b=$("#als");if(vue!==tVue||!b)return;b.hidden=r==="ok";
+  b.textContent=r==="touche"?"Touche le haut-parleur pour entendre.":"Le son ne se charge pas. Vérifie ta connexion, puis touche le haut-parleur.";
+}
+const ALS='<p class="alerte" id="als" hidden></p>';
+const enleve=s=>document.querySelectorAll(s).forEach(e=>e.remove());
+function montre(html,{jeu=false,quiz=false}={}){
+  document.body.className=(jeu?"jeu ":"")+(quiz?"quiz":"");document.getElementById("scene").innerHTML="";enleve(".perso,.bulle");
+  app.innerHTML=html.replace(/>[^<]+/g,x=>x.replace(/« /g,"«\u00a0").replace(/ (?=[»?!:;])/g,"\u00a0"));touches=null;tVue=performance.now();scrollTo(0,0);
+}
+const pousse=()=>{try{if(!(history.state&&history.state.n))history.pushState({n:1},"")}catch(e){}};
+function tete(r){
+  retour=r||null;
+  haut.innerHTML=r?`<button class="alt rt" id="bk" type="button">${ic('<path d="M15 4l-8 8 8 8"/>')}Retour</button><h1>${LOGO}</h1>`
+   :`<h1>${LOGO}</h1>${st.niv===null?"":`<button class="alt ic" id="rgl" type="button" aria-label="Réglages">${ic('<path d="M3 7h9M18 7h3M3 17h3M12 17h9"/><circle cx="15" cy="7" r="2.800"/><circle cx="9" cy="17" r="2.800"/>')}</button>`}`;
+  const b=document.getElementById("bk"),g=document.getElementById("rgl");if(b)b.onclick=()=>r();if(g)g.onclick=()=>reglages();
+  if(r)pousse();
+}
+const dq=document.getElementById("dq");
+function demande(t,p,oui,non,f){
+  document.getElementById("dqt").textContent=t;document.getElementById("dqp").textContent=p;
+  const a=document.getElementById("dqn"),b=document.getElementById("dqo");a.textContent=non;b.textContent=oui;a.onclick=()=>dq.close();b.onclick=()=>{dq.close();f()};dq.showModal();
+}
+/* le bouton retour du téléphone suit le bouton Retour de la page */
+addEventListener("popstate",()=>{
+  if(dq.open){dq.close();return pousse()}
+  if(S){pousse();return stop()}
+  if(retour)retour();
+});
+addEventListener("keydown",e=>{if(touches&&!dq.open&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&e.target.tagName!=="INPUT"&&!e.repeat)touches(e)});
+const PASGARDE=()=>garde?"":`<p class="alerte">Ce navigateur refuse de garder ta progression. Elle sera perdue en fermant la page, souvent à cause de la navigation privée.</p>`;
+
+/* ---------- les morceaux communs ---------- */
+const taille=t=>t.length>6?"xl":t.length>2?"l":"";
+const ditDiff=t=>{const p=prononce(t).replace(/[!?]/g,"");return p!==t.replace(/[!?]/g,"")?p:""};
+const ficheMot=o=>`<p class="hz ${taille(o.ko)}" lang="ko">${o.ko}</p>${lat(o.ko)}${ditDiff(o.ko)?`<p class="dit">se dit [${ditDiff(o.ko)}]</p>`:""}<p class="fr">${o.fr}</p>${o.note?`<p class="note gris">${riche(o.note)}</p>`:""}${bson(o.ko)}`;
+const fichePhr=p=>`<p class="hz xl" lang="ko">${p.ko}</p>${lat(p.ko)}<p class="fr">${p.fr}</p>${motAmot(p)}${bson(p.ko)}`;
+const ficheLet=o=>`${lettreSVG(o.ja,'width="104"')}<p class="fr">${o.la}</p><p class="note">${o.d}</p>${bson(o.ko)}`;
+const ligneMot=o=>{const d=ditDiff(o.ko);return `<div class="mot"><div><span lang="ko">${o.ko}</span> ${st.lat?`<span class="lat" lang="ko-Latn">${latin(o.ko)}</span>`:""}<p class="f">${o.fr}</p></div>${bson(o.ko)}${o.note||d?`<p class="n">${[d?`Se dit <span lang="ko">[${d}]</span>.`:"",riche(o.note)].filter(Boolean).join(" ")}</p>`:""}</div>`};
+const ligneDif=o=>`<div class="li s" style="min-height:62px"><span><strong><span lang="ko" style="font-weight:700;font-size:22px">${o.k==="l"?o.ja:o.ko}</span>${st.lat?` <span class="lat" style="font-size:16px">${latin(o.ko)}</span>`:""}</strong><small>${o.k==="l"?o.d:o.fr}</small></span>${bson(o.ko)}</div>`;
+function corpsPoint(p){
+  let h="",l=[];const pose=()=>{if(l.length){h+=`<div class="ls">${l.join("")}</div>`;l=[]}};
+  for(const b of p.b){
+    if(b.k==="L"){l.push(`<div class="lt">${lettreSVG(b.o.ja)}<div><b>${b.o.la}</b><p>${b.o.d}</p></div>${bson(b.o.ko)}</div>`);continue}
+    pose();
+    if(b.k===">")h+=`<p>${riche(b.t)}</p>`;
+    if(b.k==="+")h+=`<div class="for">${b.t.split(/ {3,}/).map(x=>`<span>${riche(x)}</span>`).join("")}</div>`;
+    if(b.k==="?")h+=`<p class="ast">${riche(b.t)}</p>`;
+    if(b.k==="*")h+=`<div class="ex"><div><span lang="ko">${b.p.ko}</span>${lat(b.p.ko)}<p class="f">${b.p.fr}</p></div>${bson(b.p.ko)}<button class="txt mmb" type="button" data-p="${ech(b.p.ko)}">Mot à mot</button></div>`;
+  }
+  pose();return `<div class="exp">${h}</div>`;
+}
+const armeEx=()=>sur(".mmb",b=>{b.outerHTML=motAmot(EXS[b.dataset.p])});
+
+/* ---------- l'accueil ---------- */
+function decor(){
+  const s=document.getElementById("scene"),f=LE.filter(L=>L.id in st.le).length;
+  s.innerHTML=paysage(innerWidth,s.clientHeight,f/LE.length);
+  const h=document.querySelector(".sol");h.innerHTML=sol(h.clientWidth||innerWidth);
+  app.insertAdjacentHTML("beforebegin",["tigre","kimbap"].map((n,i)=>`<button type="button" class="perso ${i?"d":"g"}" data-n="${n}" aria-label="${AMIS.L[n].fr}">${AMIS.svg(n)}</button>`).join(""));
+  document.querySelectorAll(".perso").forEach(b=>b.onclick=()=>{
+    const q=AMIS.L[b.dataset.n];b.classList.remove("hop");void b.offsetWidth;b.classList.add("hop");enleve(".bulle");
+    b.insertAdjacentHTML("afterend",`<div class="bulle"><b lang="ko">${q.ko}</b>${latin(q.ko)} · ${q.fr}</div>`);const d=b.nextElementSibling;joue(q.ko);setTimeout(()=>d.remove(),2800)});
+}
+addEventListener("resize",()=>{if(document.body.classList.contains("acc")){enleve(".perso,.bulle");decor()}});
+function accueil(){
+  S=null;tour++;lecteur.pause();if(st.niv===null)return bienvenue();
+  tete();const L=prochaine(),n=aRevoir().length,vu=Object.keys(st.c).length;
+  montre(`${PASGARDE()}
+  <button class="grand" id="ap" type="button">Apprendre<small>${L?`${L.pre==="h"?"Hangeul":"Leçon"} ${L.num} · ${L.n}`:"Toutes les leçons sont finies, bravo !"}</small></button>
+  <button class="grand alt" id="rv" type="button">Réviser<small>${!vu?"Après ta première leçon":`${st.mn} min · ${n?`${n} à revoir`:"rien ne presse"}`}</small></button>
+  <div class="deux"><button class="alt" id="jo" type="button">Jouer</button><button class="alt" id="re" type="button">Tout le reste</button></div>`);
+  document.body.className="acc";decor();
+  sur("#ap",()=>L?ouvre(L,accueil):lecons(accueil));sur("#rv",()=>reviser());sur("#jo",jouer);sur("#re",reste);
+}
+function bienvenue(){
+  tete();
+  montre(`<h2 class="c">Tu lis déjà le hangeul, l’alphabet coréen ?</h2>
+  <button class="grand" data-n="0" type="button">Pas du tout<small>On part de zéro, ensemble</small></button>
+  <button class="grand alt" data-n="1" type="button">Quelques lettres<small>Un petit test trouve ta leçon</small></button>
+  <button class="grand alt" data-n="2" type="button">Oui, je le lis<small>On commence par les phrases</small></button>`);
+  document.body.className="acc deb";decor();sur(".grand",b=>niveau(+b.dataset.n));
+}
+function niveau(n){
+  st.niv=n;sauve();
+  if(n===1)return testDepart();
+  if(n===2){LE.filter(L=>L.pre==="h").forEach(sait);sauve()}
+  accueil();
+}
+/* une leçon déjà connue : ses lettres et ses mots entrent dans la révision, pour vérifier plus tard */
+function sait(L){if(!(L.id in st.le))st.le[L.id]=100;delete st.po[L.id];[...L.let,...L.mots].forEach(o=>retient(o.id,2))}
+/* ---------- les séries de questions ---------- */
+function serie({q,back,fini,min,L}){
+  const moi=S={q,back,fini,L,fait:0,ok:0,tot:0,rate:new Set(),min,fin:min?Date.now()+min*6e4:0,der:[]};
+  haut.innerHTML=`<button class="alt" id="bk" type="button">Arrêter</button><div class="barre" role="progressbar" aria-label="Avancement"><i></i></div>${min?'<span id="tps"></span>':""}`;
+  document.getElementById("bk").onclick=stop;pousse();
+  if(min)S.h=setInterval(()=>S===moi?barre():clearInterval(moi.h),1000);
+  suite();
+}
+function stop(){demande("Arrêter ici ?",S&&S.jeu?"Ta partie ne sera pas comptée.":"Tes réponses sont déjà gardées.","Arrêter","Continuer",()=>{const b=S&&S.back||accueil;S=null;tour++;lecteur.pause();b()})}
+function barre(){
+  const b=haut.querySelector(".barre i");if(!b||!S)return;let p;
+  if(S.min){const r=Math.max(0,S.fin-Date.now());p=1-r/(S.min*6e4);const m=document.getElementById("tps");if(m)m.textContent=Math.floor(r/6e4)+":"+String(Math.floor(r/1e3)%60).padStart(2,"0")}
+  else p=S.fait/Math.max(1,S.fait+S.q.length);
+  b.style.width=Math.max(3,p*100)+"%";
+}
+function suite(){
+  if(!S)return;
+  if(S.min&&S.q.length<2&&Date.now()<S.fin){const a=paquet();S.q.push(...a.q);S.der=a.der} // une révision minutée se recharge jusqu'à la fin
+  if(S.min&&Date.now()>=S.fin||!S.q.length){const s=S;S=null;clearInterval(s.h);return s.fini(s)}
+  const it=S.q.shift();Q[it.k](it);barre();
+}
+/* note une réponse : révision espacée, difficultés, et retour de la question un peu plus loin.
+   it.enc = question déjà ratée dans la série ; it.test = test de niveau, rien n'est gardé */
+function note(it,ok){
+  S.fait++;if(!it.enc){S.tot++;if(ok)S.ok++}
+  const o=it.o;
+  if(o&&o.id&&ID[o.id]&&!it.test&&!it.enc){
+    const c=st.c[o.id];
+    if(ok){
+      if(!c)st.c[o.id]={p:1,d:jour(1)};else if(c.d<=jour()){c.p=Math.min(6,c.p+1);c.d=jour(PAUSE[c.p])}
+      if(st.er[o.id]&&--st.er[o.id]<=0)delete st.er[o.id];
+    }else{st.c[o.id]={p:1,d:jour(1)};st.er[o.id]=Math.min(5,(st.er[o.id]||0)+2);S.rate.add(o.id)}
+    sauve();
+  }
+  if(!ok&&!it.test&&(it.n||0)<2)S.q.splice(Math.min(3,S.q.length),0,{...it,enc:true,n:(it.n||0)+1});
+}
+const BRAVO=["Juste !","Bravo !","C’est ça !","Très bien !"],QUI=["tigre","kimbap","onggi","pie"];
+const verdict=(ok,t)=>`<p class="res ${ok?"ok":"no"}">${AMIS.svg(hasard(QUI),ok?"ok":"ko")}${t||(ok?hasard(BRAVO):"Regarde bien")}</p>`;
+const pied=(t="Continuer",x="")=>`<div class="pied"><button id="nx" type="button">${t}</button>${x}</div>`;
+/* l'écran de correction : toujours la réponse, le son, la prononciation et la traduction */
+function corrige(it,ok,corps,{son,v,plus=""}={}){
+  note(it,ok);
+  montre(`${verdict(ok)}<div class="feuille">${corps}</div>${plus}${ALS}${pied()}`,{jeu:true});
+  barre();annonce(ok?"Juste":"Faux");if(son)ecoute(son,v);apres();
+}
+function apres(f=suite){
+  sur("#nx",f);touches=e=>{if(e.key==="Enter"&&e.target.tagName!=="BUTTON"){e.preventDefault();f()}};
+  const b=$("#nx");if(b&&matchMedia("(hover:hover)").matches)b.focus({preventScroll:true});
+}
+/* liste de réponses : g = colonnes, ko = réponses en coréen, nsp = « Je ne sais pas » */
+const choix=(l,{ko=false,g="",nsp=true}={})=>`<div class="opts ${g}">${l.map((t,i)=>`<button type="button" data-i="${i}" ${ko?'lang="ko"':""}>${t}</button>`).join("")}</div>${nsp?'<button class="txt" id="nsp" type="button">Je ne sais pas</button>':""}`;
+function attend(n,f){
+  let fait=false;const r=i=>{if(!fait){fait=true;f(i)}};
+  sur(".opts button",e=>r(+e.dataset.i));sur("#nsp",()=>r(-1));
+  touches=e=>{const k=+e.key;if(k>=1&&k<=n)r(k-1);if(e.key==="r"&&$("[data-son]"))$("[data-son]").click()};
+}
+const choisi=x=>`<p class="c gris">Ta réponse : <span lang="ko">${x.ko}</span>${st.lat?` (${latin(x.ko)})`:""}, « ${x.fr} ».</p>`;
+const compare=l=>`<p class="c">Compare-les :</p><div class="tuiles">${l.map(x=>`<button type="button" lang="ko" data-son="${x}">${x}</button>`).join("")}</div>`;
+const QZ={jeu:true,quiz:true};
+
+/* ---------- les questions ---------- */
+const Q={
+ /* une explication */
+ carte(it){
+   montre(`<h2>${riche(it.p.n)}</h2>${corpsPoint(it.p)}${ALS}${pied("J’ai compris")}`,{jeu:true});S.fait++;armeEx();
+   const p=it.p.b.find(b=>b.k==="*");if(p)ecoute(p.p.ko);apres()},
+ /* les mots nouveaux */
+ mots(it){
+   montre(`<h2>${it.l.length>1?"Les mots nouveaux":"Un mot nouveau"}</h2><p class="gris">Touche chaque haut-parleur et répète à voix haute.</p><div class="ls">${it.l.map(ligneMot).join("")}</div>${ALS}${pied()}`,{jeu:true});S.fait++;ecoute(it.l[0].ko);apres()},
+ trace(it){tracer(it.l,()=>{if(S)S.fait++;suite()},true)},
+ cap(it){st.po[S.L.id]=it.i;sauve();suite()},
+ qcm(it){
+   const l=melange(it.o),t=it.o[0];
+   montre(`<p class="ask">${riche(it.q)}</p>${choix(l.map(riche),{nsp:false})}`,QZ);
+   attend(l.length,i=>corrige(it,l[i]===t,`<p class="note">${riche(it.q)}</p><p class="fr">${riche(t)}</p>${it.e?`<p class="note">${riche(it.e)}</p>`:""}`,{plus:l[i]===t?"":`<p class="c gris">Ta réponse : ${riche(l[i])}</p>`}))},
+ err(it){
+   const l=melange([it.a,it.p]);
+   montre(`<p class="ask">Quelle phrase est juste ?</p><p class="fr">${it.p.fr}</p>${choix(l.map(p=>p.ko),{ko:true,nsp:false})}`,QZ);
+   attend(2,i=>corrige(it,l[i]===it.p,`${fichePhr(it.p)}<p class="note"><b>Pourquoi ?</b> ${riche(it.e)}</p>`,{son:it.p.ko}))},
+ /* quelle syllabe entends-tu ? */
+ ear(it){
+   const ok=hasard(it.o),l=it.o;
+   montre(`<p class="ask">Qu’entends-tu ?</p>${bson(ok,"")}${ALS}${choix(l,{ko:true,nsp:false,g:(l.length===3?"g3":"g2")+" sy"})}`,QZ);ecoute(ok);
+   attend(l.length,i=>{
+     const j=l[i]===ok,[a,v,f]=coupe(ok),x=f?null:a==="ㅇ"?LET[v]:LET[a];note(it,j);
+     montre(`${verdict(j,j?"":"C’était…")}<div class="feuille"><p class="hz" lang="ko">${ok}</p>${lat(ok)}${x?`<p class="note">${x.d}</p>`:""}</div>${compare(l)}${ALS}${pied()}`,{jeu:true});barre();annonce(j?"Juste":"Faux");ecoute(ok);apres()})},
+ /* assembler un mot lettre par lettre, en le voyant en français ou seulement à l'oreille */
+ mont(it){poser(it,it.o||ID["w:"+it.w]||{ko:it.w,fr:""},false)},
+ dictee(it){poser(it,it.o,true)},
+ /* une lettre : la reconnaître, l'entendre */
+ let1(it){
+   const o=it.o,l=melange([o,...melange(Object.values(LET).filter(x=>x!==o&&!sonne(x,o)&&VOY.includes(x.ja)===VOY.includes(o.ja))).slice(0,3)]);
+   montre(`<p class="ask">Quel est le son de cette lettre ?</p><div class="c">${lettreSVG(o.ja,'width="130"')}</div>${choix(l.map(x=>`<b>${x.la}</b> · ${x.d}`))}`,QZ);
+   attend(l.length,i=>corrige(it,l[i]===o,ficheLet(o),{son:o.ko,plus:i>=0&&l[i]!==o?`<p class="c gris">« ${l[i].la} », c’est <span lang="ko">${l[i].ja}</span>.</p>`:""}))},
+ let2(it){
+   const o=it.o,bon=x=>x&&x!==o&&!sonne(x,o),pr=[...(PROCHE[o.ja]||"")].map(j=>LET[j]).filter(bon),l=melange([o,...[...pr,...melange(Object.values(LET).filter(x=>bon(x)&&!pr.includes(x)&&VOY.includes(x.ja)===VOY.includes(o.ja)))].slice(0,3)]);
+   montre(`<p class="ask">Quelle syllabe entends-tu ?</p>${bson(o.ko,"")}${ALS}${choix(l.map(x=>x.ko),{ko:true,g:"g2 sy"})}`,QZ);ecoute(o.ko);
+   attend(l.length,i=>corrige(it,l[i]===o,ficheLet(o),{son:o.ko,plus:i>=0&&l[i]!==o?compare([o.ko,l[i].ko]):""}))},
+ /* un mot : le lire, l'entendre, le retrouver */
+ sens(it){motSens(it,false)},son(it){motSens(it,true)},
+ rev(it){
+   const o=it.o,l=melange([o,...autres(o)]);
+   montre(`<p class="ask">Comment dit-on ?</p><p class="fr">${o.fr}</p>${choix(l.map(x=>x.ko),{ko:true,g:l.every(x=>x.ko.length<6)?"g2":""})}`,QZ);
+   attend(l.length,i=>corrige(it,l[i]===o,ficheMot(o),{son:o.ko,plus:i>=0&&l[i]!==o?choisi(l[i]):""}))},
+ /* lire finement : le mot entendu parmi ses sosies */
+ lire(it){
+   const o=it.o,l=melange([o.ko,...sosies(o.ko)]);
+   montre(`<p class="ask">Quel mot entends-tu ?</p>${bson(o.ko,"")}${ALS}${choix(l,{ko:true,g:o.ko.length<6?"g2":""})}`,QZ);ecoute(o.ko);
+   attend(l.length,i=>corrige(it,l[i]===o.ko,ficheMot(o),{son:o.ko,plus:i>=0&&l[i]!==o.ko?`<p class="c gris">Tu as choisi <span lang="ko">${l[i]}</span>${st.lat?` (${latin(l[i])})`:""}. Compare lettre par lettre.</p>`:""}))},
+ /* une phrase */
+ psens(it){phraseSens(it,false)},pson(it){phraseSens(it,true)},
+ ordre(it){ranger(it,false)},pdic(it){ranger(it,true)},
+ trou(it){
+   const p=it.o,c=p.t.map((t,i)=>i).filter(i=>i&&p.t[i].col&&CONTR[p.t[i].x]);if(!c.length)return Q.ordre(it);
+   const k=hasard(c),x=p.t[k].x,bon=new Set([x]);
+   /* 은/이 et 는/가 sont parfois justes tous les deux : on ne propose pas l'autre */
+   if(/^[는은이가]$/.test(x))(finale(p.t[k-1].x)?["은","이"]:["는","가"]).forEach(y=>bon.add(y));
+   const l=melange([x,...CONTR[x].filter(y=>!bon.has(y))]);
+   montre(`<p class="ask">Que faut-il à la place du trou ?</p><p class="fr">${p.fr}</p><p class="hz xl" lang="ko">${p.t.map((t,i)=>(i&&!t.col?" ":"")+(i===k?'<span class="vd" role="img" aria-label="trou">&nbsp;</span>':t.x)).join("")+(p.ko.match(/[?!.]$/)||[""])[0]}</p>${choix(l,{ko:true,g:"g2"})}`,QZ);
+   attend(l.length,i=>corrige(it,l[i]===x,fichePhr(p),{son:p.ko,plus:i>=0&&l[i]!==x?`<p class="c gris">${regle(x,l[i],p.t[k-1].x)}</p>`:""}))}
+};
+const finale=m=>{const c=[...m].pop();return estHan(c)?coupe(c)[2]:""};
+/* pourquoi cette petite syllabe et pas l'autre */
+function regle(x,y,av){
+  if([["은","는"],["이","가"],["을","를"],["이에요","예요"],["이야","야"]].some(a=>a.includes(x)&&a.includes(y)))return riche(`${av} finit par une ${finale(av)?"consonne":"voyelle"} : on met ${x}, pas ${y}.`);
+  const s=z=>PART[z]||GL[z]||"";return riche([x,y].filter(s).map(z=>`${z} : ${s(z)}.`).join(" "));
+}
+function motSens(it,oreille){
+  const o=it.o,l=melange([o,...autres(o)]);
+  montre(`<p class="ask">${oreille?"Écoute : que veut dire ce mot ?":"Que veut dire ce mot ?"}</p>${oreille?bson(o.ko,""):`<div class="c"><p class="hz ${taille(o.ko)}" lang="ko">${o.ko}</p>${lat(o.ko)}</div>${bson(o.ko)}`}${ALS}${choix(l.map(x=>x.fr))}`,QZ);ecoute(o.ko);
+  attend(l.length,i=>corrige(it,l[i]===o,ficheMot(o),{plus:i>=0&&l[i]!==o?choisi(l[i]):"",son:l[i]===o?"":o.ko}));
+}
+function phraseSens(it,oreille){
+  const p=it.o,com=x=>x.t.filter(t=>p.t.some(u=>u.x===t.x)).length,vues=PHR.filter(x=>x.fr!==p.fr&&(x.le.i<=p.le.i||st.c[x.id])),l=[p];
+  const v=[...melange(vues).sort((a,b)=>com(b)-com(a)).slice(0,5),...melange(PHR)];for(const x of v)if(l.length<3&&!l.some(y=>y.fr===x.fr))l.push(x);
+  const o=melange(l);
+  montre(`<p class="ask">${oreille?"Écoute : que veut dire cette phrase ?":"Que veut dire cette phrase ?"}</p>${oreille?bson(p.ko,""):`<div class="c"><p class="hz xl" lang="ko">${p.ko}</p>${lat(p.ko)}</div>${bson(p.ko)}`}${ALS}${choix(o.map(x=>x.fr))}`,QZ);ecoute(p.ko);
+  attend(o.length,i=>corrige(it,o[i]===p,fichePhr(p),{son:o[i]===p?"":p.ko,plus:i>=0&&o[i]!==p?`<p class="c gris">Ta réponse : « ${o[i].fr} »</p>`:""}));
+}
+/* poser des étiquettes : la phrase dans l'ordre, avec des intrus quand elle est mieux connue */
+function ranger(it,oreille){
+  const p=it.o,niv=st.c[p.id]?st.c[p.id].p:1,T=p.t.map(t=>t.x),intrus=oreille||niv>=3||it.dur?melange([...new Set(T.flatMap(x=>CONTR[x]||[]).filter(x=>!T.includes(x)))]).slice(0,niv>=4?3:2):[];
+  let tu=melange([...T,...intrus]);if(tu.join()===T.join())tu.reverse();const pris=[];
+  montre(`<p class="ask">${oreille?"Écris ce que tu entends":"Écris cette phrase en coréen"}</p>${oreille?bson(p.ko,""):`<p class="fr">${p.fr}</p>`}${ALS}<div class="pose" id="po" lang="ko" role="group" aria-label="Ta phrase"></div><div class="tuiles" lang="ko">${tu.map((x,i)=>`<button type="button" data-i="${i}">${x}</button>`).join("")}</div>
+  <div class="pied"><button id="ver" type="button" disabled>Vérifier</button><button class="txt" id="nsp" type="button">Je ne sais pas</button></div>`,QZ);
+  if(oreille)ecoute(p.ko);
+  const dess=()=>{
+    $("#po").innerHTML=pris.map((i,k)=>`<button type="button" data-k="${k}" aria-label="Enlever ${tu[i]}">${tu[i]}</button>`).join("");
+    app.querySelectorAll(".tuiles button").forEach(b=>b.disabled=pris.includes(+b.dataset.i));$("#ver").disabled=!pris.length;
+    sur("#po button",b=>{pris.splice(+b.dataset.k,1);dess()})};
+  sur(".tuiles button",b=>{pris.push(+b.dataset.i);dess()});
+  const fin=vu=>{
+    const pareil=vu.join(" ")===T.join(" "),ok=pareil||!oreille&&memeSens(vu,p);
+    corrige(it,ok,fichePhr(p),{son:p.ko,plus:pareil||!vu.length?"":`<p class="c gris">${ok?"Ton ordre est possible aussi. Voici le plus courant.":`Ta phrase : <span lang="ko">${vu.join(" ")}</span>`}</p>`})};
+  sur("#ver",()=>fin(pris.map(i=>tu[i])));sur("#nsp",()=>fin([]));
+}
+/* en coréen, les groupes peuvent changer de place tant que le verbe reste à la fin */
+const QUAND=new Set(["지금","오늘","어제","내일"]);
+function groupes(l){const g=[[]];l.forEach((x,i)=>{const d=g[g.length-1];d.push(x);if(i&&d.length>1&&PART[x]&&x!=="하고"&&x!=="고"||QUAND.has(x)&&d.length===1&&!PART[l[i+1]])g.push([])});return g.filter(x=>x.length).map(x=>x.join(" "))}
+function memeSens(vu,p){
+  const T=p.t.map(t=>t.x);if(vu.length!==T.length||T.includes("아니에요"))return false;
+  const a=groupes(vu),b=groupes(T);return a[a.length-1]===b[b.length-1]&&[...a].sort().join("|")===[...b].sort().join("|");
+}
+/* écrire un mot avec les lettres du hangeul */
+const nbLettres=o=>lettres(o.ko).length;
+function poser(it,o,oreille){
+  const B=lettres(o.ko),niv=st.c[o.id]?st.c[o.id].p:1,faux=melange([...new Set(B.flatMap(x=>[...(PROCHE[x]||"")]))].filter(x=>!B.includes(x))).slice(0,oreille?Math.min(4,1+niv):2),tu=melange([...B,...faux]),pris=[],net=o.ko.replace(/[^가-힣]/g,"");
+  montre(`<p class="ask">${oreille?"Écris le mot que tu entends":"Écris ce mot, lettre par lettre"}</p>${oreille?bson(o.ko,""):`<div class="c">${o.fr?`<p class="fr">${o.fr}</p>`:""}<p class="lat">${latin(o.ko)}</p></div>${bson(o.ko)}`}${ALS}<div class="pose" id="po"></div><div class="tuiles lt2" lang="ko">${tu.map((x,i)=>`<button type="button" data-i="${i}">${x}</button>`).join("")}</div>
+  <div class="pied"><button id="ver" type="button" disabled>Vérifier</button><button class="txt" id="eff" type="button">Effacer la dernière lettre</button><button class="txt" id="nsp" type="button">Je ne sais pas</button></div>`,QZ);
+  ecoute(o.ko);
+  const vu=()=>assemble(pris.map(i=>tu[i])),dess=()=>{$("#po").innerHTML=`<span class="hz" lang="ko">${vu()}</span>`;app.querySelectorAll(".tuiles button").forEach(b=>b.disabled=pris.includes(+b.dataset.i));$("#ver").disabled=!pris.length;$("#eff").style.visibility=pris.length?"":"hidden"};dess();
+  sur(".tuiles button",b=>{pris.push(+b.dataset.i);dess()});sur("#eff",()=>{pris.pop();dess()});
+  const fin=x=>corrige({...it,o},x===net,o.fr?ficheMot(o):`<p class="hz" lang="ko">${o.ko}</p>${lat(o.ko)}${bson(o.ko)}`,{son:o.ko,plus:x!==net&&x?`<p class="c gris">Tu as écrit <span lang="ko">${x}</span>.</p>`:""});
+  sur("#ver",()=>fin(vu()));sur("#nsp",()=>fin(""));
+}
+
+/* ---------- tracer une lettre ---------- */
+const ecart=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+/* des points régulièrement espacés le long d'un trait */
+function jalons(t){
+  let tot=0;for(let i=1;i<t.length;i++)tot+=ecart(t[i],t[i-1]);const m=Math.max(3,Math.round(tot/9)),r=[];
+  for(let k=0;k<=m;k++){let d=tot*k/m,i=1;while(i<t.length-1&&d>ecart(t[i],t[i-1])){d-=ecart(t[i],t[i-1]);i++}const h=ecart(t[i],t[i-1])||1;r.push([t[i-1][0]+(t[i][0]-t[i-1][0])*d/h,t[i-1][1]+(t[i][1]-t[i-1][1])*d/h])}
+  return r;
+}
+function tracer(liste,fin,enSerie){
+  let n=0;
+  const lettre=()=>{
+    const o=liste[n],T=TR[o.ja];let k=0,P=null,j=0,d=[],anim=false;
+    montre(`<p class="ask">Trace la lettre <span lang="ko">${o.ja}</span> <span class="gris">(${o.la})</span></p><div class="ardoise"><svg viewBox="-6 -6 112 112" role="img" aria-label="Lettre ${o.ja}, ${T.length} trait${T.length>1?"s":""}"></svg></div><p class="c" id="cs" aria-live="polite" style="min-height:54px"></p>${ALS}
+    <div class="deux"><button class="alt" id="mo" type="button">Montre-moi</button><button class="alt" id="rc" type="button">Recommencer</button></div><div class="pied"><button id="nx" type="button" disabled>${n<liste.length-1?"Lettre suivante":"Continuer"}</button>${enSerie?'<button class="txt" id="ps" type="button">Passer le tracé</button>':""}</div>`,{jeu:true});
+    ecoute(o.ko);const el=$(".ardoise"),sv=el.firstElementChild,dis=t=>{$("#cs").textContent=t};
+    const fleche=t=>{const a=t[t.length-2],b=t[t.length-1];return `<path d="M-7-7L2 0-7 7" transform="translate(${b[0]} ${b[1]}) rotate(${Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI})" fill="none" stroke="#d93a3f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`};
+    const dess=(x="")=>{const t=T[k];sv.innerHTML=T.map((t,i)=>`<path class="t ${i<k?"fait":i===k?"ici":""}" d="${chemin(t)}"/>`).join("")+(t?`<path d="${chemin(t)}" fill="none" stroke="#d93a3f" stroke-width="2.500" stroke-dasharray="1 6" stroke-linecap="round"/>${fleche(t)}<circle cx="${t[0][0]}" cy="${t[0][1]}" r="8" fill="#d93a3f"/><text x="${t[0][0]}" y="${t[0][1]+3.8}" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Rubik,sans-serif">${k+1}</text>`:"")+x};
+    const etat=()=>{dess();if(k<T.length)dis(`Trait ${k+1} sur ${T.length} : pars du rond rouge et suis la flèche.`);else{dis("C’est tracé !");$("#nx").disabled=false;ecoute(o.ko)}};etat();
+    const xy=e=>{const r=sv.getBoundingClientRect();return [(e.clientX-r.left)/r.width*112-6,(e.clientY-r.top)/r.height*112-6]};
+    el.onpointerdown=e=>{if(k>=T.length||anim)return;e.preventDefault();d=[xy(e)];j=0;const q=jalons(T[k]);if(ecart(d[0],q[0])>20){dis("Commence sur le rond rouge.");return}P=q;try{el.setPointerCapture(e.pointerId)}catch(x){}};
+    el.onpointermove=e=>{
+      if(!P)return;const p=xy(e),a=d[d.length-1],pas=Math.max(1,Math.ceil(ecart(p,a)/6));
+      for(let s=1;s<=pas;s++){const m=[a[0]+(p[0]-a[0])*s/pas,a[1]+(p[1]-a[1])*s/pas];while(j<P.length&&ecart(m,P[j])<15)j++}
+      d.push(p);dess(`<path class="doigt" d="${chemin(d)}"/>`);
+      if(Math.min(...P.map(q=>ecart(p,q)))>26){P=null;dess();dis("Reste sur le trait. On recommence ce trait.")}};
+    el.onpointerup=el.onpointercancel=()=>{if(!P)return;const ok=j>=P.length;P=null;if(ok){k++;etat()}else{dess();dis("Suis la flèche jusqu’au bout.")}};
+    const ici=tVue,va=(f,t)=>setTimeout(()=>{if(ici===tVue)f()},t);
+    sur("#mo",()=>{
+      if(anim)return;anim=true;k=0;$("#nx").disabled=true;
+      const trait=()=>{if(k>=T.length){anim=false;k=0;return etat()}dis(`Regarde le trait ${k+1}.`);const t=jalons(T[k]);let q=0;
+        const av=()=>{q++;const c=t[Math.min(q,t.length-1)];dess(`<path class="doigt" d="${chemin(t.slice(0,Math.max(2,q+1)))}"/><circle cx="${c[0]}" cy="${c[1]}" r="7" fill="#d93a3f"/>`);if(q<t.length-1)va(av,55);else va(()=>{k++;trait()},320)};av()};trait()});
+    sur("#rc",()=>{if(anim)return;k=0;$("#nx").disabled=true;etat()});
+    sur("#nx",()=>{if(++n<liste.length)lettre();else fin()});sur("#ps",fin);
+  };lettre();
+}
+/* ---------- les leçons ---------- */
+const paquets=(l,n)=>{const k=Math.ceil(l.length/n),r=[];for(let i=0,p=0;i<k;i++){const t=Math.ceil((l.length-p)/(k-i));r.push(l.slice(p,p+t));p+=t}return r};
+/* les étapes d'un point : expliquer, montrer les mots, puis vérifier tout de suite */
+function etapes(L,i){
+  const p=L.pt[i],q=[];
+  if(p.b.length)q.push({k:"carte",p});
+  if(p.let.length)q.push({k:"trace",l:p.let});
+  for(const l of paquets(p.mots,4)){q.push({k:"mots",l});melange(l).slice(0,2).forEach((o,j)=>q.push({k:j?"son":"sens",o}))}
+  p.q.forEach(x=>{q.push({...x});if(x.k==="ear")q.push({...x})});
+  q.push({k:"cap",i:i+1});return q;
+}
+function exercices(L){
+  const m=melange(L.mots),sorte=(o,k)=>({k:k==="mont"&&nbLettres(o)>11?"lire":k,o});
+  if(L.pre==="h")return melange([...melange(L.let).slice(0,5).map((o,i)=>({k:i%2?"let1":"let2",o})),...m.slice(0,6).map((o,i)=>sorte(o,["lire","sens","mont","rev","lire","mont"][i]))]);
+  return [...m.slice(0,6).map((o,i)=>sorte(o,["son","rev","sens","mont","rev","son"][i])),...melange(L.phr).slice(0,7).map((o,i)=>({k:["psens","trou","ordre","pson","ordre","trou","pdic"][i],o}))];
+}
+const nomL=L=>`${L.pre==="h"?"Hangeul":"Leçon"} ${L.num}`;
+function ouvre(L,back){
+  const fait=L.id in st.le,po=st.po[L.id]||0;tete(back);
+  montre(`<div class="c"><p class="hz" lang="ko">${L.k}</p><p class="gris">${nomL(L)}${fait?` · réussie à ${st.le[L.id]} %`:""}</p><h2>${L.n}</h2><p>${riche(L.d)}</p></div>
+  <div class="grp">${L.pt.map((p,i)=>`<div class="li s pt ${i<po||fait?"ok":""}"><b>${i<po||fait?"✓":i+1}</b><span>${riche(p.n)}</span></div>`).join("")}</div>
+  <div class="pied"><button id="go" type="button">${po>=L.pt.length?"Faire les exercices":po?"Reprendre":fait?"Refaire la leçon":"Commencer"}</button>${fait?`<button class="alt" id="ex" type="button">Seulement les exercices</button><button class="alt" id="fi" type="button">Relire la fiche</button>`:L.pre==="h"?`<button class="txt" id="te" type="button">Je connais déjà : passer le test</button>`:""}<button class="txt" id="to" type="button">Toutes les leçons</button></div>`);
+  sur("#go",()=>lecon(L,po,back));sur("#ex",()=>lecon(L,99,back));sur("#fi",()=>fiche(L,()=>ouvre(L,back)));sur("#to",()=>lecons(accueil));sur("#te",()=>testLecon(L,back));
+}
+function lecon(L,po,back){
+  const q=L.pt.flatMap((p,i)=>i>=po?etapes(L,i):[]);q.push(...exercices(L));
+  serie({q,L,back:()=>ouvre(L,back),fini:s=>{
+    const deja=L.id in st.le;st.le[L.id]=Math.max(st.le[L.id]||0,Math.round(s.ok/Math.max(1,s.tot)*100));delete st.po[L.id];[...L.let,...L.mots,...L.phr].forEach(o=>retient(o.id));sauve();
+    const x=prochaine(),m=L.mots.length;
+    bilan(s,"Leçon terminée !",`<p class="c">${deja?"":`${m} mot${m>1?"s rejoignent":" rejoint"} ta révision. La cabine monte vers la tour !`}</p>`,x?{t:`Continuer : ${x.n}`,f:()=>ouvre(x,accueil)}:null,`<button class="alt" id="fi" type="button">Relire la fiche</button>`);
+    sur("#fi",()=>fiche(L,accueil))}});
+}
+function bilan(s,titre,plus,autre,bt=""){
+  tete(accueil);const rate=[...s.rate].map(k=>ID[k]);
+  montre(`<div class="duo">${AMIS.svg("tigre","ok")}${AMIS.svg("kimbap","ok")}</div><h2 class="c">${titre}</h2><div class="chif"><div><b>${s.ok}/${s.tot}</b><span>juste${s.ok>1?"s":""} du premier coup</span></div></div>${plus}
+  ${rate.length?`<div class="grp"><h3>À retravailler</h3>${rate.slice(0,8).map(ligneDif).join("")}</div>`:""}${ALS}${PASGARDE()}<div class="pied">${autre?`<button id="au" type="button">${autre.t}</button>`:""}${bt}<button class="${autre?"alt":""}" id="ac" type="button">Accueil</button></div>`);
+  sur("#ac",accueil);if(autre)sur("#au",autre.f);
+}
+function fiche(L,back){
+  tete(back);montre(`<h2>${L.n}</h2>${L.pt.map(p=>`<h3>${riche(p.n)}</h3>${p.b.length?corpsPoint(p):""}${p.mots.length?`<div class="ls">${p.mots.map(ligneMot).join("")}</div>`:""}`).join("")}${ALS}<button id="ok" type="button">J’ai relu</button>`);armeEx();sur("#ok",back);
+}
+function lecons(back=accueil){
+  tete(back);const x=prochaine(),g=(t,f)=>`<div class="grp"><h3>${t}</h3>${LE.filter(L=>L.pre===f).map(L=>`<button type="button" class="li ${L.id in st.le?"ok":L===x?"ici":""}" data-l="${L.id}"><b lang="ko" class="${L.k.length>1?"pe":""}">${L.k}</b><span><strong>${L.n}</strong><small>${L.id in st.le?`Réussie à ${st.le[L.id]} %`:riche(L.d)}</small></span></button>`).join("")}</div>`;
+  montre(`<h2>Les leçons</h2>${g("Lire le hangeul","h")}${g("Parler","p")}`);
+  sur(".li",b=>ouvre(LE.find(L=>L.id===b.dataset.l),()=>lecons(back)));
+}
+/* ---------- les tests pour sauter ce qu'on connaît ---------- */
+const testQ=(L,n)=>melange(L.mots).slice(0,n).map(o=>({k:"lire",o,test:true}));
+function testLecon(L,back){
+  serie({q:[...testQ(L,5),...melange(L.let).slice(0,3).map(o=>({k:"let2",o,test:true}))],back:()=>ouvre(L,back),fini:s=>{
+    const ok=s.ok>=s.tot-1;if(ok){sait(L);sauve()}const x=prochaine();
+    bilan(s,ok?"Tu connais déjà !":"Pas encore",`<p class="c">${ok?"Cette leçon est validée. On vérifiera plus tard, dans la révision.":"Pour la sauter, il faut une erreur au maximum. La leçon va t’aider."}</p>`,ok?x&&{t:`Continuer : ${x.n}`,f:()=>ouvre(x,accueil)}:{t:"Faire la leçon",f:()=>ouvre(L,accueil)})}});
+}
+function testDepart(){
+  const H=LE.filter(L=>L.pre==="h");let i=0;
+  const manche=()=>serie({q:testQ(H[i],3),back:accueil,fini:s=>{
+    if(s.ok===s.tot){sait(H[i]);sauve();if(++i<H.length)return manche()}
+    const x=prochaine();tete(accueil);
+    montre(`<div class="duo">${AMIS.svg("tigre","ok")}</div><h2 class="c">${i===0?"On commence au début":i===H.length?"Tu lis le hangeul !":`Tu connais déjà ${i} leçon${i>1?"s":""}`}</h2><p class="c">Ta prochaine étape : <b>${x.n}</b>.</p><div class="pied"><button id="go" type="button">C’est parti</button></div>`);sur("#go",()=>ouvre(x,accueil))}});
+  tete(accueil);montre(`<div class="duo">${AMIS.svg("kimbap")}</div><h2 class="c">Un petit test</h2><p class="c">Tu entends un mot, tu touches celui que tu reconnais. Le test s’arrête à la première leçon qui te résiste.</p><div class="pied"><button id="go" type="button">Commencer</button><button class="txt" id="no" type="button">Non merci, je commence au début</button></div>`);
+  sur("#go",manche);sur("#no",accueil);
+}
+
+/* ---------- réviser ---------- */
+/* plus c'est retenu, plus la question est difficile ; plus = 1 pour s'entraîner un cran au-dessus */
+function question(o,plus=0){
+  const c=st.c[o.id],n=(c?c.p:1)+plus;
+  if(o.k==="l")return {k:n<2?hasard(["let1","let2"]):"let2",o};
+  if(o.k==="s")return {k:hasard(n<2?["psens","trou"]:n<3?["trou","ordre","pson"]:n<4?["ordre","pson"]:["pdic"]),o,dur:n>2};
+  const ecr=nbLettres(o)<=11;
+  return {k:hasard(n<2?["sens","son"]:n<3?["rev","son","lire"]:n<4?[ecr?"mont":"lire","lire","rev"]:[ecr?"dictee":"lire"]),o};
+}
+function paquet(){
+  const vus=new Set(S?S.der:[]),cles=Object.keys(st.c),tt=melange(cles).sort((a,b)=>st.c[a].p-st.c[b].p),l=[...aRevoir().slice(0,8).map(k=>[k,0]),...melange(durs()).slice(0,3).map(k=>[k,0]),...melange(tt.slice(0,24)).map(k=>[k,1])],q=[],pris=new Set();
+  for(const [k,p] of l){if(q.length>=10)break;if(pris.has(k)||vus.has(k)&&cles.length>20)continue;pris.add(k);q.push(question(ID[k],p))}
+  return {q:melange(q),der:[...pris]};
+}
+function reviser(){
+  if(Object.keys(st.c).length<4){tete(accueil);montre(`<div class="duo">${AMIS.svg("kimbap")}</div><h2 class="c">Rien à réviser pour l’instant</h2><p class="c">Finis une première leçon : ses lettres et ses mots arriveront ici.</p><div class="pied"><button id="go" type="button">Voir la leçon</button></div>`);return sur("#go",()=>ouvre(prochaine(),accueil))}
+  serie({q:[],back:accueil,min:st.mn,fini:s=>{
+    const d=Object.values(st.c).filter(c=>c.d<=jour(1)).length;
+    bilan(s,"Révision terminée !",`<p class="c">${d?`Demain, ${d} chose${d>1?"s":""} à revoir.`:"Rien à revoir demain."}</p>`,{t:"Encore une fois",f:reviser})}});
+}
+function difficultes(){
+  tete(reste);const l=durs().map(k=>ID[k]);
+  montre(`<h2>Mes difficultés</h2>${l.length?`<p>Ce que tu rates arrive ici tout seul, et repart quand tu réussis.</p><button id="go" type="button">S’entraîner dessus</button><div class="grp">${l.map(ligneDif).join("")}</div>${ALS}`:`<div class="duo">${AMIS.svg("onggi","ok")}</div><p class="c">Rien pour l’instant. Ce que tu rates arrivera ici tout seul.</p>`}`);
+  sur("#go",()=>{const t=melange(l.slice(0,10));serie({q:[...t.map(o=>question(o)),...melange(t).map(o=>question(o,1))],back:difficultes,fini:s=>{const n=durs().length;bilan(s,"Série terminée !",`<p class="c">${n?`Encore ${n} difficulté${n>1?"s":""}.`:"Plus aucune difficulté !"}</p>`,{t:"Mes difficultés",f:difficultes})}})});
+}
+
+/* ---------- tout le reste ---------- */
+function reste(){
+  tete(accueil);const d=durs().length,l=[["책","Les leçons",`${LE.filter(L=>L.id in st.le).length} sur ${LE.length} terminées`,()=>lecons(reste)],["가","Tableau du hangeul","Écouter et tracer chaque lettre",tableau],["말","Dialogues","Lire et écouter de petites scènes",dialogues],["뜻","Les mots",`${MOTS.length} mots, avec le son`,mots],["또","Mes difficultés",d?`${d} à retravailler`:"Rien pour l’instant",difficultes],["?","Réglages et sources","Durée, voix, lettres latines",()=>reglages(reste)]];
+  montre(`<h2>Tout le reste</h2><div class="grp">${l.map(([k,n,t])=>`<button type="button" class="li"><b lang="ko">${k}</b><span><strong>${n}</strong><small>${t}</small></span></button>`).join("")}</div>`);
+  sur(".li",(e,i)=>l[i][3]());
+}
+function tableau(){
+  tete(reste);const g=(t,l)=>`<h3>${t}</h3><div class="tab">${[...l].map(j=>`<button type="button" data-j="${j}" aria-label="${j}, ${LET[j].la}">${lettreSVG(j)}<small>${LET[j].la}</small></button>`).join("")}</div>`;
+  montre(`<h2>Le hangeul</h2>${g("Voyelles","ㅏㅑㅓㅕㅗㅛㅜㅠㅡㅣ")}${g("Consonnes","ㄱㄴㄷㄹㅁㅂㅅㅈㅎ")}<p class="gris">Le rond ${riche("ㅇ")} est muet en haut d’un bloc. En bas, il se dit « ng ».</p>${g("Consonnes soufflées","ㅋㅌㅍㅊ")}${g("Consonnes serrées","ㄲㄸㅃㅆㅉ")}${g("Voyelles composées","ㅐㅔㅒㅖㅘㅝㅟㅚㅙㅞㅢ")}`);
+  sur(".tab button",b=>lettre(LET[b.dataset.j]));
+}
+function lettre(o){
+  tete(tableau);const m=MOTS.filter(m=>lettres(m.ko).includes(o.ja)).slice(0,3);
+  montre(`<div class="feuille">${ficheLet(o)}</div>${ALS}<h3>Dans un mot</h3><div class="ls">${m.map(ligneMot).join("")||'<p class="gris">Cette lettre est rare : aucun mot du cours ne l’utilise.</p>'}</div><div class="pied"><button id="tr" type="button">La tracer</button></div>`);ecoute(o.ko);
+  sur("#tr",()=>{tete(()=>lettre(o));tracer([o],()=>lettre(o))});
+}
+function mots(){
+  tete(reste);montre(`<h2>Les mots</h2><input id="ch" type="search" placeholder="Chercher un mot" aria-label="Chercher un mot en français ou en coréen" autocomplete="off">${ALS}<div class="ls" id="lm"></div>`);
+  const nu=t=>t.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase(),f=()=>{
+    const q=nu($("#ch").value.trim()),l=MOTS.filter(m=>!q||nu(m.fr).includes(q)||nu(m.ko).includes(q)||latin(m.ko).includes(q));
+    $("#lm").innerHTML=!l.length?"<p>Aucun mot trouvé.</p>":q?l.map(ligneMot).join(""):LE.map(L=>{const x=l.filter(m=>m.le===L);return x.length?`<h3>${L.n}</h3>${x.map(ligneMot).join("")}`:""}).join("")};
+  f();$("#ch").oninput=f;
+}
+function dialogues(){tete(reste);montre(`<h2>Dialogues</h2><div class="grp">${TX.map(t=>`<button type="button" class="li"><b lang="ko" class="${t.k.length>1?"pe":""}">${t.k}</b><span><strong>${t.n}</strong><small>Après la leçon ${t.ap}</small></span></button>`).join("")}</div>`);sur(".li",(b,i)=>dialogue(TX[i]))}
+function dialogue(t){
+  tete(dialogues);let trad=true;const v=l=>l.v==="A"?"F1":"M1";
+  montre(`<h2>${t.n}</h2><div class="deux"><button class="alt" id="tt" type="button">Tout écouter</button><button class="alt" id="tr" type="button">Cacher le français</button></div>${ALS}${t.l.map(l=>`<div class="ligne ${l.v==="B"?"b":""}"><div><span lang="ko">${l.ko}</span>${lat(l.ko)}<p class="f">${l.fr}</p></div>${bson(l.ko,"p",v(l))}</div>`).join("")}${pied("Répondre aux questions")}`);
+  sur("#tr",b=>{trad=!trad;app.querySelectorAll(".ligne .f").forEach(e=>e.hidden=!trad);b.textContent=trad?"Cacher le français":"Voir le français"});
+  sur("#tt",async()=>{
+    const ici=tVue,li=app.querySelectorAll(".ligne");
+    for(const [i,l] of t.l.entries()){
+      li.forEach((e,k)=>e.classList.toggle("lit",k===i));await ecoute(l.ko,v(l));const moi=tour;if(ici!==tVue||lecteur.error)break;
+      await new Promise(f=>{const z=setInterval(()=>{if(lecteur.ended||lecteur.error||moi!==tour||ici!==tVue){clearInterval(z);f()}},100)});
+      if(moi!==tour||ici!==tVue)break;await new Promise(f=>setTimeout(f,250));
+    }
+    li.forEach(e=>e.classList.remove("lit"))});
+  sur("#nx",()=>serie({q:melange(t.q).map(q=>({...q})),back:()=>dialogue(t),fini:s=>bilan(s,"Dialogue compris !","",{t:"Les dialogues",f:dialogues})}));
+}
+function reglages(back=accueil){
+  tete(back);const seg=(id,l,v)=>`<div class="seg" id="${id}">${l.map(([a,t])=>`<button type="button" data-v="${a}" aria-pressed="${a===v}">${t}</button>`).join("")}</div>`;
+  montre(`<h2>Réglages</h2><div class="rg"><b>Durée d’une révision (minutes)</b>${seg("mn",MIN.map(m=>[m,m]),st.mn)}</div>
+  <div class="rg"><b>Vitesse de la voix</b>${seg("vi",[[0,"Normale"],[1,"Lente"]],+st.lent)}</div>
+  <div class="rg"><b>Lettres latines sous le coréen</b><p class="gris">Utiles au début. Cache-les dès que tu lis les blocs : tu progresseras plus vite.</p>${seg("la",[[1,"Visibles"],[0,"Cachées"]],+st.lat)}</div>
+  <button class="alt" id="ni" type="button">Changer mon niveau de départ</button>
+  <h3>Les sons</h3><p>La voix est presque toujours artificielle : elle a été fabriquée avec <a href="https://huggingface.co/Supertone/supertonic-2">Supertonic 2</a>, un modèle gratuit de Supertone. Quelques mots sont dits par de vraies personnes, enregistrées pour <a href="https://commons.wikimedia.org/wiki/Category:Lingua_Libre_pronunciation-kor">Lingua Libre</a> (domaine public, CC0). Écoute aussi de vraies personnes dès que tu peux.</p>
+  <h3>Le contenu</h3><p>Les leçons suivent les thèmes habituels du niveau débutant (TOPIK I). Ce n’est pas une liste officielle. Les lettres latines suivent la romanisation officielle de Corée du Sud.</p>
+  <button class="txt" id="ef" type="button">Effacer toute ma progression</button>`);
+  const m=(id,f)=>sur(`#${id} button`,b=>{f(+b.dataset.v);sauve();const y=scrollY;reglages(back);scrollTo(0,y)});
+  m("mn",v=>{st.mn=v});m("vi",v=>{st.lent=!!v;joue("안녕하세요")});m("la",v=>{st.lat=!!v});
+  sur("#ni",()=>{st.niv=null;accueil()});sur("#ef",()=>demande("Tout effacer ?","Tes leçons, tes mots et tes scores seront perdus.","Tout effacer","Garder",()=>{st=vide();sauve();accueil()}));
+}
+
+/* ---------- les jeux ---------- */
+const NIVS=["","Un seul plat","Le bon compteur","Deux plats","Trois plats","Les changements d’avis","Les pièges","L’addition","Les gros prix"];
+function jouer(){
+  tete(accueil);
+  montre(`<h2>Jouer</h2><div class="feuille jx"><div class="duo">${AMIS.svg("onggi","ok")}${AMIS.svg("tigre")}</div><h3 class="c">Le pojangmacha</h3><p>Un petit stand de rue sous une tente orange. Écoute la commande et sers le client.</p><button id="g1" type="button">Niveau ${st.st} · ${NIVS[st.st]}</button>${st.st>1?`<button class="txt" id="gn" type="button">Choisir un autre niveau</button>`:""}</div>
+  <div class="feuille jx"><div class="duo">${AMIS.svg("pie","ok")}</div><h3 class="c">Chrono hangeul</h3><p>Une minute pour reconnaître un maximum de sons. Ça se corse à chaque série réussie.</p><button id="g2" type="button">Jouer${st.ch?` · record ${st.ch}`:""}</button></div>`);
+  sur("#g1",()=>stand(st.st));sur("#g2",chrono);
+  sur("#gn",()=>{tete(jouer);montre(`<h2>Le pojangmacha</h2><div class="grp">${NIVS.slice(1,st.st+1).map((t,i)=>`<button type="button" class="li"><b>${i+1}</b><span><strong>${t}</strong></span></button>`).join("")}</div>`);sur(".li",(b,i)=>stand(i+1))});
+}
+const PLATS=(()=>{
+  const S=`stroke="${ENC}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"`,v=d=>`<svg viewBox="0 0 60 52" aria-hidden="true">${d}</svg>`;
+  const rl=(x,y)=>`<circle cx="${x}" cy="${y}" r="13" fill="#2f4a43" ${S}/><circle cx="${x}" cy="${y}" r="8.500" fill="#fffdf6"/><path d="M${x-4} ${y-1}h4v4h-4z" fill="#ffd23f"/><path d="M${x} ${y-4}h4v4h-4z" fill="#ff8b3d"/><circle cx="${x+2}" cy="${y+3}" r="2.500" fill="#5bab5f"/>`;
+  return {
+   g:{ko:"김밥",fr:"kimbap",s:v(rl(17,34)+rl(43,34)+rl(30,17))},
+   r:{ko:"라면",fr:"ramyeon",s:v(`<path d="M40 20L52 4M45 21L57 8" ${S}/><path d="M6 24H54Q52 46 38 47H22Q8 46 6 24z" fill="#ff7b6b" ${S}/><ellipse cx="30" cy="24" rx="24" ry="8" fill="#ffd166" ${S}/><path d="M14 24q4-5 8 0t8 0 8 0 8 0" fill="none" ${S} style="stroke-width:2.500"/>`)},
+   m:{ko:"만두",fr:"ravioli coréen",s:v(`<path d="M6 40Q8 14 30 14T54 40Q30 48 6 40z" fill="#fff4e2" ${S}/><path d="M14 22l5 7M24 16l3 8M36 16l-3 8M46 22l-5 7" fill="none" ${S} style="stroke-width:2.500"/>`)},
+   e:{ko:"물",fr:"eau",s:v(`<path d="M24 4h12v8q8 4 8 12v22H16V24q0-8 8-12z" fill="#e3f6fb" ${S}/><path d="M16 27h28v10H16z" fill="#8dc3f5" ${S}/><path d="M23 4h14v5H23z" fill="#2f5fa8" ${S}/>`)},
+   b:{ko:"맥주",fr:"bière",s:v(`<path d="M26 4h9v12q7 4 7 12v18H19V28q0-8 7-12z" fill="#8c4a2e" ${S}/><path d="M19 28h23v11H19z" fill="#ffd166" ${S}/>`)}}})();
+const won=n=>String(n).replace(/\B(?=(\d{3})+$)/g," ");
+const barreJeu=(p,t)=>{haut.innerHTML=`<button class="alt" id="bk" type="button">Arrêter</button><div class="barre"><i style="width:${p}%"></i></div><span id="tps">${t}</span>`;document.getElementById("bk").onclick=stop;pousse()};
+function stand(niv){
+  const L=melange(CM.filter(c=>c.n===niv)).slice(0,6),max=niv<4?99:niv<6?2:1,vit=niv>2?[1,1.1,1.2,1.3][st.rp]:1,plats=niv<7;let i=0,ok=0;
+  tete(jouer);
+  montre(`<h2>Niveau ${niv} · ${NIVS[niv]}</h2>${plats?`<p>${niv<4?"Sers ce que tu entends. Tu peux réécouter autant que tu veux.":`Sers ce que tu entends. Attention, tu peux réécouter ${max} fois seulement.`}</p><div class="plats">${Object.values(PLATS).map(p=>`<div class="plat">${p.s}<div><span lang="ko"><b>${p.ko}</b></span> · ${p.fr}</div>${bson(p.ko)}</div>`).join("")}</div>`:`<p>Écoute le prix et tape-le en chiffres. Tu peux réécouter une seule fois.</p><div class="for">${["백 = 100","천 = 1 000","만 = 10 000"].map(x=>`<span>${riche(x)}</span>`).join("")}</div>`}<p class="gris">Il faut 5 réponses justes sur 6 pour ouvrir le niveau suivant.</p>${ALS}<div class="pied"><button id="go" type="button">Ouvrir le stand</button></div>`);
+  const une=()=>{
+    if(i>=L.length)return finir();
+    const c=L[i],q=hasard(QUI),n={g:0,r:0,m:0,e:0,b:0};let re=0,pr="";S={back:jouer,jeu:1};barreJeu(Math.max(3,i/L.length*100),`${i+1}/${L.length}`);
+    montre(`<div class="stand">${AMIS.svg(q)}<div class="par"><button type="button" class="son p" id="ec" aria-label="Réécouter">${HP}</button><span id="rs"></span></div></div>${ALS}
+    ${plats?`<div class="plats">${Object.entries(PLATS).map(([k,p])=>`<div class="plat">${p.s}<div>${niv<3?`<span lang="ko"><b>${p.ko}</b></span>`:""}</div><div class="qte"><button type="button" class="alt" data-k="${k}" data-d="-1" aria-label="Un de moins : ${p.fr}">−</button><b id="q${k}">0</b><button type="button" class="alt" data-k="${k}" data-d="1" aria-label="Un de plus : ${p.fr}">+</button></div></div>`).join("")}</div>`
+     :`<p class="prix" id="pr">₩</p><div class="pave">${[1,2,3,4,5,6,7,8,9,"00",0,"←"].map(x=>`<button type="button" data-c="${x}" ${x==="←"?'aria-label="Effacer"':""}>${x}</button>`).join("")}</div>`}
+    <div class="pied"><button id="ver" type="button">${plats?"Servir":"Payer"}</button></div>`,{jeu:true});
+    const rs=()=>{const r=max-re;$("#rs").textContent=max>9?"Réécouter":r>0?`Encore ${r} écoute${r>1?"s":""}`:"Plus d’écoute";$("#ec").disabled=r<=0};rs();
+    ecoute(c.ko,c.v,vit);sur("#ec",()=>{re++;rs();ecoute(c.ko,c.v,vit)});
+    sur(".qte button",b=>{const k=b.dataset.k;n[k]=Math.min(20,Math.max(0,n[k]+ +b.dataset.d));$("#q"+k).textContent=n[k]});
+    sur(".pave button",b=>{const x=b.dataset.c;pr=x==="←"?pr.slice(0,-1):(pr+x).replace(/^0+/,"").slice(0,7);$("#pr").textContent="₩ "+won(pr)});
+    sur("#ver",()=>{
+      const v=plats?Object.keys(n).filter(k=>n[k]).map(k=>k+n[k]).sort().join(" "):pr,j=v===c.r.split(" ").sort().join(" ");if(j)ok++;i++;
+      const dit=s=>s.split(" ").filter(Boolean).map(x=>`${x.slice(1)} ${PLATS[x[0]].fr}`).join(", ")||"rien";
+      montre(`${verdict(j,j?"":"Pas tout à fait")}<div class="feuille"><p class="hz xl" lang="ko">${c.ko}</p>${lat(c.ko)}<p class="fr pf">${c.fr}</p>${bson(c.ko,"p",c.v)}</div>${j?"":`<p class="c gris">${plats?`Tu as servi : ${dit(v)}. Il fallait : ${dit(c.r)}.`:`Tu as tapé : ${v?won(v):"rien"}. Il fallait : ${won(c.r)}.`}</p>`}${ALS}${pied(i<L.length?"Client suivant":"Fermer le stand")}`,{jeu:true});if(!j)ecoute(c.ko,c.v);apres(une)});
+  };
+  const finir=()=>{
+    S=null;const g=ok>=5,nv=g&&niv===st.st&&niv<8;if(nv)st.st++;if(ok===6&&niv>2)st.rp=Math.min(3,st.rp+1);else if(ok<4)st.rp=Math.max(0,st.rp-1);sauve();tete(jouer);
+    montre(`<div class="duo">${AMIS.svg("onggi",g?"ok":"ko")}</div><h2 class="c">${g?"Les clients sont ravis !":"On retente ?"}</h2><div class="chif"><div><b>${ok}/${L.length}</b><span>réponse${ok>1?"s":""} juste${ok>1?"s":""}</span></div></div><p class="c">${nv?`Le niveau ${st.st} est ouvert.`:!g?"Il en faut 5 pour passer au niveau suivant.":niv===8?"C’était le niveau le plus difficile !":"Niveau réussi une fois de plus."}${ok===6&&niv>2&&vit<1.3?" La prochaine fois, les clients parleront un peu plus vite.":""}</p><div class="pied"><button id="au" type="button">${g&&niv<8?`Niveau ${niv+1}`:"Rejouer"}</button><button class="alt" id="ac" type="button">Les jeux</button></div>`);
+    sur("#au",()=>stand(g&&niv<8?niv+1:niv));sur("#ac",jouer)};
+  sur("#go",une);
+}
+const OREILLE=LE.flatMap(L=>L.pt.flatMap(p=>p.q.filter(q=>q.k==="ear").map(q=>q.o)));
+const FACILES=["아 이 우","나 다 하","마 사 카","오 이 아","바 나 자","가 마 라"].map(x=>x.split(" "));
+function chrono(){
+  const bas=o=>o.some(x=>coupe(x)[2]),moy=OREILLE.filter(o=>o.length===2&&!bas(o)),dur=OREILLE.filter(o=>o.length===3||bas(o)),crt=MOTS.filter(m=>/^[가-힣]{1,4}$/.test(m.ko)&&(st.c[m.id]||m.le.pre==="h"));
+  const N=["Échauffement","Les sons proches","Les cousines","Les mots sosies","Les longs sosies"];let fin,h,moi,niv=0,pts=0,enSuite=0,max=0,der="";
+  tete(jouer);montre(`<div class="duo">${AMIS.svg("pie")}</div><h2 class="c">Chrono hangeul</h2><p class="c">Écoute et touche ce que tu entends. Quatre bonnes réponses de suite, et c’est plus difficile. Une erreur coûte trois secondes.</p><div class="pied"><button id="go" type="button">Partir pour une minute</button></div>`);
+  sur("#go",()=>{
+    fin=Date.now()+6e4;moi=S={back:jouer,jeu:2};barreJeu(100,"60 s");
+    h=setInterval(()=>{if(S!==moi)return clearInterval(h);const r=Math.max(0,fin-Date.now());haut.querySelector(".barre i").style.width=r/600+"%";document.getElementById("tps").textContent=Math.ceil(r/1e3)+" s";if(!r&&!dq.open){clearInterval(h);finir()}},200);tirer()});
+  const tirer=()=>{
+    if(S!==moi)return;let l,ok,sens="";
+    do{if(niv<3){l=melange(hasard([FACILES,moy,dur][niv]));ok=hasard(l)}else{const m=hasard(crt.filter(x=>niv===3?x.ko.length<3:x.ko.length>1));l=melange([m.ko,...sosies(m.ko,niv===3?3:5)]);ok=m.ko;sens=m.fr}}while(ok===der);der=ok;
+    montre(`<p class="c"><b>${pts}</b> point${pts>1?"s":""} · ${N[niv]}</p>${bson(ok,"")}${ALS}<p class="fr" id="ve" style="min-height:32px"></p>${choix(l,{ko:true,g:(l.length===3?"g3":"g2")+(niv<3?" sy":""),nsp:false})}`,QZ);ecoute(ok);
+    attend(l.length,i=>{
+      const j=l[i]===ok;app.querySelectorAll(".opts button").forEach((x,k)=>{x.disabled=true;if(l[k]===ok)x.classList.add("juste");else if(k===i)x.classList.add("faux")});$("#ve").textContent=sens;
+      if(j){pts+=niv+1;if(++enSuite%4===0&&niv<4)niv++;max=Math.max(max,niv)}else{enSuite=0;niv=Math.max(0,niv-1);fin-=3000;ecoute(ok)}
+      setTimeout(()=>{if(S===moi&&Date.now()<fin)tirer()},j?(sens?700:380):1300)});
+  };
+  const finir=()=>{
+    S=null;tour++;lecteur.pause();const r=pts>st.ch;if(r){st.ch=pts;sauve()}tete(jouer);
+    montre(`<div class="duo">${AMIS.svg("pie","ok")}</div><h2 class="c">${r?"Nouveau record !":"Terminé !"}</h2><div class="chif"><div><b>${pts}</b><span>point${pts>1?"s":""}</span></div><div><b>${st.ch}</b><span>record</span></div></div><p class="c">Niveau atteint : ${N[max]}.</p><div class="pied"><button id="au" type="button">Rejouer</button><button class="alt" id="ac" type="button">Les jeux</button></div>`);sur("#au",chrono);sur("#ac",jouer)};
+}
+/* la liste de tous les sons nécessaires, pour les fabriquer et les vérifier (voir outils/) */
+function tousLesSons(){
+  const m=new Map(),a=(t,v="F1")=>m.set(fichier(t,v),{t,v});
+  [...MOTS,...Object.values(LET),...PHR,...Object.values(EXS),...Object.values(AMIS.L),...Object.values(PLATS)].forEach(o=>a(o.ko));[...OREILLE,...FACILES].flat().forEach(x=>a(x));
+  LE.forEach(L=>L.pt.forEach(p=>p.q.forEach(q=>{if(q.p)a(q.p.ko);if(q.k==="mont")a(q.w)})));
+  TX.forEach(t=>t.l.forEach(l=>a(l.ko,l.v==="A"?"F1":"M1")));CM.forEach(c=>a(c.ko,c.v));
+  return [...m].map(([n,x])=>({n,...x}));
+}
+accueil();
+</script>
+</body>
+</html>

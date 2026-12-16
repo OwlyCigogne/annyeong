@@ -27,11 +27,11 @@ function lecon(L,po,back){
   serie({q,L,back:()=>ouvre(L,back),fini:s=>{
     const deja=L.id in st.le;st.le[L.id]=Math.max(st.le[L.id]||0,Math.round(s.ok/Math.max(1,s.tot)*100));delete st.po[L.id];[...L.let,...L.mots,...L.phr].forEach(o=>retient(o.id));sauve();
     const x=prochaine(),m=L.mots.length;
-    bilan(s,"Leçon terminée !",`<p class="c">${deja?"":`${m} mot${m>1?"s rejoignent":" rejoint"} ta révision. La cabine monte vers la tour !`}</p>`,x?{t:`Continuer : ${x.n}`,f:()=>ouvre(x,accueil)}:null,`<button class="alt" id="fi" type="button">Relire la fiche</button>`);
+    bilan(s,"Leçon terminée !",`<p class="c">${deja?"":`${m} mot${m>1?"s rejoignent":" rejoint"} ta révision. Retiens-les un autre jour pour faire monter ta pagode !`}</p>`,x?{t:`Continuer : ${x.n}`,f:()=>ouvre(x,accueil)}:null,`<button class="alt" id="fi" type="button">Relire la fiche</button>`);
     sur("#fi",()=>fiche(L,accueil))}});
 }
 function bilan(s,titre,plus,autre,bt=""){
-  tete(accueil);const rate=[...s.rate].map(k=>ID[k]);
+  tete(accueil);const gain=pagVue===null?0:retenus()-pagVue;if(gain>0)plus+=`<p class="c"><b>+ ${pluriel(gain,"étage")} à ta pagode !</b></p>`;const rate=[...s.rate].map(k=>ID[k]);
   montre(`<div class="duo">${AMIS.svg("tigre","ok")}${AMIS.svg("kimbap","ok")}</div><h2 class="c">${titre}</h2><div class="chif"><div><b>${s.ok}/${s.tot}</b><span>juste${s.ok>1?"s":""} du premier coup</span></div></div>${plus}
   ${rate.length?`<div class="grp"><h3>À retravailler</h3>${rate.slice(0,8).map(ligneDif).join("")}</div>`:""}${ALS}${PASGARDE()}<div class="pied">${autre?`<button id="au" type="button">${autre.t}</button>`:""}${bt}<button class="${autre?"alt":""}" id="ac" type="button">Accueil</button></div>`);
   sur("#ac",accueil);if(autre)sur("#au",autre.f);

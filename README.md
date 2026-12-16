@@ -4,6 +4,7 @@ Une application pour apprendre le coréen en français, depuis zéro. Elle march
 
 - **Apprendre** : 10 leçons de hangeul (l'alphabet coréen), puis 17 leçons pour parler. Chaque point est expliqué avant d'être demandé.
 - **Réviser** : les mots et les phrases reviennent de plus en plus tard quand ils sont sus (1, 3, 7, 14, 30 puis 90 jours), avec des questions de plus en plus difficiles. Ce qui est raté va dans « Mes difficultés ».
+- **Ta pagode** : chaque lettre, mot ou phrase dont on se souvient un autre jour ajoute un étage à la pagode de l’accueil.
 - **Jouer** : servir les clients d’un pojangmacha à l’oreille (8 niveaux : quantités, changements d’avis, devinettes, monnaie à rendre, jusqu’à trois clients pressés) et reconnaître des sons en une minute.
 - **Tout le reste** : tableau du hangeul avec le tracé, dialogues, liste des mots, réglages.
 

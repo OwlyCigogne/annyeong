@@ -34,8 +34,9 @@ body:not(.acc) header{position:sticky;top:0;background:var(--fond)}
 .lg i:nth-child(4n+2){color:#ffd166;transform:rotate(5deg) translateY(.05em)}.lg i:nth-child(4n+3){color:#6fd3ae;transform:rotate(-4deg)}.lg i:nth-child(4n+4){color:#8dc3f5;transform:rotate(7deg) translateY(-.04em)}
 .barre{flex:1;height:20px;border:3px solid var(--trait);border-radius:11px;background:var(--carte);overflow:hidden}.barre i{display:block;height:100%;width:0;background:#6fd3ae;transition:width .35s}
 #tps{font:500 17px var(--txt);flex:none;min-width:46px;text-align:right}
-body{--sc:clamp(190px,calc(100svh - 425px),400px)}body.deb{--sc:clamp(170px,calc(100svh - 484px),400px)}
-#scene{position:absolute;inset:0 0 auto;height:calc(66px + var(--sc));overflow:hidden}#scene>svg{width:100%;height:100%;display:block}
+body{--sc:clamp(190px,calc(100svh - 525px),400px)}body.deb{--sc:clamp(170px,calc(100svh - 484px),400px)}
+#scene{position:absolute;inset:0 0 auto;height:calc(66px + var(--sc));overflow:hidden}#scene>svg{width:100%;height:100%;display:block}#scene>.pag{position:absolute;inset:0}.pag .neuf{animation:pose .6s cubic-bezier(.3,1.4,.6,1)}.lan{animation:lan 12s ease-in-out infinite alternate}@keyframes pose{from{transform:translateY(-140px)}}@keyframes lan{from{transform:translateY(12px)}to{transform:translateY(-14px)}}
+.tot{text-align:center}.tot b{font:400 34px/1 var(--fun);color:var(--soleil);margin-right:7px}.jal{display:grid;gap:6px}.jal .barre{height:16px}.jal .barre i{background:var(--soleil)}.jal p{text-align:center;font-size:16px;color:var(--gris);line-height:1.3}
 body.acc main{margin-top:var(--sc)}
 main{position:relative;flex:1;width:100%;max-width:680px;margin:0 auto;display:flex;flex-direction:column}
 /* l'accueil : la page commence par une colline où sont posés les personnages */
@@ -104,7 +105,7 @@ input{width:100%;min-height:56px;font:500 19px var(--txt);border:3px solid var(-
 .et small{position:absolute;right:-2px;top:-5px;font:400 14px/1 var(--fun);color:var(--encre);background:var(--soleil);border:2px solid var(--trait);border-radius:8px;padding:2px 4px}.et .ep svg{opacity:.22}.et .ep::after{content:"";position:absolute;left:14%;right:14%;top:50%;border-top:5px solid #c9301c;transform:rotate(-28deg)}
 #zo{display:flex;flex-direction:column;gap:10px}.pj #app{gap:10px;padding-top:6px}.pj .pied{padding-top:0}#zo .opts button{min-height:66px}#zo .opts small,#rq small{display:block;font:500 15px/1.2 var(--txt);color:var(--gris)}#zo .juste small,#zo .faux small{color:var(--encre)}#zo .opts [lang]{font:700 20px/1.25 var(--ko)}#rq [lang]{font-weight:700;font-size:22px}
 .su{flex:1;display:flex;gap:4px;align-items:center}.su i{flex:1;height:14px;max-width:34px;border:2px solid var(--trait);border-radius:7px;background:var(--carte)}.su .b{background:#7fe0a0}.su .m{background:var(--soleil)}.su .r{background:#ff7a59}.su b{font-size:20px;margin-left:8px;font-weight:400}.or{display:flex;align-items:center;gap:6px;font:400 24px/1 var(--fun);color:var(--soleil)}
-.li .st{font-style:normal;font-size:19px;color:var(--soleil);white-space:nowrap}.st u,.gr u{text-decoration:none;color:#51468a}.gr{font-size:46px;text-align:center;color:var(--soleil);letter-spacing:6px;line-height:1}.nvx::after{display:none}
+.li .st{font-style:normal;font-size:19px;color:var(--soleil);white-space:nowrap}.st u,.gr u{text-decoration:none;color:#51468a}.gr{font-size:46px;text-align:center;color:var(--soleil);letter-spacing:6px;line-height:1}.nvx::after{display:none}.grp:has(>.nvx){gap:8px}.li.nvx{gap:10px;background:var(--carte);border:3px solid var(--trait);border-radius:18px;box-shadow:inset 0 -5px 0 var(--doux);padding:8px 12px 12px;min-height:70px}.li.nvx strong{font:400 20px/1.2 var(--fun)}.li.nvx small{display:block;font-size:15px;line-height:1.25}.li.nvx>b{width:40px;height:40px;border-radius:50%;font:400 20px/1 var(--fun);background:var(--fond)}.li.nvx.ok>b{background:#6fd3ae}.li.nvx.ici>b{background:var(--corail)}
 .lm{display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--carte);border:3px solid var(--trait);border-radius:18px;padding:8px 10px}.lm.sp{grid-template-columns:minmax(0,1fr) auto}.lm>svg{width:62px;height:62px;background:#fff0d8;border-radius:12px;padding:3px}.lm b{font:700 23px/1.3 var(--ko)}.lm .lat{display:inline;font-size:16px;margin-left:8px}.lm p{font-size:16px;line-height:1.3}
 label.sw{display:flex;align-items:center;gap:12px;min-height:52px;cursor:pointer}label.sw input{width:26px;min-height:26px;height:26px;accent-color:var(--soleil);flex:none;padding:0}
 @media(hover:hover){.cl:hover,.ct button:hover,.et button:hover{filter:none!important}}
@@ -1105,21 +1106,20 @@ return {L,svg:(n,h="",x="")=>`<svg class="ami" viewBox="-2 -8 146 150" ${x} aria
 
 /* Le décor : Séoul la nuit. Le mont Namsan, la N Seoul Tower allumée et son téléphérique .
    t va de 0 à 1 : la cabine monte à mesure que les leçons avancent. */
-const paysage=(w,h,t)=>{
-  const large=h/w<.6,H=large?268:Math.max(230,400*h/w),W=large?268*w/h:400,b=H,sx=286,sy=b-128; // pied de la tour
-  const ax=150,ay=b-80,bx=sx-7,by=sy-14,c=.84*Math.min(1,Math.max(0,t)),cx=ax+(bx-ax)*c,cy=ay+(by-ay)*c+Math.sin(Math.PI*c)*9;
+const hanok=(x,b,e)=>`<g transform="translate(${x} ${b}) scale(${e})" stroke="${ENC}" stroke-width="3" stroke-linejoin="round"><path d="M-30 0V-26H30V0z" fill="#e9d3c0"/><path d="M-21-18h13v11h-13zM8-18h13v11H8z" fill="#ffd166"/><path d="M-46-28Q-32-28-24-44H24Q32-28 46-28 40-20 30-21H-30Q-40-20-46-28z" fill="#4b4a86"/></g>`;
+const lotus=(x,y,e,d,c)=>`<g class="lan" style="animation-delay:${d}s"><g transform="translate(${x} ${y}) scale(${e})"><circle r="26" fill="${c}" opacity=".2"/><g stroke="${ENC}" stroke-width="3" stroke-linejoin="round"><path d="M-15 0Q-17-13 0-16 17-13 15 0 12 13 0 13-12 13-15 0z" fill="${c}"/><path d="M0-16Q-9-2 0 13 9-2 0-16z" fill="#fff1c9"/><path d="M0 13V21"/></g></g></g>`;
+const paysage=(w,h)=>{
+  const large=h/w<.6,H=large?268:Math.max(230,400*h/w),W=large?268*w/h:400,b=H,sx=318,sy=b-118; // pied de la tour
   const T=ENC,S=`stroke="${T}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"`,ly=Math.max(b-268,104);
   const etoiles=Array.from({length:Math.round(W/44)},(_,i)=>`<circle cx="${((i*.618+.07)%1*W).toFixed(1)}" cy="${(66+(i*.414+.2)%1*(b-250>60?b-250:60)).toFixed(1)}" r="${i%3?1.6:2.6}" fill="#fff1c9"/>`).join("");
   const ville=[[-330,50,34],[-292,74,28],[-200,60,36],[-160,40,30],[-60,66,30],[-26,46,24],[0,70,30],[32,96,24],[58,62,34],[94,84,24],[120,54,36],[160,70,26],[404,60,30],[436,84,28],[540,52,36],[580,72,28],[690,48,34]]
     .map(([x,a,l],i)=>`<path d="M${x} ${b-a}h${l}v${a}h-${l}z" fill="#35276b" ${S}/>`+[0,1,2,3,4].map(k=>14*k+18<a?`<path d="M${x+7+(k*i%2)*10} ${b-a+9+14*k}h6v6h-6z" fill="${(k+i)%3?"#ffd166":"#ff9186"}"/>`:"").join("")).join("");
-  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="nuit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d1a4b"/><stop offset=".6" stop-color="#4a3383"/><stop offset="1" stop-color="#d26a92"/></linearGradient></defs>
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="nuit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d1a4b"/><stop offset=".42" stop-color="#55307e"/><stop offset=".74" stop-color="#c94f84"/><stop offset="1" stop-color="#ffa374"/></linearGradient></defs>
   <rect width="${W}" height="${H}" fill="url(#nuit)"/>${etoiles}<g transform="translate(${(W-400)/2} 0)">
   <g transform="translate(112 ${ly})"><circle r="40" fill="#ffe9ad" ${S}/><g fill="#f3d18c"><circle cx="-14" cy="-12" r="9"/><circle cx="14" cy="9" r="6.500"/><circle cx="-8" cy="19" r="4.500"/></g></g>
   <path d="M-1500 ${b}V${b-40}Q-900 ${b-60} -560 ${b-52}Q-380 ${b-118} -190 ${b-74}Q-90 ${b-40} 0 ${b-62}Q70 ${b-104} 138 ${b-70}T400 ${b-84}Q520 ${b-128} 660 ${b-76}Q900 ${b-40} 1900 ${b-58}V${b}z" fill="#6a3f8f" ${S}/>${ville}
-  <path d="M60 ${b}Q170 ${b-22} 226 ${b-92}Q262 ${b-140} 306 ${b-132}Q352 ${b-122} 400 ${b-62}Q450 ${b-12} 540 ${b}z" fill="#2f8078" ${S}/>
-  <g transform="translate(${sx} ${sy})"><path d="M-8 4L-5-50H5L8 4z" fill="#8fe3d2" ${S}/><path d="M-19-50H19L14-66H-14z" fill="#fff1c9" ${S}/><path d="M-17-57H17" ${S}/><path d="M-11-66H11V-74H-11z" fill="#ff7b6b" ${S}/><path d="M-3-74L-1.500-100H1.500L3-74z" fill="#8fe3d2" ${S}/><path d="M0-100V-114" ${S}/><circle cy="-116" r="4" fill="#ff5d5d"/></g>
-  <path d="M${ax} ${ay}Q${(ax+bx)/2} ${(ay+by)/2+18} ${bx} ${by}" fill="none" stroke="${T}" stroke-width="3"/><path d="M${ax} ${ay-5}V${b}" ${S}/>
-  <g transform="translate(${cx} ${cy})"><path d="M0 0V9" ${S}/><rect x="-13" y="9" width="26" height="18" rx="5" fill="#ffd166" ${S}/><path d="M-7 14H7V20H-7z" fill="#fff6d8"/></g></g></svg>`};
+  <path d="M120 ${b}Q220 ${b-22} 262 ${b-84}Q290 ${b-126} 332 ${b-122}Q376 ${b-112} 420 ${b-56}Q466 ${b-12} 560 ${b}z" fill="#2f8078" ${S}/>${hanok(-70,b,1)}${hanok(76,b,.9)}${hanok(430,b,1)}${hanok(600,b,.9)}${lotus(58,b-178,1,0,"#ff9fb0")}${lotus(352,b-196,.8,-5,"#ffd166")}${lotus(-60,b-205,.8,-3,"#8fe3d2")}${lotus(470,b-180,1,-8,"#ff9fb0")}
+  <g transform="translate(${sx} ${sy})"><path d="M-8 4L-5-50H5L8 4z" fill="#8fe3d2" ${S}/><path d="M-19-50H19L14-66H-14z" fill="#fff1c9" ${S}/><path d="M-17-57H17" ${S}/><path d="M-11-66H11V-74H-11z" fill="#ff7b6b" ${S}/><path d="M-3-74L-1.500-100H1.500L3-74z" fill="#8fe3d2" ${S}/><path d="M0-100V-114" ${S}/><circle cy="-116" r="4" fill="#ff5d5d"/></g></g></svg>`};
 
 /* Le sol de l'accueil : une colline toute simple, de la couleur de la page. */
 const sol=(w,h=44)=>{const d=`M-4 19Q${w/2} 5 ${w+4} 19`;return `<svg viewBox="0 0 ${w} ${h}" aria-hidden="true"><path d="${d}V${h}H-4z" fill="var(--fond)"/><path d="${d}" fill="none" stroke="var(--trait)" stroke-width="4"/></svg>`};
@@ -1399,8 +1399,8 @@ const armeEx=()=>sur(".mmb",b=>{b.outerHTML=motAmot(EXS[b.dataset.p])});
 
 /* ---------- l'accueil ---------- */
 function decor(){
-  const s=document.getElementById("scene"),f=LE.filter(L=>L.id in st.le).length;
-  s.innerHTML=paysage(innerWidth,s.clientHeight,f/LE.length);
+  const s=document.getElementById("scene");
+  s.innerHTML=paysage(innerWidth,s.clientHeight);pagode();
   const h=document.querySelector(".sol");h.innerHTML=sol(h.clientWidth||innerWidth);
   app.insertAdjacentHTML("beforebegin",["tigre","kimbap"].map((n,i)=>`<button type="button" class="perso ${i?"d":"g"}" data-n="${n}" aria-label="${AMIS.L[n].fr}">${AMIS.svg(n)}</button>`).join(""));
   document.querySelectorAll(".perso").forEach(b=>b.onclick=()=>{
@@ -1411,7 +1411,7 @@ addEventListener("resize",()=>{if(document.body.classList.contains("acc")){enlev
 function accueil(){
   S=null;tour++;lecteur.pause();if(st.niv===null)return bienvenue();
   tete();const L=prochaine(),n=aRevoir().length,vu=Object.keys(st.c).length;
-  montre(`${PASGARDE()}
+  montre(`${PASGARDE()}${jalon()}
   <button class="grand" id="ap" type="button">Apprendre<small>${L?`${L.pre==="h"?"Hangeul":"Leçon"} ${L.num} · ${L.n}`:"Toutes les leçons sont finies, bravo !"}</small></button>
   <button class="grand alt" id="rv" type="button">Réviser<small>${!vu?"Après ta première leçon":`${st.mn} min · ${n?`${n} à revoir`:"rien ne presse"}`}</small></button>
   <div class="deux"><button class="alt" id="jo" type="button">Jouer</button><button class="alt" id="re" type="button">Tout le reste</button></div>`);
@@ -1433,7 +1433,7 @@ function niveau(n){
   accueil();
 }
 /* une leçon déjà connue : ses lettres et ses mots entrent dans la révision, pour vérifier plus tard */
-function sait(L){if(!(L.id in st.le))st.le[L.id]=100;delete st.po[L.id];[...L.let,...L.mots].forEach(o=>retient(o.id,2))}
+function sait(L){if(!(L.id in st.le))st.le[L.id]=100;delete st.po[L.id];[...L.let,...L.mots].forEach(o=>{if(!st.c[o.id])st.c[o.id]={p:1,d:jour(PAUSE[2])}})}
 /* ---------- les séries de questions ---------- */
 function serie({q,back,fini,min,L}){
   const moi=S={q,back,fini,L,fait:0,ok:0,tot:0,rate:new Set(),min,fin:min?Date.now()+min*6e4:0,der:[]};
@@ -1644,6 +1644,31 @@ function tracer(liste,fin,enSerie){
     sur("#rc",()=>{if(anim)return;k=0;$("#nx").disabled=true;etat()});
     sur("#nx",()=>{if(++n<liste.length)lettre();else fin()});sur("#ps",fin);
   };lettre();
+}
+/* ---------- la pagode : un étage par mot, lettre ou phrase dont on s'est souvenu un autre jour (palier 2) ---------- */
+const FH=46,TOIT=["#ff8a73","#ffd166","#5cc9a7","#7fb8f2","#c99be8"],TUILE=["#d9594a","#d99a2b","#2f8f78","#4a7fc4","#9163bd"];
+const etage=k=>{const y=-FH*(k+1),S='stroke="#120c2b" stroke-width="4" stroke-linejoin="round"',c=TOIT[k%5],t=TUILE[k%5];
+  const fen=x=>`<path d="M${x} 27h20v13h-20z" fill="#ffd98a" stroke="#120c2b" stroke-width="3"/><path d="M${x+7} 27v13M${x+13} 27v13M${x} 33.500h20" stroke="#8a4b2a" stroke-width="2"/>`;
+  return `<g transform="translate(0 ${y})"><g class="f" data-k="${k}"><path d="M-54 18H54V46H-54z" fill="#fff1d9" ${S}/>${fen(-43)}${fen(23)}<path d="M-12 46V26H12V46z" fill="#3a2a5c" stroke="#120c2b" stroke-width="3"/><path d="M0 26V46" stroke="#120c2b" stroke-width="2"/>
+  <path d="M-54 18h8v28h-8zM46 18h8v28h-8zM-19 18h7v28h-7zM12 18h7v28h-7z" fill="#d8503f" stroke="#120c2b" stroke-width="2.500"/><path d="M-60 14H60V23H-60z" fill="#2f9c82" stroke="#120c2b" stroke-width="3"/><path d="M-50 18.500H52" stroke="#ffd166" stroke-width="4" stroke-dasharray="4 10"/>
+  <path d="M-98 2Q-72 11-52-7H52Q72 11 98 2 93 18 76 19 0 12-76 19-93 18-98 2z" fill="${c}" ${S}/><path d="M-30-5Q-34 6-42 14M-10-5V13M10-5V13M30-5Q34 6 42 14M-50-4Q-57 8-66 15M50-4Q57 8 66 15" fill="none" stroke="${t}" stroke-width="3.500" stroke-linecap="round"/>
+  <path d="M-54-11H54V-5H-54z" fill="#fff5ea" stroke="#120c2b" stroke-width="3" stroke-linejoin="round"/></g></g>`};
+const retenus=()=>Object.values(st.c).filter(c=>c.p>=2).length,enCours=()=>Object.values(st.c).some(c=>c.p<2);
+/* 1 étage = 3 mètres */
+const REPERES=[[4,"la pagode Dabotap (10 m)"],[6,"la statue de l’amiral Yi Sun-sin à Séoul (17 m)"],[27,"la pagode disparue de Hwangnyongsa (80 m)"],[79,"la tour N de Séoul (236 m)"],[111,"la tour Eiffel (330 m)"],[186,"la Lotte World Tower (555 m)"],[277,"la tour la plus haute du monde, à Dubaï (828 m)"]];
+let pagVue=null;
+const pluriel=(n,m)=>`${n} ${m}${n>1?"s":""}`;
+function jalon(){
+  const n=retenus();if(!n)return '<p class="c">Chaque mot que tu retiens ajoute un étage à ta pagode.</p>';
+  const i=REPERES.findIndex(r=>r[0]>n),a=i>0?REPERES[i-1][0]:0,r=REPERES[i];
+  return `<p class="tot"><b>${n}</b>étage${n>1?"s":""}</p>`+(r?`<div class="jal"><div class="barre"><i style="width:${Math.max(4,(n-a)/(r[0]-a)*100)}%"></i></div><p>Encore ${pluriel(r[0]-n,"étage")} pour dépasser ${r[1]}</p></div>`:'<p class="c">Ta pagode dépasse toutes les tours du monde !</p>');
+}
+function pagode(){
+  const s=document.getElementById("scene"),n=retenus(),g=enCours()||!n?1:0,H=s.clientHeight,L=s.clientWidth,e=H>430?1.2:L<350?.8:.92,vue=H/e,bas=20/e,max=vue-(66+58)/e-bas;
+  const neuf=pagVue!==null&&n>pagVue,drop=Math.max(0,FH*(n+g)+12-max);pagVue=n;let h="";
+  for(let k=Math.max(0,n-16);k<n;k++)h+=etage(k);if(g)h+=`<g opacity=".45">${etage(n)}</g>`;
+  s.insertAdjacentHTML("beforeend",`<svg class="pag" viewBox="${-L/e/2} ${-vue+bas} ${L/e} ${vue}" role="img" aria-label="Ta pagode : ${pluriel(n,"étage")}"><g class="mv" style="transform:translateY(${drop}px)"><path d="M-84 40V0H84V40z" fill="#8d86b8" stroke="#120c2b" stroke-width="4"/><path d="M-70 0V-12H70V0z" fill="#b9b2dc" stroke="#120c2b" stroke-width="4" stroke-linejoin="round"/><g transform="translate(0 -12)">${h}<g transform="translate(0 ${-FH*(n+g)-9})"><path d="M0 0V-42" stroke="#120c2b" stroke-width="10" stroke-linecap="round"/><path d="M0 0V-42" stroke="#ffd166" stroke-width="4" stroke-linecap="round"/><g fill="#ffd166" stroke="#120c2b" stroke-width="3.500"><rect x="-15" y="-11" width="30" height="7" rx="3.500"/><rect x="-12" y="-21" width="24" height="7" rx="3.500"/><rect x="-9" y="-31" width="18" height="7" rx="3.500"/><circle cy="-43" r="6.500" fill="#ff8a73"/></g></g></g></g></svg>`);
+  if(neuf){const f=s.querySelector(`.f[data-k="${n-1}"]`);if(f)f.classList.add("neuf")}
 }
 /* ---------- le pojangmacha : les dessins ---------- */
 const TS=`stroke="${ENC}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"`;
@@ -1950,11 +1975,11 @@ function lecon(L,po,back){
   serie({q,L,back:()=>ouvre(L,back),fini:s=>{
     const deja=L.id in st.le;st.le[L.id]=Math.max(st.le[L.id]||0,Math.round(s.ok/Math.max(1,s.tot)*100));delete st.po[L.id];[...L.let,...L.mots,...L.phr].forEach(o=>retient(o.id));sauve();
     const x=prochaine(),m=L.mots.length;
-    bilan(s,"Leçon terminée !",`<p class="c">${deja?"":`${m} mot${m>1?"s rejoignent":" rejoint"} ta révision. La cabine monte vers la tour !`}</p>`,x?{t:`Continuer : ${x.n}`,f:()=>ouvre(x,accueil)}:null,`<button class="alt" id="fi" type="button">Relire la fiche</button>`);
+    bilan(s,"Leçon terminée !",`<p class="c">${deja?"":`${m} mot${m>1?"s rejoignent":" rejoint"} ta révision. Retiens-les un autre jour pour faire monter ta pagode !`}</p>`,x?{t:`Continuer : ${x.n}`,f:()=>ouvre(x,accueil)}:null,`<button class="alt" id="fi" type="button">Relire la fiche</button>`);
     sur("#fi",()=>fiche(L,accueil))}});
 }
 function bilan(s,titre,plus,autre,bt=""){
-  tete(accueil);const rate=[...s.rate].map(k=>ID[k]);
+  tete(accueil);const gain=pagVue===null?0:retenus()-pagVue;if(gain>0)plus+=`<p class="c"><b>+ ${pluriel(gain,"étage")} à ta pagode !</b></p>`;const rate=[...s.rate].map(k=>ID[k]);
   montre(`<div class="duo">${AMIS.svg("tigre","ok")}${AMIS.svg("kimbap","ok")}</div><h2 class="c">${titre}</h2><div class="chif"><div><b>${s.ok}/${s.tot}</b><span>juste${s.ok>1?"s":""} du premier coup</span></div></div>${plus}
   ${rate.length?`<div class="grp"><h3>À retravailler</h3>${rate.slice(0,8).map(ligneDif).join("")}</div>`:""}${ALS}${PASGARDE()}<div class="pied">${autre?`<button id="au" type="button">${autre.t}</button>`:""}${bt}<button class="${autre?"alt":""}" id="ac" type="button">Accueil</button></div>`);
   sur("#ac",accueil);if(autre)sur("#au",autre.f);

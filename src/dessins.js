@@ -54,21 +54,20 @@ return {L,svg:(n,h="",x="")=>`<svg class="ami" viewBox="-2 -8 146 150" ${x} aria
 
 /* Le décor : Séoul la nuit. Le mont Namsan, la N Seoul Tower allumée et son téléphérique .
    t va de 0 à 1 : la cabine monte à mesure que les leçons avancent. */
-const paysage=(w,h,t)=>{
-  const large=h/w<.6,H=large?268:Math.max(230,400*h/w),W=large?268*w/h:400,b=H,sx=286,sy=b-128; // pied de la tour
-  const ax=150,ay=b-80,bx=sx-7,by=sy-14,c=.84*Math.min(1,Math.max(0,t)),cx=ax+(bx-ax)*c,cy=ay+(by-ay)*c+Math.sin(Math.PI*c)*9;
+const hanok=(x,b,e)=>`<g transform="translate(${x} ${b}) scale(${e})" stroke="${ENC}" stroke-width="3" stroke-linejoin="round"><path d="M-30 0V-26H30V0z" fill="#e9d3c0"/><path d="M-21-18h13v11h-13zM8-18h13v11H8z" fill="#ffd166"/><path d="M-46-28Q-32-28-24-44H24Q32-28 46-28 40-20 30-21H-30Q-40-20-46-28z" fill="#4b4a86"/></g>`;
+const lotus=(x,y,e,d,c)=>`<g class="lan" style="animation-delay:${d}s"><g transform="translate(${x} ${y}) scale(${e})"><circle r="26" fill="${c}" opacity=".2"/><g stroke="${ENC}" stroke-width="3" stroke-linejoin="round"><path d="M-15 0Q-17-13 0-16 17-13 15 0 12 13 0 13-12 13-15 0z" fill="${c}"/><path d="M0-16Q-9-2 0 13 9-2 0-16z" fill="#fff1c9"/><path d="M0 13V21"/></g></g></g>`;
+const paysage=(w,h)=>{
+  const large=h/w<.6,H=large?268:Math.max(230,400*h/w),W=large?268*w/h:400,b=H,sx=318,sy=b-118; // pied de la tour
   const T=ENC,S=`stroke="${T}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"`,ly=Math.max(b-268,104);
   const etoiles=Array.from({length:Math.round(W/44)},(_,i)=>`<circle cx="${((i*.618+.07)%1*W).toFixed(1)}" cy="${(66+(i*.414+.2)%1*(b-250>60?b-250:60)).toFixed(1)}" r="${i%3?1.6:2.6}" fill="#fff1c9"/>`).join("");
   const ville=[[-330,50,34],[-292,74,28],[-200,60,36],[-160,40,30],[-60,66,30],[-26,46,24],[0,70,30],[32,96,24],[58,62,34],[94,84,24],[120,54,36],[160,70,26],[404,60,30],[436,84,28],[540,52,36],[580,72,28],[690,48,34]]
     .map(([x,a,l],i)=>`<path d="M${x} ${b-a}h${l}v${a}h-${l}z" fill="#35276b" ${S}/>`+[0,1,2,3,4].map(k=>14*k+18<a?`<path d="M${x+7+(k*i%2)*10} ${b-a+9+14*k}h6v6h-6z" fill="${(k+i)%3?"#ffd166":"#ff9186"}"/>`:"").join("")).join("");
-  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="nuit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d1a4b"/><stop offset=".6" stop-color="#4a3383"/><stop offset="1" stop-color="#d26a92"/></linearGradient></defs>
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="nuit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d1a4b"/><stop offset=".42" stop-color="#55307e"/><stop offset=".74" stop-color="#c94f84"/><stop offset="1" stop-color="#ffa374"/></linearGradient></defs>
   <rect width="${W}" height="${H}" fill="url(#nuit)"/>${etoiles}<g transform="translate(${(W-400)/2} 0)">
   <g transform="translate(112 ${ly})"><circle r="40" fill="#ffe9ad" ${S}/><g fill="#f3d18c"><circle cx="-14" cy="-12" r="9"/><circle cx="14" cy="9" r="6.500"/><circle cx="-8" cy="19" r="4.500"/></g></g>
   <path d="M-1500 ${b}V${b-40}Q-900 ${b-60} -560 ${b-52}Q-380 ${b-118} -190 ${b-74}Q-90 ${b-40} 0 ${b-62}Q70 ${b-104} 138 ${b-70}T400 ${b-84}Q520 ${b-128} 660 ${b-76}Q900 ${b-40} 1900 ${b-58}V${b}z" fill="#6a3f8f" ${S}/>${ville}
-  <path d="M60 ${b}Q170 ${b-22} 226 ${b-92}Q262 ${b-140} 306 ${b-132}Q352 ${b-122} 400 ${b-62}Q450 ${b-12} 540 ${b}z" fill="#2f8078" ${S}/>
-  <g transform="translate(${sx} ${sy})"><path d="M-8 4L-5-50H5L8 4z" fill="#8fe3d2" ${S}/><path d="M-19-50H19L14-66H-14z" fill="#fff1c9" ${S}/><path d="M-17-57H17" ${S}/><path d="M-11-66H11V-74H-11z" fill="#ff7b6b" ${S}/><path d="M-3-74L-1.500-100H1.500L3-74z" fill="#8fe3d2" ${S}/><path d="M0-100V-114" ${S}/><circle cy="-116" r="4" fill="#ff5d5d"/></g>
-  <path d="M${ax} ${ay}Q${(ax+bx)/2} ${(ay+by)/2+18} ${bx} ${by}" fill="none" stroke="${T}" stroke-width="3"/><path d="M${ax} ${ay-5}V${b}" ${S}/>
-  <g transform="translate(${cx} ${cy})"><path d="M0 0V9" ${S}/><rect x="-13" y="9" width="26" height="18" rx="5" fill="#ffd166" ${S}/><path d="M-7 14H7V20H-7z" fill="#fff6d8"/></g></g></svg>`};
+  <path d="M120 ${b}Q220 ${b-22} 262 ${b-84}Q290 ${b-126} 332 ${b-122}Q376 ${b-112} 420 ${b-56}Q466 ${b-12} 560 ${b}z" fill="#2f8078" ${S}/>${hanok(-70,b,1)}${hanok(76,b,.9)}${hanok(430,b,1)}${hanok(600,b,.9)}${lotus(58,b-178,1,0,"#ff9fb0")}${lotus(352,b-196,.8,-5,"#ffd166")}${lotus(-60,b-205,.8,-3,"#8fe3d2")}${lotus(470,b-180,1,-8,"#ff9fb0")}
+  <g transform="translate(${sx} ${sy})"><path d="M-8 4L-5-50H5L8 4z" fill="#8fe3d2" ${S}/><path d="M-19-50H19L14-66H-14z" fill="#fff1c9" ${S}/><path d="M-17-57H17" ${S}/><path d="M-11-66H11V-74H-11z" fill="#ff7b6b" ${S}/><path d="M-3-74L-1.500-100H1.500L3-74z" fill="#8fe3d2" ${S}/><path d="M0-100V-114" ${S}/><circle cy="-116" r="4" fill="#ff5d5d"/></g></g></svg>`};
 
 /* Le sol de l'accueil : une colline toute simple, de la couleur de la page. */
 const sol=(w,h=44)=>{const d=`M-4 19Q${w/2} 5 ${w+4} 19`;return `<svg viewBox="0 0 ${w} ${h}" aria-hidden="true"><path d="${d}V${h}H-4z" fill="var(--fond)"/><path d="${d}" fill="none" stroke="var(--trait)" stroke-width="4"/></svg>`};

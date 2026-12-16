@@ -91,8 +91,8 @@ const armeEx=()=>sur(".mmb",b=>{b.outerHTML=motAmot(EXS[b.dataset.p])});
 
 /* ---------- l'accueil ---------- */
 function decor(){
-  const s=document.getElementById("scene"),f=LE.filter(L=>L.id in st.le).length;
-  s.innerHTML=paysage(innerWidth,s.clientHeight,f/LE.length);
+  const s=document.getElementById("scene");
+  s.innerHTML=paysage(innerWidth,s.clientHeight);pagode();
   const h=document.querySelector(".sol");h.innerHTML=sol(h.clientWidth||innerWidth);
   app.insertAdjacentHTML("beforebegin",["tigre","kimbap"].map((n,i)=>`<button type="button" class="perso ${i?"d":"g"}" data-n="${n}" aria-label="${AMIS.L[n].fr}">${AMIS.svg(n)}</button>`).join(""));
   document.querySelectorAll(".perso").forEach(b=>b.onclick=()=>{
@@ -103,7 +103,7 @@ addEventListener("resize",()=>{if(document.body.classList.contains("acc")){enlev
 function accueil(){
   S=null;tour++;lecteur.pause();if(st.niv===null)return bienvenue();
   tete();const L=prochaine(),n=aRevoir().length,vu=Object.keys(st.c).length;
-  montre(`${PASGARDE()}
+  montre(`${PASGARDE()}${jalon()}
   <button class="grand" id="ap" type="button">Apprendre<small>${L?`${L.pre==="h"?"Hangeul":"Leçon"} ${L.num} · ${L.n}`:"Toutes les leçons sont finies, bravo !"}</small></button>
   <button class="grand alt" id="rv" type="button">Réviser<small>${!vu?"Après ta première leçon":`${st.mn} min · ${n?`${n} à revoir`:"rien ne presse"}`}</small></button>
   <div class="deux"><button class="alt" id="jo" type="button">Jouer</button><button class="alt" id="re" type="button">Tout le reste</button></div>`);
@@ -125,4 +125,4 @@ function niveau(n){
   accueil();
 }
 /* une leçon déjà connue : ses lettres et ses mots entrent dans la révision, pour vérifier plus tard */
-function sait(L){if(!(L.id in st.le))st.le[L.id]=100;delete st.po[L.id];[...L.let,...L.mots].forEach(o=>retient(o.id,2))}
+function sait(L){if(!(L.id in st.le))st.le[L.id]=100;delete st.po[L.id];[...L.let,...L.mots].forEach(o=>{if(!st.c[o.id])st.c[o.id]={p:1,d:jour(PAUSE[2])}})}

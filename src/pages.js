@@ -140,51 +140,13 @@ function reglages(back=accueil){
 }
 
 /* ---------- les jeux ---------- */
-const NIVS=["","Un seul plat","Le bon compteur","Deux plats","Trois plats","Les changements d’avis","Les pièges","L’addition","Les gros prix"];
 function jouer(){
   tete(accueil);
-  montre(`<h2>Jouer</h2><div class="feuille jx"><div class="duo">${AMIS.svg("onggi","ok")}${AMIS.svg("tigre")}</div><h3 class="c">Le pojangmacha</h3><p>Un petit stand de rue sous une tente orange. Écoute la commande et sers le client.</p><button id="g1" type="button">Niveau ${st.st} · ${NIVS[st.st]}</button>${st.st>1?`<button class="txt" id="gn" type="button">Choisir un autre niveau</button>`:""}</div>
+  montre(`<h2>Jouer</h2><div class="feuille jx"><div class="duo">${AMIS.svg("dokkaebi","ok")}${AMIS.svg("lapin")}</div><h3 class="c">Le pojangmacha</h3><p>Un petit stand de rue sous une tente orange. Écoute les commandes et sers les clients, de plus en plus pressés.</p><button id="g1" type="button">Jouer${gagnes()?` · ${gagnes()}/8 niveaux`:""}</button></div>
   <div class="feuille jx"><div class="duo">${AMIS.svg("pie","ok")}</div><h3 class="c">Chrono hangeul</h3><p>Une minute pour reconnaître un maximum de sons. Ça se corse à chaque série réussie.</p><button id="g2" type="button">Jouer${st.ch?` · record ${st.ch}`:""}</button></div>`);
-  sur("#g1",()=>stand(st.st));sur("#g2",chrono);
-  sur("#gn",()=>{tete(jouer);montre(`<h2>Le pojangmacha</h2><div class="grp">${NIVS.slice(1,st.st+1).map((t,i)=>`<button type="button" class="li"><b>${i+1}</b><span><strong>${t}</strong></span></button>`).join("")}</div>`);sur(".li",(b,i)=>stand(i+1))});
+  sur("#g1",pojang);sur("#g2",chrono);
 }
-const PLATS=(()=>{
-  const S=`stroke="${ENC}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"`,v=d=>`<svg viewBox="0 0 60 52" aria-hidden="true">${d}</svg>`;
-  const rl=(x,y)=>`<circle cx="${x}" cy="${y}" r="13" fill="#2f4a43" ${S}/><circle cx="${x}" cy="${y}" r="8.500" fill="#fffdf6"/><path d="M${x-4} ${y-1}h4v4h-4z" fill="#ffd23f"/><path d="M${x} ${y-4}h4v4h-4z" fill="#ff8b3d"/><circle cx="${x+2}" cy="${y+3}" r="2.500" fill="#5bab5f"/>`;
-  return {
-   g:{ko:"김밥",fr:"kimbap",s:v(rl(17,34)+rl(43,34)+rl(30,17))},
-   r:{ko:"라면",fr:"ramyeon",s:v(`<path d="M40 20L52 4M45 21L57 8" ${S}/><path d="M6 24H54Q52 46 38 47H22Q8 46 6 24z" fill="#ff7b6b" ${S}/><ellipse cx="30" cy="24" rx="24" ry="8" fill="#ffd166" ${S}/><path d="M14 24q4-5 8 0t8 0 8 0 8 0" fill="none" ${S} style="stroke-width:2.500"/>`)},
-   m:{ko:"만두",fr:"ravioli coréen",s:v(`<path d="M6 40Q8 14 30 14T54 40Q30 48 6 40z" fill="#fff4e2" ${S}/><path d="M14 22l5 7M24 16l3 8M36 16l-3 8M46 22l-5 7" fill="none" ${S} style="stroke-width:2.500"/>`)},
-   e:{ko:"물",fr:"eau",s:v(`<path d="M24 4h12v8q8 4 8 12v22H16V24q0-8 8-12z" fill="#e3f6fb" ${S}/><path d="M16 27h28v10H16z" fill="#8dc3f5" ${S}/><path d="M23 4h14v5H23z" fill="#2f5fa8" ${S}/>`)},
-   b:{ko:"맥주",fr:"bière",s:v(`<path d="M26 4h9v12q7 4 7 12v18H19V28q0-8 7-12z" fill="#8c4a2e" ${S}/><path d="M19 28h23v11H19z" fill="#ffd166" ${S}/>`)}}})();
-const won=n=>String(n).replace(/\B(?=(\d{3})+$)/g," ");
 const barreJeu=(p,t)=>{haut.innerHTML=`<button class="alt" id="bk" type="button">Arrêter</button><div class="barre"><i style="width:${p}%"></i></div><span id="tps">${t}</span>`;document.getElementById("bk").onclick=stop;pousse()};
-function stand(niv){
-  const L=melange(CM.filter(c=>c.n===niv)).slice(0,6),max=niv<4?99:niv<6?2:1,vit=niv>2?[1,1.1,1.2,1.3][st.rp]:1,plats=niv<7;let i=0,ok=0;
-  tete(jouer);
-  montre(`<h2>Niveau ${niv} · ${NIVS[niv]}</h2>${plats?`<p>${niv<4?"Sers ce que tu entends. Tu peux réécouter autant que tu veux.":`Sers ce que tu entends. Attention, tu peux réécouter ${max} fois seulement.`}</p><div class="plats">${Object.values(PLATS).map(p=>`<div class="plat">${p.s}<div><span lang="ko"><b>${p.ko}</b></span> · ${p.fr}</div>${bson(p.ko)}</div>`).join("")}</div>`:`<p>Écoute le prix et tape-le en chiffres. Tu peux réécouter une seule fois.</p><div class="for">${["백 = 100","천 = 1 000","만 = 10 000"].map(x=>`<span>${riche(x)}</span>`).join("")}</div>`}<p class="gris">Il faut 5 réponses justes sur 6 pour ouvrir le niveau suivant.</p>${ALS}<div class="pied"><button id="go" type="button">Ouvrir le stand</button></div>`);
-  const une=()=>{
-    if(i>=L.length)return finir();
-    const c=L[i],q=hasard(QUI),n={g:0,r:0,m:0,e:0,b:0};let re=0,pr="";S={back:jouer,jeu:1};barreJeu(Math.max(3,i/L.length*100),`${i+1}/${L.length}`);
-    montre(`<div class="stand">${AMIS.svg(q)}<div class="par"><button type="button" class="son p" id="ec" aria-label="Réécouter">${HP}</button><span id="rs"></span></div></div>${ALS}
-    ${plats?`<div class="plats">${Object.entries(PLATS).map(([k,p])=>`<div class="plat">${p.s}<div>${niv<3?`<span lang="ko"><b>${p.ko}</b></span>`:""}</div><div class="qte"><button type="button" class="alt" data-k="${k}" data-d="-1" aria-label="Un de moins : ${p.fr}">−</button><b id="q${k}">0</b><button type="button" class="alt" data-k="${k}" data-d="1" aria-label="Un de plus : ${p.fr}">+</button></div></div>`).join("")}</div>`
-     :`<p class="prix" id="pr">₩</p><div class="pave">${[1,2,3,4,5,6,7,8,9,"00",0,"←"].map(x=>`<button type="button" data-c="${x}" ${x==="←"?'aria-label="Effacer"':""}>${x}</button>`).join("")}</div>`}
-    <div class="pied"><button id="ver" type="button">${plats?"Servir":"Payer"}</button></div>`,{jeu:true});
-    const rs=()=>{const r=max-re;$("#rs").textContent=max>9?"Réécouter":r>0?`Encore ${r} écoute${r>1?"s":""}`:"Plus d’écoute";$("#ec").disabled=r<=0};rs();
-    ecoute(c.ko,c.v,vit);sur("#ec",()=>{re++;rs();ecoute(c.ko,c.v,vit)});
-    sur(".qte button",b=>{const k=b.dataset.k;n[k]=Math.min(20,Math.max(0,n[k]+ +b.dataset.d));$("#q"+k).textContent=n[k]});
-    sur(".pave button",b=>{const x=b.dataset.c;pr=x==="←"?pr.slice(0,-1):(pr+x).replace(/^0+/,"").slice(0,7);$("#pr").textContent="₩ "+won(pr)});
-    sur("#ver",()=>{
-      const v=plats?Object.keys(n).filter(k=>n[k]).map(k=>k+n[k]).sort().join(" "):pr,j=v===c.r.split(" ").sort().join(" ");if(j)ok++;i++;
-      const dit=s=>s.split(" ").filter(Boolean).map(x=>`${x.slice(1)} ${PLATS[x[0]].fr}`).join(", ")||"rien";
-      montre(`${verdict(j,j?"":"Pas tout à fait")}<div class="feuille"><p class="hz xl" lang="ko">${c.ko}</p>${lat(c.ko)}<p class="fr pf">${c.fr}</p>${bson(c.ko,"p",c.v)}</div>${j?"":`<p class="c gris">${plats?`Tu as servi : ${dit(v)}. Il fallait : ${dit(c.r)}.`:`Tu as tapé : ${v?won(v):"rien"}. Il fallait : ${won(c.r)}.`}</p>`}${ALS}${pied(i<L.length?"Client suivant":"Fermer le stand")}`,{jeu:true});if(!j)ecoute(c.ko,c.v);apres(une)});
-  };
-  const finir=()=>{
-    S=null;const g=ok>=5,nv=g&&niv===st.st&&niv<8;if(nv)st.st++;if(ok===6&&niv>2)st.rp=Math.min(3,st.rp+1);else if(ok<4)st.rp=Math.max(0,st.rp-1);sauve();tete(jouer);
-    montre(`<div class="duo">${AMIS.svg("onggi",g?"ok":"ko")}</div><h2 class="c">${g?"Les clients sont ravis !":"On retente ?"}</h2><div class="chif"><div><b>${ok}/${L.length}</b><span>réponse${ok>1?"s":""} juste${ok>1?"s":""}</span></div></div><p class="c">${nv?`Le niveau ${st.st} est ouvert.`:!g?"Il en faut 5 pour passer au niveau suivant.":niv===8?"C’était le niveau le plus difficile !":"Niveau réussi une fois de plus."}${ok===6&&niv>2&&vit<1.3?" La prochaine fois, les clients parleront un peu plus vite.":""}</p><div class="pied"><button id="au" type="button">${g&&niv<8?`Niveau ${niv+1}`:"Rejouer"}</button><button class="alt" id="ac" type="button">Les jeux</button></div>`);
-    sur("#au",()=>stand(g&&niv<8?niv+1:niv));sur("#ac",jouer)};
-  sur("#go",une);
-}
 const OREILLE=LE.flatMap(L=>L.pt.flatMap(p=>p.q.filter(q=>q.k==="ear").map(q=>q.o)));
 const FACILES=["아 이 우","나 다 하","마 사 카","오 이 아","바 나 자","가 마 라"].map(x=>x.split(" "));
 function chrono(){
@@ -210,9 +172,9 @@ function chrono(){
 /* la liste de tous les sons nécessaires, pour les fabriquer et les vérifier (voir outils/) */
 function tousLesSons(){
   const m=new Map(),a=(t,v="F1")=>m.set(fichier(t,v),{t,v});
-  [...MOTS,...Object.values(LET),...PHR,...Object.values(EXS),...Object.values(AMIS.L),...Object.values(PLATS)].forEach(o=>a(o.ko));[...OREILLE,...FACILES].flat().forEach(x=>a(x));
+  [...MOTS,...Object.values(LET),...PHR,...Object.values(EXS),...Object.values(AMIS.L)].forEach(o=>a(o.ko));[...OREILLE,...FACILES].flat().forEach(x=>a(x));
   LE.forEach(L=>L.pt.forEach(p=>p.q.forEach(q=>{if(q.p)a(q.p.ko);if(q.k==="mont")a(q.w)})));
-  TX.forEach(t=>t.l.forEach(l=>a(l.ko,l.v==="A"?"F1":"M1")));CM.forEach(c=>a(c.ko,c.v));
+  TX.forEach(t=>t.l.forEach(l=>a(l.ko,l.v==="A"?"F1":"M1")));sonsStand(a);
   return [...m].map(([n,x])=>({n,...x}));
 }
 accueil();

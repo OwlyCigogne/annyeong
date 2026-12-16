@@ -33,7 +33,6 @@ const TX=[];for(const l of bloc("textes")){const q=l.slice(2).split("|");
   if(l[0]==="#")TX.push({n:q[0],ap:+q[1],k:q[2],l:[],q:[]});
   else if(l[0]==="q")TX[TX.length-1].q.push({k:"qcm",q:q[0],o:q[1].split(";"),e:""});
   else TX[TX.length-1].l.push({v:l[0],ko:q[0],fr:q[1]})}
-const CM=bloc("commandes").map((l,i)=>{const [n,ko,r,fr]=l.split("|");return {n:+n,ko,r,fr,v:i%2?"M1":"F1"}});
 const GL=Object.fromEntries(bloc("gloses").map(l=>l.split("|")));
 const PART={"는":"ce dont on parle","은":"ce dont on parle","이":"ce qui est ou agit","가":"ce qui est ou agit","을":"objet","를":"objet","에":"à, dans, le","에서":"à (action)","으로":"vers","하고":"et","고":"lien"};
 const court=f=>f.replace(/\s*\(.*?\)/g,"").split(/ ;|,/)[0];
@@ -70,8 +69,8 @@ const PAREIL=["ㅐㅔ","ㅒㅖ","ㅚㅙㅞ"],sonne=(a,b)=>PAREIL.some(g=>g.inclu
 
 /* ---------- la mémoire ---------- */
 const CLE="annyeong-v1",PAUSE=[0,1,3,7,14,30,90],MIN=[5,10,15,20,30];
-/* niv niveau de départ, le leçons finies (%), po point atteint, c cartes {palier, date}, er difficultés, mn durée, lat lettres latines, lent voix lente, st niveau du stand, rp vitesse du stand, ch record du chrono */
-const vide=()=>({v:1,niv:null,le:{},po:{},c:{},er:{},mn:10,lat:true,lent:false,st:1,rp:0,ch:0});
+/* niv niveau de départ, le leçons finies (%), po point atteint, c cartes {palier, date}, er difficultés, mn durée, lat lettres latines, lent voix lente, pj le stand : étoiles, record, clients patients, ch record du chrono */
+const vide=()=>({v:1,niv:null,le:{},po:{},c:{},er:{},mn:10,lat:true,lent:false,pj:{et:{},rec:0,calme:false},ch:0});
 let st=vide(),garde=true;
 const ent=(x,a,b)=>{x=Math.floor(Number(x));return x>=a?Math.min(x,b):a};
 const jour=(n=0)=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+n);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
@@ -81,7 +80,7 @@ function propre(o){ // ne garde que ce qui a la bonne forme
   for(const L of LE){if(o.le&&L.id in o.le)s.le[L.id]=ent(o.le[L.id],0,100);if(o.po&&L.id in o.po)s.po[L.id]=ent(o.po[L.id],0,L.pt.length)}
   for(const k in o.c||{})if(ID[k]&&o.c[k]&&/^\d{4}-\d\d-\d\d$/.test(o.c[k].d))s.c[k]={p:ent(o.c[k].p,1,6),d:o.c[k].d};
   for(const k in o.er||{})if(ID[k])s.er[k]=ent(o.er[k],1,5);
-  s.mn=MIN.includes(o.mn)?o.mn:10;s.lat=o.lat!==false;s.lent=!!o.lent;s.st=ent(o.st,1,8);s.rp=ent(o.rp,0,3);s.ch=ent(o.ch,0,99999);
+  s.mn=MIN.includes(o.mn)?o.mn:10;s.lat=o.lat!==false;s.lent=!!o.lent;if(o.pj){for(let i=0;i<8;i++)if((o.pj.et||{})[i]>=1)s.pj.et[i]=ent(o.pj.et[i],1,3);s.pj.rec=ent(o.pj.rec,0,9999);s.pj.calme=!!o.pj.calme}s.ch=ent(o.ch,0,99999);
   return s;
 }
 function sauve(){try{localStorage.setItem(CLE,JSON.stringify(st));garde=true}catch(e){garde=false}}

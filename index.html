@@ -84,10 +84,31 @@ input{width:100%;min-height:56px;font:500 19px var(--txt);border:3px solid var(-
 .chif{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);text-align:center;gap:8px}.chif b{display:block;font:400 36px/1.1 var(--fun);color:var(--jade)}.chif span{font-size:16px;color:var(--gris);line-height:1.25;display:block}
 /* tracé */
 #app>.ardoise{width:min(100%,46svh,400px);aspect-ratio:1;background:var(--carte);border:4px solid var(--trait);border-radius:24px;position:relative;touch-action:none;user-select:none;-webkit-user-select:none;cursor:crosshair}.ardoise svg{width:100%;height:100%;display:block;overflow:visible}.ardoise .t{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:11;stroke:#544a8c}.ardoise .t.fait{stroke:var(--enc)}.ardoise .t.ici{stroke:#ffd9a0}.ardoise .doigt{fill:none;stroke:var(--corail2);stroke-width:8;stroke-linecap:round;stroke-linejoin:round}
-/* le stand */
-.stand{position:relative;border:4px solid var(--trait);border-radius:22px;overflow:hidden;background:#5a3b6e;min-height:150px;display:flex;align-items:flex-end;gap:8px;padding:38px 12px 0}.stand::before{content:"";position:absolute;inset:0 0 auto;height:30px;background:repeating-linear-gradient(90deg,#ff7b3d 0 34px,#fff 34px 68px);border-bottom:4px solid var(--trait)}.stand>svg{width:104px;flex:none;margin-bottom:-6px}.stand .par{flex:1;background:var(--carte);border:3px solid var(--trait);border-radius:18px;padding:9px;margin-bottom:16px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:16px;min-height:74px;text-align:center}
-.plats{display:grid;gap:8px}.plat{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--carte);border:3px solid var(--trait);border-radius:18px;padding:4px 8px}.plat>svg{width:52px;height:46px}.plat [lang]{font-size:20px}.qte{display:flex;align-items:center;gap:6px}.qte button{min-height:48px;width:48px;padding:0 0 4px;font-size:26px}.qte b{width:30px;text-align:center;font:400 26px var(--fun)}
-.prix{font:400 40px/1.2 var(--fun);text-align:center;min-height:52px}.pave{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.pave button{background:var(--carte);box-shadow:inset 0 -5px 0 var(--doux);font-size:26px}
+/* le stand. Jamais de « filter » sur un dessin : les téléphones le dessinent alors en basse définition */
+.sh{position:relative;border:4px solid var(--trait);border-radius:22px;overflow:hidden;background:#4a3383;flex:1 1 230px;min-height:230px;max-height:420px;display:flex;flex-direction:column;justify-content:flex-end}.sh>svg{position:absolute;inset:0;width:100%;height:100%}
+.sh.fixe{flex:none;height:222px;min-height:0}.sh.fixe .cls{height:134px}.sh.fixe .ct{min-height:44px}
+.cls{position:relative;display:flex;justify-content:space-evenly;align-items:flex-end;padding:0 6px;height:172px;margin-bottom:-6px}
+.cl{all:unset;position:relative;width:31%;max-width:128px;cursor:pointer;animation:entre .45s cubic-bezier(.3,1.3,.6,1);touch-action:manipulation}.cl:focus-visible{outline:4px solid #fff;border-radius:16px}
+.cl svg{position:relative;display:block;width:84%;margin:6px auto 0}.cl.sel svg{width:100%}.cl.sel::before{content:"";position:absolute;inset:-30px -34px -20px;background:radial-gradient(closest-side,#ffe29acc,#ffd98a55 55%,#ffd98a00)}.fixe .cl{cursor:default;animation:none;width:26%;max-width:108px}.fixe .cl svg{width:100%}
+.cl .pa{position:relative;height:12px;border:2px solid var(--trait);border-radius:7px;background:#2d2559;overflow:hidden;margin:0 14%}.pa i{display:block;height:100%;background:#7fe0a0}.pa.mi i{background:var(--soleil)}.pa.ba i{background:#ff7a59}.cl.part{animation:sort .5s forwards}
+@keyframes entre{from{transform:translateX(70px);opacity:0}}@keyframes sort{to{transform:translateX(-70px);opacity:0}}
+.ct{position:relative;background:#9c5233;border-top:4px solid var(--trait);box-shadow:inset 0 8px 0 #c97a45;min-height:78px;padding:14px 8px 8px;display:flex;flex-wrap:wrap;gap:4px;justify-content:center;align-items:center}.ct p{font-size:16px}
+.ct button{all:unset;cursor:pointer;width:54px;height:54px;position:relative;animation:pop .25s;touch-action:manipulation}.ct svg{display:block;width:54px;height:54px}.ct button b{position:absolute;right:-4px;bottom:-4px;min-width:26px;height:26px;border:2px solid var(--trait);border-radius:13px;background:var(--soleil);color:var(--encre);font:400 16px/22px var(--fun);text-align:center}.ct button:focus-visible{outline:3px solid #fff;border-radius:10px}
+.bu{position:relative;z-index:2;background:#fff5ea;color:var(--encre);border:4px solid var(--trait);border-radius:20px;padding:10px 12px;min-height:124px;display:flex;align-items:center;gap:12px}.bu>div:last-child{flex:1}.bu.q::after{content:"";position:absolute;left:clamp(24px,var(--x,50%),calc(100% - 24px));top:calc(100% - 4px);width:22px;height:22px;margin:-9px 0 0 -11px;background:inherit;border:solid var(--trait);border-width:0 4px 4px 0;border-radius:0 0 5px;transform:rotate(45deg)}
+.bu .z,.pjc .z{font:700 23px/1.35 var(--ko)}.bu .z.lo,.pjc .z.lo{font-size:19px}.bu .p{font-size:16px;line-height:1.3;color:#a3302a}.pjc .p{font-size:16px;line-height:1.3;color:var(--bleu)}.bu .f{font-size:16px;line-height:1.35}.bu .d{font:400 30px/1 var(--fun);letter-spacing:4px;color:#b59f94}.bu.ok{background:#d9f5df}.bu.ko{background:#ffdcd3}
+.bu .co{display:grid;gap:6px;flex:none}.bu .co .son{width:84px!important}.bu .ai{min-height:42px;font-size:16px;padding:0 4px 4px;width:84px}
+/* phrase longue affichée : la tente se fait plus petite pour laisser voir l'étagère */
+.bu.long .co .son,.bu.ok>.son,.bu.ko>.son{width:56px!important}.bu.long .co .ai{width:auto;padding:0 8px 4px}.bu.long+.sh,.bu.ok+.sh,.bu.ko+.sh{min-height:170px}
+.et{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding:7px 7px 8px;background:#9c5233;border:4px solid var(--trait);border-radius:20px;box-shadow:inset 0 4px 0 #c97a45}.et.l{grid-template-columns:repeat(4,minmax(0,1fr))}
+.et button{padding:3px 2px 7px;min-height:78px;border-radius:13px;background:linear-gradient(#fff0d8 72%,#eccfa4 72%);box-shadow:inset 0 4px 0 #e3c69a;display:grid;place-items:center;position:relative}.et svg{width:100%;max-width:58px;height:58px}.et.l button{min-height:70px}.et.l svg{height:54px}
+.et small{position:absolute;right:-2px;top:-5px;font:400 14px/1 var(--fun);color:var(--encre);background:var(--soleil);border:2px solid var(--trait);border-radius:8px;padding:2px 4px}.et .ep svg{opacity:.22}.et .ep::after{content:"";position:absolute;left:14%;right:14%;top:50%;border-top:5px solid #c9301c;transform:rotate(-28deg)}
+#zo{display:flex;flex-direction:column;gap:10px}.pj #app{gap:10px;padding-top:6px}.pj .pied{padding-top:0}#zo .opts button{min-height:66px}#zo .opts small,#rq small{display:block;font:500 15px/1.2 var(--txt);color:var(--gris)}#zo .juste small,#zo .faux small{color:var(--encre)}#zo .opts [lang]{font:700 20px/1.25 var(--ko)}#rq [lang]{font-weight:700;font-size:22px}
+.su{flex:1;display:flex;gap:4px;align-items:center}.su i{flex:1;height:14px;max-width:34px;border:2px solid var(--trait);border-radius:7px;background:var(--carte)}.su .b{background:#7fe0a0}.su .m{background:var(--soleil)}.su .r{background:#ff7a59}.su b{font-size:20px;margin-left:8px;font-weight:400}.or{display:flex;align-items:center;gap:6px;font:400 24px/1 var(--fun);color:var(--soleil)}
+.li .st{font-style:normal;font-size:19px;color:var(--soleil);white-space:nowrap}.st u,.gr u{text-decoration:none;color:#51468a}.gr{font-size:46px;text-align:center;color:var(--soleil);letter-spacing:6px;line-height:1}.nvx::after{display:none}
+.lm{display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--carte);border:3px solid var(--trait);border-radius:18px;padding:8px 10px}.lm.sp{grid-template-columns:minmax(0,1fr) auto}.lm>svg{width:62px;height:62px;background:#fff0d8;border-radius:12px;padding:3px}.lm b{font:700 23px/1.3 var(--ko)}.lm .lat{display:inline;font-size:16px;margin-left:8px}.lm p{font-size:16px;line-height:1.3}
+label.sw{display:flex;align-items:center;gap:12px;min-height:52px;cursor:pointer}label.sw input{width:26px;min-height:26px;height:26px;accent-color:var(--soleil);flex:none;padding:0}
+@media(hover:hover){.cl:hover,.ct button:hover,.et button:hover{filter:none!important}}
+@media(max-height:740px){.pj .sh{min-height:186px}.pj .bu.long+.sh,.pj .bu.ok+.sh{min-height:150px}.pj .cls{height:138px}.pj .cl{width:25%;max-width:98px}.pj .ct{min-height:64px;padding-top:12px}.et button{min-height:62px}.et svg{height:48px}.et.l{grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;padding:5px}.et.l button{min-height:60px;padding:2px 0 5px}.et.l svg{height:46px}.pj .pied button{min-height:54px}.bu{min-height:112px;padding:7px 10px}}
 .ligne{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;background:var(--carte);border:3px solid var(--trait);border-radius:6px 20px 20px 20px;padding:9px 12px;width:92%!important;margin-left:0!important}.ligne.b{border-radius:20px 6px 20px 20px;background:var(--jade1);margin-left:auto!important;margin-right:0!important}.ligne [lang]{font-size:21px;font-weight:700;line-height:1.4}.ligne .lat{text-align:left;font-size:16px}.ligne .f{font-size:17px}
 .juste,.faux{color:var(--encre)!important}.juste{background:#6fd3ae!important}.faux{background:#ffb3a8!important}
 dialog{border:4px solid var(--trait);border-radius:24px;background:var(--fond);color:var(--enc);padding:22px 20px;width:min(92vw,400px);text-align:center}dialog::backdrop{background:rgba(10,6,28,.7)}dialog p{margin:8px 0 16px}dialog button{width:100%;margin-top:10px}
@@ -973,62 +994,6 @@ B 유나 씨도 같이 갈까요?|Yuna, on y va ensemble, toi aussi ?
 q Pourquoi va-t-il à Busan ?|pour voir la mer;pour travailler;pour son anniversaire
 q Quand part le train ?|à 7 h du matin;à 7 h du soir;à 9 h du matin
 </script>
-<script id="commandes" type="text/plain">
-1|김밥 하나 주세요.|g1|Un kimbap, s’il vous plaît.
-1|물 하나 주세요.|e1|Une eau, s’il vous plaît.
-1|라면 두 개 주세요.|r2|Deux ramyeons, s’il vous plaît.
-1|만두 하나 주세요.|m1|Un ravioli, s’il vous plaît.
-1|김밥 둘 주세요.|g2|Deux kimbaps, s’il vous plaît.
-1|물 둘 주세요.|e2|Deux eaux, s’il vous plaît.
-1|만두 셋 주세요.|m3|Trois raviolis, s’il vous plaît.
-1|라면 하나 주세요.|r1|Un ramyeon, s’il vous plaît.
-2|만두 네 개 주세요.|m4|Quatre raviolis, s’il vous plaît.
-2|물 세 병 주세요.|e3|Trois bouteilles d’eau, s’il vous plaît.
-2|맥주 두 병 주세요.|b2|Deux bouteilles de bière, s’il vous plaît.
-2|김밥 세 줄 주세요.|g3|Trois rouleaux de kimbap, s’il vous plaît.
-2|만두 다섯 개 주세요.|m5|Cinq raviolis, s’il vous plaît.
-2|라면 네 그릇 주세요.|r4|Quatre bols de ramyeon, s’il vous plaît.
-2|맥주 다섯 병 주세요.|b5|Cinq bouteilles de bière, s’il vous plaît.
-2|김밥 네 줄 주세요.|g4|Quatre rouleaux de kimbap, s’il vous plaît.
-3|라면 하나하고 물 두 병 주세요.|r1 e2|Un ramyeon et deux bouteilles d’eau, s’il vous plaît.
-3|김밥 두 줄하고 만두 세 개 주세요.|g2 m3|Deux rouleaux de kimbap et trois raviolis, s’il vous plaît.
-3|만두 여섯 개하고 맥주 한 병 주세요.|m6 b1|Six raviolis et une bière, s’il vous plaît.
-3|물 네 병하고 김밥 다섯 줄 주세요.|e4 g5|Quatre bouteilles d’eau et cinq rouleaux de kimbap, s’il vous plaît.
-3|맥주 세 병하고 라면 두 그릇 주세요.|b3 r2|Trois bières et deux bols de ramyeon, s’il vous plaît.
-3|김밥 한 줄하고 물 세 병 주세요.|g1 e3|Un rouleau de kimbap et trois bouteilles d’eau, s’il vous plaît.
-3|라면 세 그릇하고 만두 일곱 개 주세요.|r3 m7|Trois bols de ramyeon et sept raviolis, s’il vous plaît.
-3|만두 여덟 개하고 물 한 병 주세요.|m8 e1|Huit raviolis et une bouteille d’eau, s’il vous plaît.
-4|여기요! 김밥 두 줄, 라면 한 그릇, 그리고 물 세 병 주세요.|g2 r1 e3|S’il vous plaît ! Deux kimbaps, un ramyeon et trois bouteilles d’eau.
-4|만두 네 개하고 라면 두 그릇, 맥주 한 병 주세요.|m4 r2 b1|Quatre raviolis, deux ramyeons et une bière, s’il vous plaît.
-4|물 두 병, 맥주 두 병, 김밥 세 줄 주세요.|e2 b2 g3|Deux eaux, deux bières et trois kimbaps, s’il vous plaît.
-4|라면 네 그릇하고 만두 아홉 개, 물 네 병 주세요.|r4 m9 e4|Quatre ramyeons, neuf raviolis et quatre eaux, s’il vous plaît.
-4|저기요! 맥주 세 병하고 만두 다섯 개, 김밥 한 줄 주세요.|b3 m5 g1|Excusez-moi ! Trois bières, cinq raviolis et un kimbap, s’il vous plaît.
-4|김밥 네 줄하고 물 한 병, 라면 세 그릇 주세요.|g4 e1 r3|Quatre kimbaps, une eau et trois ramyeons, s’il vous plaît.
-5|김밥 두 줄 주세요. 아, 아니요. 세 줄 주세요.|g3|Deux kimbaps. Ah non, trois, s’il vous plaît.
-5|맥주 두 병 주세요. 아니요, 맥주 말고 물 두 병 주세요.|e2|Deux bières. Non, pas de la bière : deux eaux, s’il vous plaît.
-5|라면 한 그릇하고 만두 네 개 주세요. 아, 만두는 여섯 개 주세요.|r1 m6|Un ramyeon et quatre raviolis. Ah, pour les raviolis, six, s’il vous plaît.
-5|물 세 병 주세요. 그리고 김밥 한 줄도 주세요.|e3 g1|Trois eaux, s’il vous plaît. Et aussi un kimbap.
-5|만두 다섯 개 주세요. 아니요, 만두 말고 라면 두 그릇 주세요.|r2|Cinq raviolis. Non, pas de raviolis : deux ramyeons, s’il vous plaît.
-5|김밥 한 줄하고 맥주 한 병 주세요. 아, 맥주 한 병 더 주세요.|g1 b2|Un kimbap et une bière. Ah, encore une bière, s’il vous plaît.
-6|우리는 세 명이에요. 라면 세 그릇 주세요. 저는 물도 주세요.|r3 e1|Nous sommes trois. Trois ramyeons, s’il vous plaît. Pour moi, une eau aussi.
-6|저는 술을 못 마셔요. 물 한 병하고 만두 여덟 개 주세요.|e1 m8|Je ne peux pas boire d’alcool. Une eau et huit raviolis, s’il vous plaît.
-6|라면은 매워요? 그럼 라면 말고 김밥 두 줄 주세요.|g2|Le ramyeon est piquant ? Alors pas de ramyeon, deux kimbaps, s’il vous plaît.
-6|친구는 라면 한 그릇, 저는 김밥 두 줄 주세요. 맥주는 두 병 주세요.|r1 g2 b2|Un ramyeon pour mon amie, deux kimbaps pour moi. Et deux bières, s’il vous plaît.
-6|배가 안 고파요. 만두 두 개만 주세요.|m2|Je n’ai pas faim. Seulement deux raviolis, s’il vous plaît.
-6|네 명이에요. 물은 네 병, 김밥은 다섯 줄 주세요.|e4 g5|Nous sommes quatre. Quatre eaux et cinq kimbaps, s’il vous plaît.
-7|모두 오천 원이에요.|5000|Ça fait cinq mille wons en tout.
-7|모두 만 이천 원이에요.|12000|Ça fait douze mille wons en tout.
-7|모두 팔천오백 원이에요.|8500|Ça fait huit mille cinq cents wons en tout.
-7|모두 이만 삼천 원이에요.|23000|Ça fait vingt-trois mille wons en tout.
-7|모두 만 육천 원이에요.|16000|Ça fait seize mille wons en tout.
-7|모두 삼만 칠천 원이에요.|37000|Ça fait trente-sept mille wons en tout.
-8|모두 사만 구천오백 원이에요.|49500|Ça fait quarante-neuf mille cinq cents wons en tout.
-8|모두 십이만 원이에요.|120000|Ça fait cent vingt mille wons en tout.
-8|모두 만 천팔백 원이에요.|11800|Ça fait onze mille huit cents wons en tout.
-8|모두 육만 이천칠백 원이에요.|62700|Ça fait soixante-deux mille sept cents wons en tout.
-8|모두 이만 구백 원이에요.|20900|Ça fait vingt mille neuf cents wons en tout.
-8|모두 십오만 사천 원이에요.|154000|Ça fait cent cinquante-quatre mille wons en tout.
-</script>
 <script id="gloses" type="text/plain">
 이에요|être
 예요|être
@@ -1094,6 +1059,22 @@ const joue=(x,y)=>`<ellipse cx="${x}" cy="${y}" rx="6" ry="4" fill="#ff8e8e"/>`;
 const yeux=(a,b,y,h,r=5.5)=>h==="ok"?P(`M${a-7} ${y+2}q7-10 14 0M${b-7} ${y+2}q7-10 14 0`):[a,b].map(x=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*1.2}" fill="${ENC}"/><circle cx="${x+2}" cy="${y-2.500}" r="2" fill="#fff"/>`).join("")+(h==="ko"?P(`M${a-7} ${y-9}l10-4M${b+7} ${y-9}l-10-4`):"");
 const bouche=(x,y,h)=>h==="ok"?P(`M${x-8} ${y}H${x+8}Q${x+7} ${y+11} ${x} ${y+11}T${x-8} ${y}z`,"#8d2338"):h==="ko"?P(`M${x-6} ${y+6}q6-7 12 0`):P(`M${x-6} ${y+1}q6 6 12 0`);
 const N2={
+/* le lapin de la lune, en veste de hanbok */
+lapin:h=>P(h==="ko"?"M50 40Q20 26 22 52Q24 64 36 58zM90 40Q120 26 118 52Q116 64 104 58z":h==="ok"?"M50 36Q34-2 48-5Q62-4 64 32zM90 36Q106-2 92-5Q78-4 76 32z":"M50 36Q34-2 48-5Q62-4 64 32zM90 36Q104 8 118 14Q124 24 100 46z","#fffaf2")+(h==="ko"?"":P("M50 10Q52 18 55 26","none",'style="stroke:#ffb3bd;stroke-width:7"'))
+ +P(h==="ok"?"M28 96L10 80M112 96L130 80":"M28 100L14 112M112 100L126 112","none",'style="stroke-width:13"')+`<path d="${h==="ok"?"M28 96L10 80M112 96L130 80":"M28 100L14 112M112 100L126 112"}" stroke="#ff8fa6" stroke-width="5" stroke-linecap="round"/>`
+ +P("M30 96Q22 134 36 136H104Q118 134 110 96z","#ff8fa6")+P("M24 70Q24 28 70 28T116 70Q116 104 70 104T24 70z","#fffaf2")+F("M28 80Q36 101.500 70 101.500T112 80Q108 94 70 94T28 80z","#e8dfe6")
+ +joue(40,82)+joue(100,82)+yeux(51,89,66,h)+P("M66 76h8l-4 4z","#ff8fa0",'style="stroke-width:3"')+bouche(70,82,h)+P("M62 108q-12-6-12 4t12 2M78 108q12-6 12 4t-12 2M66 106h8v10h-8z","#fff1b8",'style="stroke-width:3.500"'),
+/* le dokkaebi, petit génie farceur à une corne, avec son gourdin */
+dokkaebi:h=>P(h==="ok"?"M116 84L132 46":"M116 104L132 70","none",'style="stroke-width:20"')+`<path d="${h==="ok"?"M116 84L132 46":"M116 104L132 70"}" stroke="#d98a4a" stroke-width="11" stroke-linecap="round"/>`
+ +P("M34 40Q18 34 16 18Q30 18 36 24Q44 8 56 14Q62 2 76 8Q90 0 96 14Q112 10 108 24Q124 24 118 42Z","#3b2a63")+P("M62 28L69 0 78 28z","#ffe39a")
+ +`<rect x="18" y="26" width="104" height="110" rx="46" fill="#58b8c9" ${K5}/>`+F("M20.500 100Q30 124 70 124T119.500 100Q118 133.500 76 133.500H64Q22 133.500 20.500 100z","#3f95a8")+P("M40 122l10 8 10-8 10 8 10-8 10 8 10-8v12H40z","#f2a24a")
+ +joue(34,82)+joue(106,82)+(h==="ok"?yeux(49,91,66,h):[49,91].map(x=>`<circle cx="${x}" cy="66" r="12" fill="#fffbe8" ${K5}/><circle cx="${x+2}" cy="68" r="5" fill="${ENC}"/>`).join("")+(h?P("M36 50l15 7M104 50l-15 7"):P("M38 50q8-5 16 0M86 50q8-5 16 0")))
+ +(h==="ok"?P("M54 84H86Q84 104 70 104T54 84z","#8d2338"):h==="ko"?P("M58 96q12-9 24 0"):P("M54 88q16 10 32 0"))+(h==="ko"?"":P("M58 86l3 9 5-7zM82 86l-3 9-5-7z","#fff",'style="stroke-width:3"')),
+/* l'ours noir d'Asie, avec sa lune blanche sur la poitrine */
+ours:h=>`<circle cx="32" cy="34" r="16" fill="#4b3a5e" ${K5}/><circle cx="108" cy="34" r="16" fill="#4b3a5e" ${K5}/><circle cx="32" cy="35" r="7" fill="#8a6f9c"/><circle cx="108" cy="35" r="7" fill="#8a6f9c"/>`
+ +P(h==="ok"?"M24 98L6 76M116 98L134 76":"M24 98L12 116M116 98L128 116","none",'style="stroke-width:15"')+`<path d="${h==="ok"?"M24 98L6 76M116 98L134 76":"M24 98L12 116M116 98L128 116"}" stroke="#4b3a5e" stroke-width="7" stroke-linecap="round"/>`
+ +`<rect x="16" y="22" width="108" height="114" rx="48" fill="#4b3a5e" ${K5}/>`+F("M18.500 98Q28 124 70 124T121.500 98Q120 133.500 76 133.500H64Q20 133.500 18.500 98z","#3a2c4b")+P("M42 108Q70 138 98 108Q92 118 70 118T42 108z","#fff4e2",'style="stroke-width:3"')
+ +`<ellipse cx="70" cy="82" rx="24" ry="17" fill="#e9cfae" ${K5}/>`+F("M62 72h16q0 8-8 8t-8-8z",ENC)+[48,92].map(x=>h==="ok"?`<path d="M${x-8} 60q8-11 16 0" fill="none" stroke="#fff4e2" stroke-width="4.500" stroke-linecap="round"/>`:`<circle cx="${x}" cy="58" r="8.500" fill="#fff"/><circle cx="${x+1}" cy="59" r="5" fill="${ENC}"/>`).join("")+(h==="ko"?`<path d="M38 46l14 5M102 46l-14 5" stroke="#fff4e2" stroke-width="4" stroke-linecap="round"/>`:"")+joue(34,78)+joue(106,78)+(h==="ok"?P("M60 84H80Q78 95 70 95T60 84z","#8d2338",'style="stroke-width:3.500"'):h==="ko"?P("M63 92q7-6 14 0"):P("M62 85q4 6 8 0 4 6 8 0")),
 /* le tigre des peintures populaires : grosse tête, regard de travers, assis, queue en l'air */
 tigre:h=>P("M108 122Q136 118 128 88Q124 72 134 62","none",'style="stroke-width:16"')+`<path d="M108 122Q136 118 128 88Q124 72 134 62" fill="none" stroke="#f6a23c" stroke-width="8" stroke-linecap="round"/><path d="M123 106l8 4M124 88l8-2" ${K5}/>`
  +P("M42 88Q28 110 32 134H108Q112 110 98 88z","#f6a23c")+F("M56 96Q70 104 84 96Q90 114 84 131H56Q50 114 56 96z","#fff4e2")+P("M34 106l9 3M33 119l9 1M106 106l-9 3M107 119l-9 1")
@@ -1269,7 +1250,6 @@ const TX=[];for(const l of bloc("textes")){const q=l.slice(2).split("|");
   if(l[0]==="#")TX.push({n:q[0],ap:+q[1],k:q[2],l:[],q:[]});
   else if(l[0]==="q")TX[TX.length-1].q.push({k:"qcm",q:q[0],o:q[1].split(";"),e:""});
   else TX[TX.length-1].l.push({v:l[0],ko:q[0],fr:q[1]})}
-const CM=bloc("commandes").map((l,i)=>{const [n,ko,r,fr]=l.split("|");return {n:+n,ko,r,fr,v:i%2?"M1":"F1"}});
 const GL=Object.fromEntries(bloc("gloses").map(l=>l.split("|")));
 const PART={"는":"ce dont on parle","은":"ce dont on parle","이":"ce qui est ou agit","가":"ce qui est ou agit","을":"objet","를":"objet","에":"à, dans, le","에서":"à (action)","으로":"vers","하고":"et","고":"lien"};
 const court=f=>f.replace(/\s*\(.*?\)/g,"").split(/ ;|,/)[0];
@@ -1306,8 +1286,8 @@ const PAREIL=["ㅐㅔ","ㅒㅖ","ㅚㅙㅞ"],sonne=(a,b)=>PAREIL.some(g=>g.inclu
 
 /* ---------- la mémoire ---------- */
 const CLE="annyeong-v1",PAUSE=[0,1,3,7,14,30,90],MIN=[5,10,15,20,30];
-/* niv niveau de départ, le leçons finies (%), po point atteint, c cartes {palier, date}, er difficultés, mn durée, lat lettres latines, lent voix lente, st niveau du stand, rp vitesse du stand, ch record du chrono */
-const vide=()=>({v:1,niv:null,le:{},po:{},c:{},er:{},mn:10,lat:true,lent:false,st:1,rp:0,ch:0});
+/* niv niveau de départ, le leçons finies (%), po point atteint, c cartes {palier, date}, er difficultés, mn durée, lat lettres latines, lent voix lente, pj le stand : étoiles, record, clients patients, ch record du chrono */
+const vide=()=>({v:1,niv:null,le:{},po:{},c:{},er:{},mn:10,lat:true,lent:false,pj:{et:{},rec:0,calme:false},ch:0});
 let st=vide(),garde=true;
 const ent=(x,a,b)=>{x=Math.floor(Number(x));return x>=a?Math.min(x,b):a};
 const jour=(n=0)=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+n);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
@@ -1317,7 +1297,7 @@ function propre(o){ // ne garde que ce qui a la bonne forme
   for(const L of LE){if(o.le&&L.id in o.le)s.le[L.id]=ent(o.le[L.id],0,100);if(o.po&&L.id in o.po)s.po[L.id]=ent(o.po[L.id],0,L.pt.length)}
   for(const k in o.c||{})if(ID[k]&&o.c[k]&&/^\d{4}-\d\d-\d\d$/.test(o.c[k].d))s.c[k]={p:ent(o.c[k].p,1,6),d:o.c[k].d};
   for(const k in o.er||{})if(ID[k])s.er[k]=ent(o.er[k],1,5);
-  s.mn=MIN.includes(o.mn)?o.mn:10;s.lat=o.lat!==false;s.lent=!!o.lent;s.st=ent(o.st,1,8);s.rp=ent(o.rp,0,3);s.ch=ent(o.ch,0,99999);
+  s.mn=MIN.includes(o.mn)?o.mn:10;s.lat=o.lat!==false;s.lent=!!o.lent;if(o.pj){for(let i=0;i<8;i++)if((o.pj.et||{})[i]>=1)s.pj.et[i]=ent(o.pj.et[i],1,3);s.pj.rec=ent(o.pj.rec,0,9999);s.pj.calme=!!o.pj.calme}s.ch=ent(o.ch,0,99999);
   return s;
 }
 function sauve(){try{localStorage.setItem(CLE,JSON.stringify(st));garde=true}catch(e){garde=false}}
@@ -1665,6 +1645,282 @@ function tracer(liste,fin,enSerie){
     sur("#nx",()=>{if(++n<liste.length)lettre();else fin()});sur("#ps",fin);
   };lettre();
 }
+/* ---------- le pojangmacha : les dessins ---------- */
+const TS=`stroke="${ENC}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"`;
+/* ct : le mot pour compter ; px : le prix ; les autres champs servent à la traduction */
+const PLATS={
+ g:{ko:"김밥",ct:"줄",px:3500,un:"un kimbap",pl:"kimbaps",fr:"kimbap, rouleau de riz",d:`<g><ellipse cx="43" cy="21" rx="16" ry="15" fill="#2d544b" ${TS}/><ellipse cx="43" cy="21" rx="10.500" ry="9.500" fill="#fffdf6"/><path d="M38 16h6v5h-6z" fill="#ffd23f"/><path d="M44 19h5v5h-5z" fill="#ff8b3d"/><circle cx="41" cy="25" r="3" fill="#58b562"/></g><path d="M4 41Q4 22 22 22t18 19-18 20T4 41z" fill="#2d544b" ${TS}/><ellipse cx="22" cy="41.500" rx="13" ry="14" fill="#fffdf6"/><path d="M14 34h8v7h-8z" fill="#ffd23f"/><path d="M22 34h7v7h-7z" fill="#ff8b3d"/><circle cx="18" cy="46" r="4" fill="#58b562"/><path d="M23 42h7v6h-7z" fill="#ff8fa0"/><path d="M45 39q15 1 15 11t-15 10-15-10 15-11z" fill="#2d544b" ${TS}/><ellipse cx="45" cy="49.500" rx="10" ry="6.800" fill="#fffdf6"/><path d="M39 46h6v4h-6z" fill="#ffd23f"/><path d="M45 46h5v5h-5z" fill="#ff8b3d"/><circle cx="43" cy="52" r="2.600" fill="#58b562"/><path d="M8 35q2-7 8-9" fill="none" stroke="#6fa294" stroke-width="2.600" stroke-linecap="round"/>`},
+ r:{ko:"라면",ct:"그릇",px:5000,un:"un ramyeon",pl:"ramyeons",fr:"ramyeon, nouilles en soupe",d:`<path d="M40 24L54 3M46 25L60 8" stroke="${ENC}" stroke-width="6" stroke-linecap="round"/><path d="M40 24L54 3M46 25L60 8" stroke="#e0a052" stroke-width="2.500" stroke-linecap="round"/><path d="M4 28h56q-1 23-17 29v3H21v-3Q5 51 4 28z" fill="#ffd166" ${TS}/><path d="M57 33q-3 17-15.500 22.500v3H32q16-8 16-25z" fill="#e0a23a"/><ellipse cx="32" cy="28" rx="28" ry="10" fill="#ffd166" ${TS}/><ellipse cx="32" cy="29" rx="23" ry="7" fill="#e8502f"/><path d="M12 29q5-6 10 0t9 0M16 33q5-4 9 0t9 0" fill="none" stroke="#ffe39a" stroke-width="3.200" stroke-linecap="round"/><ellipse cx="42" cy="28" rx="8" ry="4.500" fill="#fffdf6" stroke="${ENC}" stroke-width="2"/><circle cx="42" cy="28" r="2.800" fill="#ffab2e"/><path d="M27 25l5-3M30 27l4-2" stroke="#4fa85a" stroke-width="3" stroke-linecap="round"/><path d="M11 40q2 6 6 9" fill="none" stroke="#fff0b8" stroke-width="3.500" stroke-linecap="round"/>`},
+ t:{ko:"떡볶이",ct:"인분",px:5000,un:"une portion de tteokbokki",pl:"portions de tteokbokki",fr:"tteokbokki, gâteaux de riz en sauce",inv:1,d:`<path d="M4 35h56q-2 17-15 22H19Q6 52 4 35z" fill="#9fd9c4" ${TS}/><path d="M57 39q-4 12-12.500 16.500H33q13-5 14-16.500z" fill="#6fb59c"/><ellipse cx="32" cy="35" rx="28" ry="11" fill="#9fd9c4" ${TS}/><ellipse cx="32" cy="35" rx="23" ry="8" fill="#c22a1c"/><g fill="none" stroke-linecap="round"><g stroke="${ENC}" stroke-width="13"><path d="M16 33l14-5M34 37l14-6M20 22l15 4M38 20l8 7M26 15l9 3"/></g><g stroke="#f4593a" stroke-width="7.500"><path d="M16 33l14-5M34 37l14-6M20 22l15 4M38 20l8 7M26 15l9 3"/></g><g stroke="#ffb39c" stroke-width="2.200"><path d="M17 30.500l6-2M36 34l6-2.500M22 20.500l6 1.500M28 13.500l4 1.500"/></g></g><g fill="#fff3d0"><circle cx="27" cy="27" r="1.500"/><circle cx="40" cy="25" r="1.500"/><circle cx="42" cy="33" r="1.500"/><circle cx="23" cy="31" r="1.500"/></g><path d="M30 24l5-2" stroke="#4fa85a" stroke-width="3.500" stroke-linecap="round"/>`},
+ m:{ko:"만두",ct:"개",px:1000,un:"un ravioli",pl:"raviolis",fr:"ravioli coréen",d:`<path d="M4 44Q8 15 32 15t28 29q1 10-10 9-18-4-36 0-11 1-10-9z" fill="#fff3da" ${TS}/><path d="M58.500 44q1 8-8.500 7-18-4-36 0-9.500 1-8.500-7 10-5 26.500-5t26.500 5z" fill="#e6c894"/><path d="M10 33q5 0 7-8 6 2 9-6 5 5 6-3 1 8 6 3 3 8 9 6 2 8 7 8" fill="none" stroke="${ENC}" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 41q8-4 17-4" fill="none" stroke="#fff" stroke-width="3.500" stroke-linecap="round"/><path d="M22 47l5-1M38 46l5 1" stroke="#cf9a55" stroke-width="3" stroke-linecap="round"/>`},
+ o:{ko:"어묵",ct:"개",px:1500,un:"une brochette de poisson",pl:"brochettes de poisson",fr:"brochette de pâte de poisson",d:`<path d="M33 62V4" stroke="${ENC}" stroke-width="7" stroke-linecap="round"/><path d="M33 61V5" stroke="#f0c98a" stroke-width="3" stroke-linecap="round"/><path d="M14 13q0-5 6-5h24q8 0 8 7t-8 7H24q-5 0-5 3t5 3h20q8 0 8 7t-8 7H24q-5 0-5 3t5 3h18" fill="none" stroke="${ENC}" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 13q0-5 6-5h24q8 0 8 7t-8 7H24q-5 0-5 3t5 3h20q8 0 8 7t-8 7H24q-5 0-5 3t5 3h18" fill="none" stroke="#f3b765" stroke-width="7.500" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 7h18M25 27h17M25 47h12" stroke="#ffe2ad" stroke-width="2.400" stroke-linecap="round"/>`},
+ h:{ko:"호떡",ct:"개",px:2000,un:"un hotteok",pl:"hotteoks",fr:"hotteok, crêpe fourrée au sucre",d:`<path d="M4 36Q4 18 32 18t28 18v6q0 16-28 16T4 42z" fill="#c9803a" ${TS}/><ellipse cx="32" cy="35" rx="28" ry="17" fill="#f2b25c" ${TS}/><path d="M11 33q4-9 18-10" fill="none" stroke="#ffdca0" stroke-width="4" stroke-linecap="round"/><ellipse cx="33" cy="36" rx="15" ry="8" fill="#d98a3c"/><path d="M27 35q8-6 14 0 4 4 1 7-1 6-4 12-2 4-4 0 0-7-5-10-6-5-2-9z" fill="#7a3a18" stroke="${ENC}" stroke-width="2"/><path d="M31 36q3-2 6 0" fill="none" stroke="#d98a5a" stroke-width="2.200" stroke-linecap="round"/><path d="M20 40l3 2M46 30l3 2M22 31l3-1" stroke="#fff0c9" stroke-width="3" stroke-linecap="round"/>`},
+ e:{ko:"물",ct:"병",px:1000,un:"une bouteille d’eau",pl:"bouteilles d’eau",fr:"eau",b:"d’eau",d:`<path d="M25 13h14v5q9 5 9 14v23q0 6-6 6H22q-6 0-6-6V32q0-9 9-14z" fill="#dff5ff" ${TS}/><path d="M17.500 33q7-3 14.500 0t14.500 0v22q0 4.500-4.500 4.500H22q-4.500 0-4.500-4.500z" fill="#7ccbf5"/><path d="M46.500 33v22q0 4.500-4.500 4.500h-8q6-3 6-13V34z" fill="#4fa9df"/><rect x="23" y="3" width="18" height="10" rx="3" fill="#3f78d8" ${TS}/><path d="M28 7v3M32 7v3M36 7v3" stroke="#a9c8ff" stroke-width="2" stroke-linecap="round"/><path d="M17.500 37h29v11h-29z" fill="#fff"/><path d="M22 45l6-6 4 4 4-5 6 7z" fill="#3f78d8"/><path d="M22 32q1-6 5-9" fill="none" stroke="#fff" stroke-width="3.500" stroke-linecap="round"/>`},
+ b:{ko:"맥주",ct:"병",px:4500,un:"une bière",pl:"bières",fr:"bière",b:"de bière",d:`<path d="M27 8h10v12q9 5 9 15v20q0 6-6 6H24q-6 0-6-6V35q0-10 9-15z" fill="#4c9a5b" ${TS}/><path d="M37 22q7.500 5 7.500 13v20q0 4.500-4.500 4.500h-7q6-3 6-13V35q0-7-4-12z" fill="#2f7040"/><rect x="25" y="3" width="14" height="7" rx="2.500" fill="#ffd166" ${TS}/><path d="M19.500 36h25v15h-25z" fill="#fff5d6"/><path d="M27 40h10v9H27z" fill="#ffb93b" stroke="${ENC}" stroke-width="1.800"/><path d="M26 40q0-3 3-3 3-2 5 0 4 0 4 3z" fill="#fff" stroke="${ENC}" stroke-width="1.800"/><path d="M24 33q1-5 5-8" fill="none" stroke="#b6e3b8" stroke-width="3.500" stroke-linecap="round"/>`},
+ c:{ko:"커피",ct:"잔",px:3000,un:"un café",pl:"cafés",fr:"café",b:"de café",d:`<path d="M12 18h40l-5 39q0 4-4 4H21q-4 0-4-4z" fill="#fffaf0" ${TS}/><path d="M50 22l-4.500 35q0 2.500-2.500 2.500h-9q8-4 9-16l2-21.500z" fill="#e3d5c2"/><path d="M14.500 30h35l-2 16h-31z" fill="#a8643a" ${TS}/><path d="M32 33q5 0 5 5t-5 5-5-5 5-5z" fill="#ffe3bd"/><path d="M33 34q-3 4 0 8" fill="none" stroke="#a8643a" stroke-width="2"/><path d="M9 12q0-3 3-3h3l2-5h30l2 5h3q3 0 3 3v6H9z" fill="#7a4528" ${TS}/><path d="M19 8h16" stroke="#c99571" stroke-width="3" stroke-linecap="round"/>`},
+ n:{ko:"녹차",ct:"잔",px:2500,un:"un thé vert",pl:"thés verts",fr:"thé vert",b:"de thé vert",d:`<path d="M9 22h46v21q0 17-17 17H26Q9 60 9 43z" fill="#7fc4a8" ${TS}/><path d="M53.500 29v14q0 15.500-15.500 15.500h-8Q45 55 45 39V29z" fill="#559a80"/><path d="M16 34v10q0 4 2 6" fill="none" stroke="#c6ecdb" stroke-width="4.500" stroke-linecap="round"/><ellipse cx="32" cy="22" rx="23" ry="8" fill="#a5dcc5" ${TS}/><ellipse cx="32" cy="23" rx="18" ry="5" fill="#b7d94f"/><path d="M27 24q6-6 14-2-6 6-14 2z" fill="#4b8b34"/><path d="M32 46q-7-5 0-11 7 6 0 11z" fill="#dff6ec"/>`}};
+const PASTI=(()=>{const r=c=>`<circle r="11" fill="${c}" ${TS}/>`,v='fill="none" stroke="#fff" stroke-width="2.400" stroke-linecap="round"',pi='<path d="M-5-3Q-5 6 6 6 1 3 1-3 1-6-2-6T-5-3z" fill="#fff"/><path d="M-2-6q0-3 3-3" '+v+'/>';return {
+ 매운:r("#e8402f")+pi,"안 매운":r("#4fa85a")+pi+`<path d="M-8 8L8-8" stroke="${ENC}" stroke-width="5.500" stroke-linecap="round"/><path d="M-7 7L7-7" ${v}/>`,
+ 따뜻한:r("#ff7a4a")+`<path d="M-4.500 5q-3-3 0-5t0-5M0 5q-3-3 0-5t0-5M4.500 5q-3-3 0-5t0-5" ${v}/>`,아이스:r("#2f7fd6")+`<path d="M0-7V7M-6-3.500 6 3.500M-6 3.500 6-3.500" ${v}/>`}})();
+const platSVG=(k,t)=>`<svg viewBox="${t?"-4 -5 72 72":"-1 -1 66 66"}" aria-hidden="true">${PLATS[k].d}${t?`<g transform="translate(55 9) scale(1.150)">${PASTI[t]}</g>`:""}</svg>`;
+const PIECE=`<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#ffd166" stroke="${ENC}" stroke-width="2"/><path d="M6.500 8l2.500 8 3-7 3 7 2.500-8M5.500 12h13" fill="none" stroke="${ENC}" stroke-width="1.800" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
+/* la tente, qui se décore à chaque niveau réussi */
+const DECO=["une guirlande d’ampoules","deux lanternes de soie","une enseigne au néon","un hibiscus, la fleur de la Corée","un masque de danse","un cerf-volant","une bouilloire dorée","un feu d’artifice"];
+function tente(n){
+  const N='fill="none"',L=TS,planche=x=>`<path d="M${x+14} 30V106M${x+78} 30V106" stroke="${ENC}" stroke-width="2.500"/><path d="M${x} 106h92v8h-92z" fill="#b9713f" ${L}/>`;
+  const gerbe=(x,y,r,c)=>`<g transform="translate(${x} ${y})" stroke="${c}" stroke-width="3" stroke-linecap="round">${[...Array(10)].map((_,i)=>{const a=i*Math.PI/5;return `<path d="M${(r*.4*Math.cos(a)).toFixed(1)} ${(r*.4*Math.sin(a)).toFixed(1)}L${(r*Math.cos(a)).toFixed(1)} ${(r*Math.sin(a)).toFixed(1)}"/>`}).join("")}</g>`;
+  const d=[
+  `<path d="M60 40Q110 66 155 46T250 46 340 40" ${N} stroke="${ENC}" stroke-width="3"/>`+[[84,50],[110,54],[138,51],[168,43],[200,41],[232,43],[262,51],[290,54],[316,48]].map(([x,y],i)=>`<circle cx="${x}" cy="${y+6}" r="13" fill="url(#pjl)"/><path d="M${x-3} ${y-1}h6v5h-6z" fill="${ENC}"/><circle cx="${x}" cy="${y+8}" r="5.500" fill="#fff0b3" stroke="${ENC}" stroke-width="2.200"/>`).join(""),
+  [30,370].map(x=>`<circle cx="${x}" cy="66" r="50" fill="url(#pjl)"/><g ${L} transform="translate(${x} 34)"><path d="M0-6V8" ${N}/><path d="M-13 12h26v16h-26z" fill="#4b7fe0"/><path d="M-13 28h26v18h-26z" fill="#f2503f"/><path d="M-16 7h32v6h-32zM-16 45h32v6h-32z" fill="#ffd166"/><path d="M0 52v14M-4 58v7M4 58v7" ${N} style="stroke:#ffd166"/></g><path d="M${x-7} 50v24" stroke="#ffe3c9" stroke-width="3" stroke-linecap="round" opacity=".7"/>`).join(""),
+  `<g transform="translate(160 58)"><rect width="80" height="34" rx="10" fill="#2a1f55" ${L}/><rect x="5" y="5" width="70" height="24" rx="6" ${N} stroke="#ff8fb8" stroke-width="2.500"/><g ${N} stroke="#7df0e0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 10h15M19 10v7M26 10v7M14 17h17M22.500 17v6M13 24h19"/><path d="M47 8v2M41 12h13M47.500 12q-1 8-7 11M48 15q2 5 6 8M60 8v17M60 16h6"/></g></g>`,
+  `<g ${L} transform="translate(98 62)"><path d="M16 32V10M16 22q-8-1-9-8M16 24q8-2 9-9" ${N} style="stroke:#4fa85a;stroke-width:4"/><g fill="#ffa3c4"><circle cx="16" cy="0" r="5.500"/><circle cx="23" cy="6" r="5.500"/><circle cx="20" cy="14" r="5.500"/><circle cx="12" cy="14" r="5.500"/><circle cx="9" cy="6" r="5.500"/></g><circle cx="16" cy="8" r="5" fill="#e0335f" stroke="none"/><circle cx="16" cy="8" r="2" fill="#ffd166" stroke="none"/><path d="M3 30h26l-4 14H7z" fill="#7fc4d8"/></g>`,
+  `<g ${L} transform="translate(60 66)"><path d="M2 8Q4-2 16-2T31 8Q34 26 25 35 16 43 8 35-1 26 2 8z" fill="#c9783e"/><path d="M3 8Q5-1 16.500-1T30 8Q16 2 3 8z" fill="${ENC}"/><path d="M7 15q3-4 7 0M19 15q4-4 7 0M16 15l-3 8h7" ${N} style="stroke-width:2.400"/><path d="M8 28q8 6 17 0-2 7-8.500 7T8 28z" fill="#7a2a24" style="stroke-width:2.400"/><circle cx="7.500" cy="22" r="2.500" fill="#e8503a" stroke="none"/><circle cx="25.500" cy="22" r="2.500" fill="#e8503a" stroke="none"/></g>`,
+  `<g ${L} transform="translate(258 62) rotate(8)"><path d="M0 0h34v42H0z" fill="#fff6e4"/><path d="M0 0h34v9H0z" fill="#f2503f"/><circle cx="17" cy="23" r="7.500" fill="#4b7fe0"/><path d="M9.500 23a7.500 7.500 0 0 1 15 0q-4 4-7.500 0t-7.500 0z" fill="#f2503f" stroke="none"/><circle cx="17" cy="23" r="7.500" ${N} style="stroke-width:2.400"/><path d="M4 42q-6 8 0 14M30 42q6 8 0 14" ${N} style="stroke:#ffd166"/></g>`,
+  `<g ${L} transform="translate(296 64)"><path d="M8 12Q8-8 24-8T40 12" ${N}/><path d="M38 24q10 0 10-12" ${N} style="stroke-width:8"/><path d="M38 24q10 0 10-12" ${N} style="stroke:#ffd166;stroke-width:3.500"/><path d="M6 20q0-12 18-12t18 12q2 22-10 22H16Q4 42 6 20z" fill="#ffd166"/><path d="M40.500 24q1 16.500-9 16.500h-7q10-4 11-17z" fill="#d99a2e" stroke="none"/><path d="M12 10q12-7 24 0z" fill="#ffe39a"/><circle cx="24" cy="3" r="3" fill="${ENC}"/><path d="M12 22q-1 6 2 11" ${N} style="stroke:#fff6d8"/></g>`,
+  gerbe(128,78,17,"#ffd166")+gerbe(284,80,15,"#ff9ac2")+gerbe(250,62,11,"#8fe3ff")+gerbe(158,108,11,"#b8f0a0")];
+  const ville=[[58,44],[84,66],[104,38],[134,54],[158,34],[182,46],[266,40],[290,62],[312,36],[330,52]].map(([x,h],i)=>`<path d="M${x} ${150-h}h24v${h+10}h-24z" fill="#2d2260" stroke="${ENC}" stroke-width="2.500"/>`+[0,1,2].map(k=>k*13+16<h?`<path d="M${x+5+(i+k)%2*8} ${156-h+13*k}h6v6h-6z" fill="${(i+k)%3?"#ffd166":"#ff9186"}"/>`:"").join("")).join("");
+  const feu=d[7],t=n>3?planche(52):"",u=n>6?planche(256):"";
+  return `<svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><defs><radialGradient id="pjl"><stop offset="0" stop-color="#ffd98a" stop-opacity=".6"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient><linearGradient id="pjc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d1a4b"/><stop offset=".55" stop-color="#4a3383"/><stop offset="1" stop-color="#d26a92"/></linearGradient><linearGradient id="pjt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8602c"/><stop offset="1" stop-color="#b8412f"/></linearGradient></defs>
+  <rect x="-400" width="1200" height="260" fill="url(#pjc)"/><g fill="#fff1c9"><circle cx="98" cy="62" r="1.600"/><circle cx="122" cy="84" r="1.300"/><circle cx="176" cy="66" r="1.600"/><circle cx="304" cy="76" r="1.500"/><circle cx="262" cy="92" r="1.200"/></g>${n>7?feu:""}
+  ${ville}<path d="M196 152q16-34 30-34t32 34z" fill="#2f8078" stroke="${ENC}" stroke-width="2.500"/><g ${TS} style="stroke-width:2.200" transform="translate(226 119) scale(.62)"><path d="M-8 4L-5-34H5L8 4z" fill="#8fe3d2"/><path d="M-17-34H17L13-46H-13z" fill="#fff1c9"/><path d="M-9-46H9V-54H-9z" fill="#ff7b6b"/><path d="M0-54V-76" /></g>
+  <path d="M-400 148h1200v120H-400z" fill="#6b2f4a"/><path d="M-400 148h1200v9H-400z" fill="#b9713f" ${TS}/>${[...Array(30)].map((_,i)=>`<path d="M${-395+i*41} 160v100" stroke="#54233c" stroke-width="3"/>`).join("")}
+  ${["M-400 20H70Q60 100 44 170L40 270H-400z","M800 20H330Q340 100 356 170L360 270H800z"].map(p=>`<path d="${p}" fill="url(#pjt)" ${TS}/>`).join("")}<path d="M52 40Q48 110 30 170M26 40Q22 110 10 160M348 40q4 70 22 130M374 40q4 70 16 120" ${N} stroke="#8f2f28" stroke-width="3.500" stroke-linecap="round"/>
+  ${[...Array(30)].map((_,i)=>`<path d="M${-400+i*40} -4h40v30q0 12-20 12t-20-12z" fill="${i%2?"#fff6e8":"#ff7b3d"}" ${TS}/>`).join("")}<path d="M-400 5h1200" stroke="${ENC}" stroke-width="3" opacity=".25"/>
+  ${t}${u}${d.slice(0,Math.min(n,7)).join("")}</svg>`;
+}
+/* ---------- le pojangmacha : écouter la commande, la poser sur le comptoir, servir ----------
+   Une commande = {it : ce qu'il faut servir, t : les morceaux de phrase, fr : la traduction}.
+   Chaque morceau est enregistré en entier ; on ne les assemble qu'aux endroits où on fait une pause en parlant.
+   À servir : {k, n, t} ; ou {any : [plusieurs choix possibles], n, t} quand il faut deviner. */
+const NK=["","한","두","세","네","다섯"],NS=["","일","이","삼","사","오"],NF=["","un","deux","trois","quatre","cinq"];
+const CLIENTS=["tigre","pie","onggi","lapin","dokkaebi","ours"],VOIXC={tigre:"M1",dokkaebi:"M1",ours:"M1"};
+const entre=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),tire=(l,n=2)=>melange(l).slice(0,n);
+const TOUT=[..."grtmohebcn"],BOIRE=[..."ebcn"],TYPES={r:["매운","안 매운"],t:["매운","안 매운"],c:["따뜻한","아이스"],n:["따뜻한","아이스"]};
+const rayon=x=>[...Object.entries(TYPES).flatMap(([k,t])=>t.map(y=>k+y)),...x],R2=rayon([..."gmoh"]),R5=rayon([..."ebhm"]);
+const prise=x=>({k:x[0],t:x.slice(1)}),art=(k,n,t)=>({k,n,t}),libre=(k,n)=>art(k,n,TYPES[k]&&hasard(TYPES[k]));
+const koArt=x=>(x.t?x.t+" ":"")+PLATS[x.k].ko+" "+(x.k==="t"?NS:NK)[x.n]+" "+PLATS[x.k].ct;
+const ADJ={매운:"pimenté","안 매운":"non pimenté",따뜻한:"chaud",아이스:"glacé"};
+const frArt=x=>{const p=PLATS[x.k],s=x.n>1;return (s?NF[x.n]+" "+p.pl:p.un)+(x.t?" "+ADJ[x.t]+(s&&!p.inv?"s":""):"")};
+const nomPlat=(k,t)=>PLATS[k].fr.split(",")[0]+(t?" "+ADJ[t]:"");
+const sansDe=k=>PLATS[k].b||({g:"de kimbap",r:"de ramyeon",t:"de tteokbokki",m:"de raviolis",o:"de brochettes de poisson",h:"de hotteok"})[k];
+const maj=t=>t[0].toUpperCase()+t.slice(1);
+const veut=x=>koArt(x)+" 주세요.",avec=x=>koArt(x)+"하고,",enListe=l=>l.map((x,i)=>i<l.length-1?avec(x):veut(x)),listeFr=l=>l.map(frArt).join(", ").replace(/, ([^,]*)$/," et $1");
+const simple=l=>({it:l,t:enListe(l),fr:`${maj(listeFr(l))}, s’il vous plaît.`});
+const puis=(a,b)=>({it:[a,b],t:[veut(a),"그리고",veut(b)],fr:`${maj(frArt(a))}, s’il vous plaît. Et puis ${frArt(b)}.`});
+const nature=(a,b)=>{const k=hasard(Object.keys(TYPES));return entre(0,2)?TYPES[k].map(t=>art(k,entre(a,b),t)):tire(Object.keys(TYPES)).map(x=>libre(x,entre(a,b)))};
+/* on change d'avis : sur la quantité, sur un plat, ou on en reprend un */
+const hesite=(e,f)=>{const [a,b,c]=tire(e,3).map(k=>f?libre(k,entre(1,4)):art(k,entre(1,5)));
+  return hasard([
+   ()=>{const a2={...a,n:hasard([1,2,3,4].filter(x=>x!==a.n))},et=entre(0,1);return {it:et?[a2,b]:[a2],t:[veut(a),"아, 아니요.",veut(a2),...(et?["그리고",veut(b)]:[])],fr:`${maj(frArt(a))}, s’il vous plaît. Ah non, ${frArt(a2)}.${et?` Et puis ${frArt(b)}.`:""}`}},
+   ()=>({it:[a,c],t:[avec(a),veut(b),"아, 죄송해요.",PLATS[b.k].ko+" 말고,",veut(c)],fr:`${maj(frArt(a))} et ${frArt(b)}, s’il vous plaît. Ah, pardon, pas ${sansDe(b.k)} : ${frArt(c)}.`}),
+   ()=>{if(a.t)return simple([a,b,c]);const d=art(a.k,Math.min(a.n,4)),l=entre(0,1)?[d,b]:[d],x=art(a.k,1);return {it:[art(a.k,d.n+1),...l.slice(1)],t:[...enListe(l),"아,",koArt(x)+" 더 주세요."],fr:`${maj(listeFr(l))}, s’il vous plaît. Ah, encore ${frArt(x)}.`}}])()};
+/* plusieurs personnes : il faut compter */
+const PROCHES=[["엄마는,","maman"],["아빠는,","papa"],["친구는,","mon ami"]],eul=k=>coupe([...PLATS[k].ko].pop())[2]?"을":"를";
+const entreAmis=e=>{const [a,b]=tire(e,2),q=hasard(PROCHES),[c,d]=tire(BOIRE.filter(k=>e.includes(k)),2);
+  return hasard([
+   ()=>{const p=entre(2,4),x=art(a,entre(1,2));return {it:[art(a,x.n*p)],t:[`우리는 ${NK[p]} 명이에요.`,koArt(x)+"씩 주세요."],fr:`Nous sommes ${NF[p]}. ${maj(frArt(x))} chacun, s’il vous plaît. (${x.n*p} en tout)`}},
+   ()=>{const x=art(a,entre(1,4)),y=art(b,entre(1,3));return {it:[x,y],t:["저는,",veut(x),q[0],veut(y)],fr:`Pour moi, ${frArt(x)}. Pour ${q[1]}, ${frArt(y)}.`}},
+   ()=>{const x=art(a,entre(1,3));return {it:[art(a,x.n*2)],t:["저는,",veut(x),"친구도 같은 걸로 주세요."],fr:`Pour moi, ${frArt(x)}. La même chose pour mon ami. (${x.n*2} en tout)`}},
+   ()=>{const x=art(c,entre(1,3)),y=art(d,entre(1,2));return {it:[x,y],t:[veut(x),q[0],PLATS[c].ko+eul(c)+" 안 마셔요.",veut(y)],fr:`${maj(frArt(x))}, s’il vous plaît. ${maj(q[1])} ne boit pas ${sansDe(c)} : ${frArt(y)}.`}}])()};
+/* le client ne dit pas tout : il faut deviner */
+const devine=()=>{const n=entre(1,4),s=n>1?"s":"",une=n>1?NF[n]:"une",ch=entre(0,1),T=ch?"따뜻한":"아이스",tas=`${ch?"따뜻한":"시원한"} 거 ${NK[n]} 잔 주세요.`,bt=`시원한 거 ${NK[n]} 병 주세요.`,k=hasard("cn"),pas=k==="c"?"n":"c",rt=hasard("rt"),m=entre(0,1);
+  const tasF=`${maj(une)} tasse${s} de quelque chose de ${ch?"chaud":"frais"}.`,btF=`${maj(une)} bouteille${s} de quelque chose de frais.`;
+  return hasard([
+   ()=>({it:[{any:["c","n"],n,t:T}],t:[ch?"너무 추워요.":"너무 더워요.",tas],fr:`J’ai trop ${ch?"froid":"chaud"}. ${tasF} (au choix)`}),
+   ()=>({it:[art(k,n,T)],t:[`${PLATS[pas].ko}는 싫어요.`,tas],fr:`Je n’aime pas le ${pas==="c"?"café":"thé vert"}. ${tasF}`}),
+   ()=>({it:[art("e",n)],t:["저는 술을 못 마셔요.",bt],fr:`Je ne bois pas d’alcool. ${btF}`}),
+   ()=>({it:[{any:["e","b"],n}],t:["너무 더워요.",bt],fr:`J’ai trop chaud. ${btF} (au choix)`}),
+   ()=>{const x=art(rt,n);return {it:[art(rt,n,m?"매운":"안 매운")],t:[m?"저는 매운 걸 좋아해요.":"저는 매운 걸 못 먹어요.",veut(x)],fr:`${m?"J’aime ce qui est pimenté":"Je ne peux pas manger pimenté"}. ${maj(frArt(x))}, s’il vous plaît.`}},
+   ()=>({it:[art("h",n)],t:[`달콤한 거 ${NK[n]} 개 주세요.`],fr:`${maj(une)} chose${s} sucrée${s}, s’il vous plaît. (un hotteok, c’est sucré)`})])()};
+/* « vous avez du ramyeon ? » : on regarde l'étagère, puis le client commande */
+const demandeStock=(e,vide)=>{const la=e.filter(k=>!vide.includes(k)),oui=entre(0,1),k=hasard(oui?la:vide),[a,b]=tire(la.filter(x=>x!==k)),o=simple(oui?[art(k,entre(1,4)),art(a,entre(1,3))]:[art(a,entre(1,4)),art(b,entre(1,3))]);
+  return {...o,t:oui?o.t:["그럼,",...o.t],fr:oui?o.fr:"Alors "+o.fr[0].toLowerCase()+o.fr.slice(1),ask:{oui:!!oui,k,t:[PLATS[k].ko+" 있어요?"],fr:`Vous avez ${({e:"de l’eau",b:"de la bière",m:"des raviolis",o:"des brochettes de poisson",h:"des hotteoks"})[k]||"du "+sansDe(k).slice(3)} ?`}}};
+/* les prix : 12500 → 만 이천오백 */
+const enKo=n=>{const g=(v,u)=>v?(v>1?" 일이삼사오육칠팔구"[v]:"")+u:"";return [g(Math.floor(n/1e4),"만"),g(Math.floor(n/1e3)%10,"천")+g(Math.floor(n/100)%10,"백")].filter(Boolean).join(" ")};
+const BILLETS=[5000,10000,20000,30000,40000,50000],MAXP=30000,total=l=>l.reduce((s,x)=>s+x.n*PLATS[x.k].px,0);
+const won=n=>String(n).replace(/\B(?=(\d{3})+$)/g," ");
+const NV=[
+ {n:"Le coup de feu",s:"Deux clients, deux choses, des quantités",e:TOUT,nb:10,cl:2,p:36,m:["plats","한","두","세","네","다섯","하고","그리고","주세요"],g:e=>{const l=tire(e).map(k=>art(k,entre(1,5)));return hasard([()=>simple(l.slice(0,1)),()=>simple(l),()=>puis(...l)])()}},
+ {n:"Piquant, chaud, glacé",s:"Trois commandes dans une phrase",e:R2,nb:10,cl:2,p:40,m:["매운","안 매운","따뜻한","아이스"],g:()=>{const l=nature(1,4);return hasard([()=>simple(l),()=>simple([...l,art(hasard("gmoh"),entre(1,5))]),()=>puis(...l)])()}},
+ {n:"Les hésitants",s:"Ils changent d’avis en pleine phrase",e:TOUT,nb:10,cl:2,p:44,m:["아니요","죄송해요","말고","더"],g:e=>hesite(e)},
+ {n:"Entre amis",s:"Qui veut quoi ? Il faut compter",e:TOUT,nb:10,cl:2,p:44,m:["우리는","명","씩","저는","엄마는","아빠는","친구는","친구도","같은 걸로","안 마셔요"],g:entreAmis},
+ {n:"Devine !",s:"Le client ne dit pas tout",e:R5,nb:10,cl:2,p:44,m:["너무 추워요","너무 더워요","시원한 거","달콤한 거","싫어요","술","못 마셔요","못 먹어요","좋아해요"],g:devine},
+ {n:"La monnaie",s:"Calculer le prix, puis rendre la monnaie",e:TOUT,nb:8,cl:2,p:64,prix:1,m:["모두 얼마예요?","백","천","만","원"],g:e=>{let l;do{l=tire(e,hasard([1,2,2])).map(k=>art(k,entre(1,3)))}while(total(l)>MAXP);return simple(l)}},
+ {n:"Il n’y en a plus",s:"Répondre avant de servir",e:TOUT,nb:10,cl:2,p:48,stock:3,m:["있어요","없어요","그럼"],g:demandeStock},
+ {n:"Le grand service",s:"Tout à la fois, sans fin",e:R5,nb:999,cl:3,p:54,m:[],g:()=>hasard([()=>{const l=nature(1,4);return simple([...l,art(hasard("ebhm"),entre(1,5))])},()=>hesite([..."rtcnebhm"],1),()=>entreAmis([..."ebhm"]),devine])()}];
+const SENS={한:"un",두:"deux",세:"trois",네:"quatre",다섯:"cinq",하고:"et, collé au mot d’avant",그리고:"et puis",주세요:"donnez-moi, s’il vous plaît",매운:"pimenté","안 매운":"non pimenté",따뜻한:"chaud",아이스:"glacé",아니요:"non",죄송해요:"pardon",말고:"pas ça, mais…",더:"encore, en plus",우리는:"nous",명:"pour compter les gens",씩:"chacun",저는:"moi",엄마는:"maman",아빠는:"papa",친구는:"mon ami",친구도:"mon ami aussi","같은 걸로":"la même chose","안 마셔요":"ne boit pas","너무 추워요":"j’ai trop froid","너무 더워요":"j’ai trop chaud","시원한 거":"quelque chose de frais","달콤한 거":"quelque chose de sucré",싫어요:"je n’aime pas",술:"alcool","못 마셔요":"ne pas pouvoir boire","못 먹어요":"ne pas pouvoir manger",좋아해요:"j’aime","모두 얼마예요?":"combien en tout ?",백:"cent",천:"mille",만:"dix mille",원:"won, la monnaie",있어요:"il y en a",없어요:"il n’y en a pas",그럼:"alors"};
+
+/* ---------- le son : les morceaux mis bout à bout ---------- */
+const morceaux=new Map(),collees=new Map();
+const charge=f=>{if(!morceaux.has(f))morceaux.set(f,fetch("sons/"+f+".mp3").then(r=>{if(!r.ok)throw Error(r.status);return r.arrayBuffer()}).catch(e=>{morceaux.delete(f);throw e}));return morceaux.get(f)};
+function enWav(o,F){const v=new DataView(new ArrayBuffer(44+o.length*2)),w=(p,t)=>[...t].forEach((c,i)=>v.setUint8(p+i,c.charCodeAt(0)));w(0,"RIFF");v.setUint32(4,36+o.length*2,true);w(8,"WAVEfmt ");v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,F,true);v.setUint32(28,F*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,"data");v.setUint32(40,o.length*2,true);o.forEach((x,i)=>v.setInt16(44+i*2,Math.max(-1,Math.min(1,x))*32767,true));return URL.createObjectURL(new Blob([v.buffer],{type:"audio/wav"}))}
+function assembleSon(t,v){
+  const k=v+t.join("|");
+  if(!collees.has(k))collees.set(k,(async()=>{
+    const F=44100,cx=new OfflineAudioContext(1,1,F),l=await Promise.all(t.map(async x=>{
+      const a=(await cx.decodeAudioData((await charge(fichier(x,v))).slice(0))).getChannelData(0);let max=0;for(const y of a)max=Math.max(max,Math.abs(y));
+      const s=max*.03;let i=0,j=a.length-1;while(i<j&&Math.abs(a[i])<s)i++;while(j>i&&Math.abs(a[j])<s)j--;return a.slice(Math.max(0,i-F*.02|0),Math.min(a.length,j+F*.05|0))}));
+    let n=0;const pos=l.map((a,i)=>{if(i)n+=F*(/[.?]$/.test(t[i-1])?.24:.06)|0;const p=n;n+=a.length;return p}),o=new Float32Array(n+F*.08|0),fo=F*.02;
+    l.forEach((a,i)=>a.forEach((x,q)=>{o[pos[i]+q]=x*Math.min(1,q/(F*.006),(a.length-q)/fo)}));return enWav(o,F)})().catch(e=>{collees.delete(k);throw e}));
+  return collees.get(k);
+}
+/* rend "ok", ou autre chose si rien ne peut être joué : on montre alors la phrase */
+async function parle(t,v="F1",vit=1){
+  if(t.length===1)return joue(t[0],v,vit);
+  const moi=++tour;lecteur.pause();if(window.speechSynthesis)speechSynthesis.cancel();
+  try{const u=await assembleSon(t,v);if(moi!==tour)return "ok";lecteur.src=u;lecteur.defaultPlaybackRate=lecteur.playbackRate=(st.lent?.75:1)*vit;await lecteur.play();return "ok"}
+  catch(e){if(moi!==tour||e.name==="AbortError")return "ok";const k=voixKo();if(!k)return "ko";const u=new SpeechSynthesisUtterance(t.join(" "));u.voice=k;u.lang=k.lang;u.rate=(st.lent?.6:.85)*vit;speechSynthesis.speak(u);return "ok"}
+}
+
+/* ---------- les pages ---------- */
+let G=null;
+const gagnes=()=>Object.keys(st.pj.et).length,etoiles=n=>"★".repeat(n)+(n<3?`<u>${"★".repeat(3-n)}</u>`:"");
+/* à l'écran, pas de virgule après 저는 ou 하고 : elle ne sert qu'à la voix */
+const ecrit=t=>t.map(x=>x.replace(/(는|하고|말고),$/,"$1")).join(" ");
+const textePh=t=>`<p class="z${t.join("").length>22?" lo":""}" lang="ko">${ecrit(t)}</p>${st.lat?`<p class="p" lang="ko-Latn">${latin(ecrit(t))}</p>`:""}`,texteO=o=>`${textePh(o.t)}<p class="f">${o.fr}</p>`;
+const carteO=(o,i)=>`<div class="ex pjc"><div>${texteO(o)}</div><button type="button" class="son p" data-o="${i}" aria-label="Écouter">${HP}</button></div>`;
+function pojang(){
+  G=null;S=null;tour++;lecteur.pause();tete(jouer);const s=NV.findIndex((_,i)=>!st.pj.et[i]),n=gagnes();
+  montre(`<div class="sh fixe">${tente(n)}<div class="cls">${["lapin","tigre","dokkaebi"].map(c=>`<div class="cl">${AMIS.svg(c)}</div>`).join("")}</div><div class="ct"></div></div>
+  <p>Les clients commandent en coréen. <b>Écoute, pose la commande sur le comptoir et sers.</b>${n?"":" Chaque niveau réussi ajoute un objet à ton stand."}</p>
+  <div class="grp">${NV.map((v,i)=>`<button type="button" class="li nvx ${st.pj.et[i]?"ok":i===s?"ici":""}"><b>${i+1}</b><span><strong>${v.n}</strong><small>${i===7&&st.pj.rec?`Ton record : ${st.pj.rec} client${st.pj.rec>1?"s":""}`:v.s}</small></span><em class="st" aria-label="${st.pj.et[i]||0} étoile${st.pj.et[i]>1?"s":""} sur 3">${etoiles(st.pj.et[i]||0)}</em></button>`).join("")}</div>
+  <label class="sw"><input type="checkbox" id="ca" ${st.pj.calme?"checked":""}><span>Clients patients : pas de chronomètre</span></label>`);
+  sur(".nvx",(b,i)=>introStand(i));$("#ca").onchange=e=>{st.pj.calme=e.target.checked;sauve()};
+}
+function introStand(i){
+  G=null;S=null;tour++;lecteur.pause();tete(pojang);const v=NV[i],ex=i===7?null:v.g(v.e,["e","b","m"]);
+  const ligne=m=>PLATS[m]?`<div class="lm">${platSVG(m)}<div><b lang="ko">${PLATS[m].ko}</b>${lat(PLATS[m].ko)}<p>${PLATS[m].fr}</p><p class="gris">se compte en <span lang="ko">${PLATS[m].ct}</span>${st.lat?` (${latin(PLATS[m].ct)})`:""}</p></div>${bson(PLATS[m].ko)}</div>`:`<div class="lm sp"><div><b lang="ko">${m}</b>${lat(m)}<p>${SENS[m]}</p></div>${bson(m)}</div>`;
+  montre(`<h2>${i+1}. ${v.n}</h2>${v.m.length?`<div class="ls">${v.m.flatMap(m=>m==="plats"?TOUT:m).map(ligne).join("")}</div>`:"<p>Il n’y a plus de mots nouveaux. Jusqu’à trois clients attendent en même temps, et ils sont de plus en plus pressés. Au troisième client déçu, le stand ferme.</p>"}
+  ${i===0?`<p class="ast">${riche("Le tteokbokki se compte avec l’autre série de nombres : 일, 이, 삼, 사, 오 (il, i, sam, sa, o).")}</p><p>La phrase n’est pas écrite : tout se joue à l’oreille. Plus tu réussis à la suite, plus les clients parlent vite, et plus tu gagnes de pièces.</p>`:""}
+  ${i===3?`<p class="ast">${riche("씩 change tout : « deux chacun » pour trois personnes, ça fait six.")}</p>`:""}${i===4?`<p class="ast">${riche("Le mot pour compter est un indice : 잔 pour une tasse, 병 pour une bouteille.")}</p>`:""}
+  ${v.prix?`<p>Une fois servi, le client demande le prix. Tu le calcules avec les étiquettes, puis tu écoutes combien il te donne et tu rends la monnaie.</p><p class="ast">${riche("En coréen, on compte par dix mille : 만 이천, c’est 12 000.")}</p>`:""}${v.stock?"<p>Le client demande d’abord si tu as un plat. Regarde l’étagère : ce qui est barré est épuisé.</p>":""}
+  ${ex?`<p>Un client dira par exemple :</p>${carteO(ex,0)}`:""}<div class="pied"><button id="go" type="button">Ouvrir le stand</button></div>`,{jeu:true});
+  sur("[data-o]",()=>parle(ex.t));sur("#go",()=>ouvrirStand(i));
+}
+
+/* ---------- le jeu ---------- */
+function ouvrirStand(i){
+  const v=NV[i];tete(pojang);
+  G={i,v,reste:v.nb,cl:[],sel:null,pl:{},or:0,notes:[],rates:[],att:0,ry:1,se:0,pts:0,vide:v.stock?tire(v.e,v.stock):[],arret:false,total:0,tristes:0,der:""};S=G.s={back:pojang,jeu:1};
+  haut.innerHTML=`<button class="alt ic" id="bk" type="button" aria-label="Fermer le stand">${ic('<path d="M6 6l12 12M18 6L6 18"/>')}</button><div class="su" id="su"></div><div class="or">${PIECE}<span id="or">0</span></div>`;document.getElementById("bk").onclick=stop;
+  montre(`<div class="bu" id="bu"></div><div class="sh">${tente(gagnes())}<div class="cls" id="cls"></div><div class="ct" id="ct"></div></div><div id="rq" class="deux" hidden></div><div id="zo"></div>`,{jeu:true});document.body.classList.add("pj");
+  etagere();venir();suivi();
+}
+const vif=g=>G===g&&S===g.s;
+const suivi=()=>{document.getElementById("or").textContent=G.or;document.getElementById("su").innerHTML=G.i===7?[0,1,2].map(k=>`<i class="${k<G.tristes?"r":""}"></i>`).join("")+`<b class="fun">${G.notes.filter(x=>x!=="r").length}</b>`:Array.from({length:G.v.nb},(_,k)=>`<i class="${G.notes[k]||""}"></i>`).join("")};
+function etagere(){
+  const e=G.v.e;$("#zo").innerHTML=`<div class="et ${e.length>10?"l":""}">${e.map(x=>{const {k,t}=prise(x),ep=G.vide.includes(k);return `<button type="button" data-k="${x}" aria-label="${nomPlat(k,t)}${ep?", épuisé":""}" class="${ep?"ep":""}">${platSVG(k,t)}${G.v.prix?`<small>${won(PLATS[k].px)}</small>`:""}</button>`}).join("")}</div><div class="pied"><button id="se" type="button">Servir</button></div>`;
+  sur("#zo [data-k]",b=>{if(G.arret)return;const x=b.dataset.k;if(G.vide.includes(x[0]))return;if((G.pl[x]||0)<12)G.pl[x]=(G.pl[x]||0)+1;plateau()});sur("#se",servir);plateau();
+}
+function plateau(){
+  const l=Object.keys(G.pl);$("#ct").innerHTML=l.length?l.map(x=>{const {k,t}=prise(x);return `<button type="button" data-x="${x}" aria-label="Enlever : ${nomPlat(k,t)}, ${G.pl[x]} sur le comptoir">${platSVG(k,t)}${G.pl[x]>1?`<b>${G.pl[x]}</b>`:""}</button>`}).join(""):"<p>Pose la commande ici</p>";
+  sur("[data-x]",b=>{if(G.arret)return;if(!--G.pl[b.dataset.x])delete G.pl[b.dataset.x];plateau()});
+}
+function venir(){ // un nouveau client
+  if(!G.reste||G.cl.length>=G.v.cl)return;
+  let o,n=0;do{o=G.v.g(G.v.e,G.vide)}while(o.t.join()===G.der&&n++<9);G.der=o.t.join();G.reste--;G.total++;
+  const p=G.i===7?Math.max(26,G.v.p*.98**G.total):G.v.p,c={o,g:hasard(CLIENTS.filter(k=>k!==G.dg&&!G.cl.some(x=>x.g===k))),p,p0:p,err:0,aide:0,ask:o.ask,cout:0,hu:""};G.dg=c.g;c.v=VOIXC[c.g]||"F1";
+  G.cl.push(c);G.att=G.i===7?6:4;clients();if(!G.sel)choisir(c);
+}
+function clients(){
+  $("#cls").innerHTML="";G.cl.forEach(c=>{const b=document.createElement("button");b.type="button";b.className="cl"+(c===G.sel?" sel":"")+(c.part?" part":"");b.setAttribute("aria-label",c===G.sel?"Client qui commande":"Client qui attend");b.innerHTML=(st.pj.calme?"":'<div class="pa"><i></i></div>')+AMIS.svg(c.g,c.hu);if(c.la&&!c.part)b.style.animation="none";c.la=true;b.onclick=()=>{if(!G.arret)choisir(c)};c.el=b;$("#cls").append(b)});jauges();pointe();
+}
+const jauges=()=>{if(!st.pj.calme)G.cl.forEach(c=>{const r=Math.max(0,c.p/c.p0),p=c.el.firstChild;p.className="pa"+(r<.25?" ba":r<.55?" mi":"");p.firstChild.style.width=r*100+"%"})};
+/* la pointe de la bulle suit le client qui parle */
+const pointe=()=>{const b=$("#bu"),c=G&&G.sel;if(!b)return;b.classList.toggle("q",!!c);if(c&&c.el)b.style.setProperty("--x",c.el.offsetLeft+c.el.offsetWidth/2+"px")};
+addEventListener("resize",()=>{if(G)pointe()});
+function choisir(c){if(!c)return;G.sel=c;G.cl.forEach(x=>x.el.classList.toggle("sel",x===c));bulle();pointe();faitParler(c)}
+const phraseDe=c=>c.ask||c.o;
+async function faitParler(c,re){const g=G;if(re&&c.ouie)c.p-=3;c.ouie=true;const r=await parle(phraseDe(c).t,c.v,re?1:G.ry);if(r!=="ok"&&vif(g)&&c.aide<1){c.aide=1;if(G.sel===c&&!G.arret)bulle()}} // pas de son : on montre la phrase, sans pénalité
+function bulle(){
+  const c=G.sel,b=$("#bu");b.onclick=null;if(!c){b.className="bu";b.innerHTML='<div class="c">Un client arrive…</div>';return ouiNon()}
+  const o=phraseDe(c);b.className="bu q"+(c.err?" ko":"")+(c.aide&&o.t.join("").length>22?" long":"");
+  b.innerHTML=`<div class="co"><button type="button" id="re" class="son p" aria-label="Réécouter">${HP}</button>${c.aide<2?`<button type="button" class="alt ai" id="ai">${c.aide?"Français":"Lire"}</button>`:""}</div><div>${c.err?'<p class="f"><b>Pas ça ! Réécoute :</b></p>':c.faux?'<p class="f">Regarde bien l’étagère !</p>':""}${c.aide?textePh(o.t)+(c.aide>1?`<p class="f">${o.fr}</p>`:""):'<p class="d" aria-label="Phrase cachée">•••</p>'}</div>`;
+  $("#re").onclick=()=>faitParler(c,true);ouiNon(c);if(c.aide<2)$("#ai").onclick=()=>{c.aide++;c.cout=c.aide;bulle()};
+}
+/* le client demande si on a un plat : 있어요 ou 없어요 */
+function ouiNon(c){
+  const z=$("#rq");z.hidden=!(c&&c.ask);if(z.hidden){z.innerHTML="";return}
+  z.innerHTML=["있어요","없어요"].map((x,i)=>`<button type="button" class="alt" data-r="${1-i}"><span lang="ko">${x}</span><small>${st.lat?latin(x):SENS[x]}</small></button>`).join("");
+  sur("#rq button",b=>{if(G.arret||G.sel!==c)return;const ok=(b.dataset.r==="1")===c.ask.oui;if(!ok){c.cout=Math.max(c.cout,1);G.se=0;G.rates.push({...c.ask,v:c.v});annonce("Non : regarde l’étagère.")}else annonce("Juste");c.faux=!ok;c.ask=null;c.aide=0;c.ouie=false;bulle();faitParler(c)});
+}
+/* l'étagère change un peu après chaque client, sans toucher à ce qui est déjà commandé */
+function reserve(){
+  if(!G.v.stock)return;const pris=new Set(G.cl.flatMap(c=>[...c.o.it.map(x=>x.k),...(c.ask?[c.ask.k]:[])])),a=G.vide.filter(k=>!pris.has(k)),b=G.v.e.filter(k=>!pris.has(k)&&!G.vide.includes(k));
+  if(a.length&&b.length){G.vide=[...G.vide.filter(k=>k!==a[0]),hasard(b)];etagere()}
+}
+function bonne(it,pl){
+  const p=Object.entries(pl).map(([x,n])=>({...prise(x),n})),va=(w,x)=>(w.any?w.any.includes(x.k):w.k===x.k)&&(!w.t||!x.t||w.t===x.t);
+  return p.every(x=>it.some(w=>va(w,x)))&&it.every(w=>p.filter(x=>va(w,x)).reduce((s,x)=>s+x.n,0)===w.n);
+}
+function servir(){
+  const c=G.sel;if(G.arret||!c)return;if(c.ask){$("#ct").innerHTML="<p><b>Réponds d’abord au client.</b></p>";return}
+  if(!Object.keys(G.pl).length){$("#ct").innerHTML="<p><b>Touche d’abord les plats pour les poser ici.</b></p>";return}
+  if(bonne(c.o.it,G.pl)){if(G.v.prix)addition(c);else merci(c);return}
+  c.err++;c.hu="ko";G.pl={};G.se=0;G.ry=Math.max(.95,G.ry-.1);plateau();clients();
+  if(c.err>1)return decu(c,"Ce n’était pas ça…");
+  bulle();pointe();faitParler(c,true);annonce("Ce n’est pas la bonne commande.");
+}
+function addition(c){
+  G.arret=true;c.hu="ok";clients();const g=G,l=Object.entries(G.pl).map(([x,n])=>art(x[0],n)),T=total(l),don=hasard(BILLETS.filter(b=>b>T).slice(0,2)),rendu=don-T,d1="모두 얼마예요?",d2=`여기 ${enKo(don)} 원이요.`,dt=enKo(T)+" 원이에요.";
+  const props=(bon,x)=>{const f=new Set([bon]);melange(x).forEach(y=>{if(f.size<4&&y>0&&y<100000)f.add(y)});return melange([...f])};
+  const ecran=(dit,html,titre,o,txt,bon,fini)=>{
+    const b=$("#bu");b.className="bu q ok";b.innerHTML=`<button type="button" id="re" class="son p" aria-label="Réécouter">${HP}</button><div>${html}</div>`;$("#re").onclick=()=>parle([dit],c.v);parle([dit],c.v,g.ry);
+    $("#zo").innerHTML=`<p class="ask">${titre}</p><div class="opts g2">${o.map(n=>`<button type="button" data-n="${n}">${txt(n)}</button>`).join("")}</div>`;
+    let f=false;sur("#zo [data-n]",b=>{if(f||!vif(g))return;f=true;const ok=+b.dataset.n===bon;app.querySelectorAll("#zo [data-n]").forEach(x=>{if(+x.dataset.n===bon)x.classList.add("juste");else if(x===b)x.classList.add("faux")});annonce(ok?"Juste":"La bonne réponse était "+won(bon));if(!ok)c.cout=Math.max(1,c.cout);fini(ok)})};
+  const plusTard=(f,ms)=>setTimeout(()=>{if(vif(g))f()},ms),pk=n=>`<span lang="ko">${enKo(n)} 원</span>${st.lat?`<small>${latin(enKo(n))} won</small>`:""}`,m=Math.floor(T/1e4),q=Math.floor(T/1e3)%10;
+  const voisins=[T+1000,T-1000,T+500,T+10000,T-10000,T+5000,T-5000,m&&q?q*1e4+m*1e3+T%1e3:0];
+  ecran(d1,`<p class="z" lang="ko">${d1}</p><p class="f">${l.map(x=>`${x.n} × ${won(PLATS[x.k].px)}`).join(" + ")}</p>`,"Combien ça fait ?",props(T,voisins),pk,T,ok=>{
+    parle([dt]);if(!ok)g.rates.push({t:[dt],fr:`Ça fait ${won(T)} wons.`});
+    plusTard(()=>ecran(d2,`<p class="f"><b>Ça fait ${won(T)} ₩.</b> Écoute combien le client te donne.</p>`,"Combien lui rends-tu ?",props(rendu,[rendu+1000,rendu-1000,rendu+10000,rendu-10000,rendu+5000,rendu+500]),n=>won(n)+" ₩",rendu,ok2=>{
+      $("#bu").lastElementChild.innerHTML=`${textePh([d2])}<p class="f">${won(don)} − ${won(T)} = <b>${won(rendu)} ₩</b></p>`;if(!ok2)g.rates.push({t:[d2],v:c.v,fr:`Voilà ${won(don)} wons.`});
+      plusTard(()=>{g.arret=false;etagere();merci(c,ok&&ok2)},ok2?1500:3400)}),ok?1900:3000)});
+}
+function merci(c,prixOk){
+  const p=c.err||c.cout>1?1:c.cout===1?2:3;G.se=p===3?G.se+1:0;const bo=G.se>5?2:G.se>2?1:0;G.pts+=p;G.or+=p+bo;if(p===3)G.ry=Math.min(1.4,G.ry+.05);G.notes.push(p===3?"b":"m");c.hu="ok";G.arret=true;G.pl={};plateau();clients();suivi();
+  if(p<3&&prixOk!==false)G.rates.push({...c.o,v:c.v});
+  const b=$("#bu"),g=G;b.className="bu q ok";b.innerHTML=`<div><p class="f"><b><span lang="ko">감사합니다!</span> Merci ! +${p+bo}</b>${bo?` · Série de ${G.se}`:""}</p>${texteO(c.o)}</div>`;parle(["감사합니다"],c.v);annonce("Commande réussie");
+  let f=false;const fin=()=>{if(f||!vif(g))return;f=true;partir(c)};b.onclick=fin;setTimeout(fin,2800);
+}
+function decu(c,m){
+  c.ask=null;ouiNon();G.arret=true;c.hu="ko";G.notes.push("r");G.se=0;G.ry=Math.max(.95,G.ry-.1);G.tristes++;G.rates.push({...c.o,v:c.v});G.sel=c;G.pl={};plateau();clients();suivi();
+  const b=$("#bu");b.className="bu q ko";b.innerHTML=`<button type="button" id="re" class="son p" aria-label="Réécouter">${HP}</button><div><p class="f"><b>${m}</b></p>${texteO(c.o)}</div>`;$("#re").onclick=()=>parle(c.o.t,c.v);parle(c.o.t,c.v);annonce(m);
+  $("#zo").innerHTML='<div class="pied"><button id="co" type="button">Continuer</button></div>';sur("#co",()=>{etagere();partir(c)});
+}
+function partir(c){
+  const g=G;$("#bu").onclick=null;c.part=true;clients();
+  setTimeout(()=>{if(!vif(g))return;G.cl=G.cl.filter(x=>x!==c);G.sel=null;G.arret=false;reserve();clients();bulle();
+    if(G.i===7&&G.tristes>2||!G.cl.length&&!G.reste)return fermer();
+    if(G.cl.length)choisir(G.cl[0]);else venir()},450);
+}
+function fermer(){
+  const {i,v,pts,notes,rates}=G,ok=notes.filter(x=>x!=="r").length;G=null;S=null;tour++;lecteur.pause();tete(pojang);
+  const r=pts/(v.nb*3),e=i===7?ok>=25?3:ok>=12?2:ok>=5?1:0:r>=.9?3:r>=.65?2:r>=.35?1:0,av=gagnes(),neuf=i===7&&ok>st.pj.rec;
+  if(neuf)st.pj.rec=ok;if(e>(st.pj.et[i]||0))st.pj.et[i]=e;sauve();const d=gagnes()>av?DECO[av]:"",vus=new Set(),l=rates.filter(o=>!vus.has(o.t.join())&&vus.add(o.t.join())).slice(0,6);
+  montre(`<h2 class="c">${e===3?"Quel service !":e?"Stand fermé, bravo !":"La prochaine fois sera la bonne"}</h2><p class="gr" role="img" aria-label="${e} étoile${e>1?"s":""} sur 3">${etoiles(e)}</p><p class="c">${ok} client${ok>1?"s":""} content${ok>1?"s":""}${i<7?` sur ${v.nb}`:""}${neuf?". <b>Nouveau record !</b>":""}</p>${d?`<div class="sh fixe">${tente(gagnes())}</div><p class="c"><b>Ton stand gagne ${d} !</b></p>`:""}
+  ${l.length?`<h3>À réécouter</h3><div class="ls">${l.map(carteO).join("")}</div>`:ok?'<p class="c">Tu as tout compris du premier coup.</p>':""}<div class="pied"><div class="deux"><button class="alt" id="rj" type="button">Rejouer</button><button id="sv" type="button">${i<7?"Niveau suivant":"Les niveaux"}</button></div></div>`,{jeu:true});
+  sur("[data-o]",b=>{const o=l[b.dataset.o];parle(o.t,o.v)});sur("#rj",()=>ouvrirStand(i));sur("#sv",()=>i<7?introStand(i+1):pojang());
+}
+/* le temps passe, sauf pendant les explications et quand la page est cachée */
+let pjt=performance.now();
+function tic(){
+  const t=performance.now(),d=Math.min(.5,(t-pjt)/1000);pjt=t;if(G&&S!==G.s)G=null;
+  if(!G||G.arret||document.hidden||dq.open)return;
+  if(G.cl.length<G.v.cl&&G.reste&&(G.att-=d)<=0)venir();
+  if(st.pj.calme)return;
+  for(const c of G.cl){c.p-=d*G.ry*(c===G.sel?1:.6);if(c.p<=0){decu(c,"Le client a trop attendu…");break}}
+  if(G&&!G.arret)jauges();
+}
+setInterval(tic,100);
+/* tous les morceaux à enregistrer */
+function sonsStand(a){
+  const deux=x=>{a(x,"F1");a(x,"M1")},X=[];
+  TOUT.forEach(k=>{for(let n=1;n<6;n++)X.push(art(k,n));(TYPES[k]||[]).forEach(t=>{for(let n=1;n<5;n++)X.push(art(k,n,t))});[1,2].forEach(n=>deux(koArt(art(k,n))+"씩 주세요."));deux(koArt(art(k,1))+" 더 주세요.");deux(PLATS[k].ko+" 말고,");deux(PLATS[k].ko+" 있어요?");a(PLATS[k].ko)});
+  X.forEach(x=>{deux(veut(x));deux(avec(x))});BOIRE.forEach(k=>deux(PLATS[k].ko+eul(k)+" 안 마셔요."));
+  [1,2,3,4].forEach(n=>{["따뜻한 거 _ 잔","시원한 거 _ 잔","시원한 거 _ 병","달콤한 거 _ 개"].forEach(m=>deux(m.replace("_",NK[n])+" 주세요."));if(n>1)deux(`우리는 ${NK[n]} 명이에요.`)});
+  ["그리고","아, 아니요.","아, 죄송해요.","아,","그럼,","저는,","친구도 같은 걸로 주세요.","너무 추워요.","너무 더워요.","커피는 싫어요.","녹차는 싫어요.","저는 술을 못 마셔요.","저는 매운 걸 못 먹어요.","저는 매운 걸 좋아해요.","모두 얼마예요?","감사합니다",...PROCHES.map(q=>q[0]),...BILLETS.map(b=>`여기 ${enKo(b)} 원이요.`)].forEach(deux);
+  for(let p=500;p<=MAXP;p+=500)a(enKo(p)+" 원이에요.");Object.keys(SENS).forEach(m=>a(m));
+}
 /* ---------- les leçons ---------- */
 const paquets=(l,n)=>{const k=Math.ceil(l.length/n),r=[];for(let i=0,p=0;i<k;i++){const t=Math.ceil((l.length-p)/(k-i));r.push(l.slice(p,p+t));p+=t}return r};
 /* les étapes d'un point : expliquer, montrer les mots, puis vérifier tout de suite */
@@ -1807,51 +2063,13 @@ function reglages(back=accueil){
 }
 
 /* ---------- les jeux ---------- */
-const NIVS=["","Un seul plat","Le bon compteur","Deux plats","Trois plats","Les changements d’avis","Les pièges","L’addition","Les gros prix"];
 function jouer(){
   tete(accueil);
-  montre(`<h2>Jouer</h2><div class="feuille jx"><div class="duo">${AMIS.svg("onggi","ok")}${AMIS.svg("tigre")}</div><h3 class="c">Le pojangmacha</h3><p>Un petit stand de rue sous une tente orange. Écoute la commande et sers le client.</p><button id="g1" type="button">Niveau ${st.st} · ${NIVS[st.st]}</button>${st.st>1?`<button class="txt" id="gn" type="button">Choisir un autre niveau</button>`:""}</div>
+  montre(`<h2>Jouer</h2><div class="feuille jx"><div class="duo">${AMIS.svg("dokkaebi","ok")}${AMIS.svg("lapin")}</div><h3 class="c">Le pojangmacha</h3><p>Un petit stand de rue sous une tente orange. Écoute les commandes et sers les clients, de plus en plus pressés.</p><button id="g1" type="button">Jouer${gagnes()?` · ${gagnes()}/8 niveaux`:""}</button></div>
   <div class="feuille jx"><div class="duo">${AMIS.svg("pie","ok")}</div><h3 class="c">Chrono hangeul</h3><p>Une minute pour reconnaître un maximum de sons. Ça se corse à chaque série réussie.</p><button id="g2" type="button">Jouer${st.ch?` · record ${st.ch}`:""}</button></div>`);
-  sur("#g1",()=>stand(st.st));sur("#g2",chrono);
-  sur("#gn",()=>{tete(jouer);montre(`<h2>Le pojangmacha</h2><div class="grp">${NIVS.slice(1,st.st+1).map((t,i)=>`<button type="button" class="li"><b>${i+1}</b><span><strong>${t}</strong></span></button>`).join("")}</div>`);sur(".li",(b,i)=>stand(i+1))});
+  sur("#g1",pojang);sur("#g2",chrono);
 }
-const PLATS=(()=>{
-  const S=`stroke="${ENC}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"`,v=d=>`<svg viewBox="0 0 60 52" aria-hidden="true">${d}</svg>`;
-  const rl=(x,y)=>`<circle cx="${x}" cy="${y}" r="13" fill="#2f4a43" ${S}/><circle cx="${x}" cy="${y}" r="8.500" fill="#fffdf6"/><path d="M${x-4} ${y-1}h4v4h-4z" fill="#ffd23f"/><path d="M${x} ${y-4}h4v4h-4z" fill="#ff8b3d"/><circle cx="${x+2}" cy="${y+3}" r="2.500" fill="#5bab5f"/>`;
-  return {
-   g:{ko:"김밥",fr:"kimbap",s:v(rl(17,34)+rl(43,34)+rl(30,17))},
-   r:{ko:"라면",fr:"ramyeon",s:v(`<path d="M40 20L52 4M45 21L57 8" ${S}/><path d="M6 24H54Q52 46 38 47H22Q8 46 6 24z" fill="#ff7b6b" ${S}/><ellipse cx="30" cy="24" rx="24" ry="8" fill="#ffd166" ${S}/><path d="M14 24q4-5 8 0t8 0 8 0 8 0" fill="none" ${S} style="stroke-width:2.500"/>`)},
-   m:{ko:"만두",fr:"ravioli coréen",s:v(`<path d="M6 40Q8 14 30 14T54 40Q30 48 6 40z" fill="#fff4e2" ${S}/><path d="M14 22l5 7M24 16l3 8M36 16l-3 8M46 22l-5 7" fill="none" ${S} style="stroke-width:2.500"/>`)},
-   e:{ko:"물",fr:"eau",s:v(`<path d="M24 4h12v8q8 4 8 12v22H16V24q0-8 8-12z" fill="#e3f6fb" ${S}/><path d="M16 27h28v10H16z" fill="#8dc3f5" ${S}/><path d="M23 4h14v5H23z" fill="#2f5fa8" ${S}/>`)},
-   b:{ko:"맥주",fr:"bière",s:v(`<path d="M26 4h9v12q7 4 7 12v18H19V28q0-8 7-12z" fill="#8c4a2e" ${S}/><path d="M19 28h23v11H19z" fill="#ffd166" ${S}/>`)}}})();
-const won=n=>String(n).replace(/\B(?=(\d{3})+$)/g," ");
 const barreJeu=(p,t)=>{haut.innerHTML=`<button class="alt" id="bk" type="button">Arrêter</button><div class="barre"><i style="width:${p}%"></i></div><span id="tps">${t}</span>`;document.getElementById("bk").onclick=stop;pousse()};
-function stand(niv){
-  const L=melange(CM.filter(c=>c.n===niv)).slice(0,6),max=niv<4?99:niv<6?2:1,vit=niv>2?[1,1.1,1.2,1.3][st.rp]:1,plats=niv<7;let i=0,ok=0;
-  tete(jouer);
-  montre(`<h2>Niveau ${niv} · ${NIVS[niv]}</h2>${plats?`<p>${niv<4?"Sers ce que tu entends. Tu peux réécouter autant que tu veux.":`Sers ce que tu entends. Attention, tu peux réécouter ${max} fois seulement.`}</p><div class="plats">${Object.values(PLATS).map(p=>`<div class="plat">${p.s}<div><span lang="ko"><b>${p.ko}</b></span> · ${p.fr}</div>${bson(p.ko)}</div>`).join("")}</div>`:`<p>Écoute le prix et tape-le en chiffres. Tu peux réécouter une seule fois.</p><div class="for">${["백 = 100","천 = 1 000","만 = 10 000"].map(x=>`<span>${riche(x)}</span>`).join("")}</div>`}<p class="gris">Il faut 5 réponses justes sur 6 pour ouvrir le niveau suivant.</p>${ALS}<div class="pied"><button id="go" type="button">Ouvrir le stand</button></div>`);
-  const une=()=>{
-    if(i>=L.length)return finir();
-    const c=L[i],q=hasard(QUI),n={g:0,r:0,m:0,e:0,b:0};let re=0,pr="";S={back:jouer,jeu:1};barreJeu(Math.max(3,i/L.length*100),`${i+1}/${L.length}`);
-    montre(`<div class="stand">${AMIS.svg(q)}<div class="par"><button type="button" class="son p" id="ec" aria-label="Réécouter">${HP}</button><span id="rs"></span></div></div>${ALS}
-    ${plats?`<div class="plats">${Object.entries(PLATS).map(([k,p])=>`<div class="plat">${p.s}<div>${niv<3?`<span lang="ko"><b>${p.ko}</b></span>`:""}</div><div class="qte"><button type="button" class="alt" data-k="${k}" data-d="-1" aria-label="Un de moins : ${p.fr}">−</button><b id="q${k}">0</b><button type="button" class="alt" data-k="${k}" data-d="1" aria-label="Un de plus : ${p.fr}">+</button></div></div>`).join("")}</div>`
-     :`<p class="prix" id="pr">₩</p><div class="pave">${[1,2,3,4,5,6,7,8,9,"00",0,"←"].map(x=>`<button type="button" data-c="${x}" ${x==="←"?'aria-label="Effacer"':""}>${x}</button>`).join("")}</div>`}
-    <div class="pied"><button id="ver" type="button">${plats?"Servir":"Payer"}</button></div>`,{jeu:true});
-    const rs=()=>{const r=max-re;$("#rs").textContent=max>9?"Réécouter":r>0?`Encore ${r} écoute${r>1?"s":""}`:"Plus d’écoute";$("#ec").disabled=r<=0};rs();
-    ecoute(c.ko,c.v,vit);sur("#ec",()=>{re++;rs();ecoute(c.ko,c.v,vit)});
-    sur(".qte button",b=>{const k=b.dataset.k;n[k]=Math.min(20,Math.max(0,n[k]+ +b.dataset.d));$("#q"+k).textContent=n[k]});
-    sur(".pave button",b=>{const x=b.dataset.c;pr=x==="←"?pr.slice(0,-1):(pr+x).replace(/^0+/,"").slice(0,7);$("#pr").textContent="₩ "+won(pr)});
-    sur("#ver",()=>{
-      const v=plats?Object.keys(n).filter(k=>n[k]).map(k=>k+n[k]).sort().join(" "):pr,j=v===c.r.split(" ").sort().join(" ");if(j)ok++;i++;
-      const dit=s=>s.split(" ").filter(Boolean).map(x=>`${x.slice(1)} ${PLATS[x[0]].fr}`).join(", ")||"rien";
-      montre(`${verdict(j,j?"":"Pas tout à fait")}<div class="feuille"><p class="hz xl" lang="ko">${c.ko}</p>${lat(c.ko)}<p class="fr pf">${c.fr}</p>${bson(c.ko,"p",c.v)}</div>${j?"":`<p class="c gris">${plats?`Tu as servi : ${dit(v)}. Il fallait : ${dit(c.r)}.`:`Tu as tapé : ${v?won(v):"rien"}. Il fallait : ${won(c.r)}.`}</p>`}${ALS}${pied(i<L.length?"Client suivant":"Fermer le stand")}`,{jeu:true});if(!j)ecoute(c.ko,c.v);apres(une)});
-  };
-  const finir=()=>{
-    S=null;const g=ok>=5,nv=g&&niv===st.st&&niv<8;if(nv)st.st++;if(ok===6&&niv>2)st.rp=Math.min(3,st.rp+1);else if(ok<4)st.rp=Math.max(0,st.rp-1);sauve();tete(jouer);
-    montre(`<div class="duo">${AMIS.svg("onggi",g?"ok":"ko")}</div><h2 class="c">${g?"Les clients sont ravis !":"On retente ?"}</h2><div class="chif"><div><b>${ok}/${L.length}</b><span>réponse${ok>1?"s":""} juste${ok>1?"s":""}</span></div></div><p class="c">${nv?`Le niveau ${st.st} est ouvert.`:!g?"Il en faut 5 pour passer au niveau suivant.":niv===8?"C’était le niveau le plus difficile !":"Niveau réussi une fois de plus."}${ok===6&&niv>2&&vit<1.3?" La prochaine fois, les clients parleront un peu plus vite.":""}</p><div class="pied"><button id="au" type="button">${g&&niv<8?`Niveau ${niv+1}`:"Rejouer"}</button><button class="alt" id="ac" type="button">Les jeux</button></div>`);
-    sur("#au",()=>stand(g&&niv<8?niv+1:niv));sur("#ac",jouer)};
-  sur("#go",une);
-}
 const OREILLE=LE.flatMap(L=>L.pt.flatMap(p=>p.q.filter(q=>q.k==="ear").map(q=>q.o)));
 const FACILES=["아 이 우","나 다 하","마 사 카","오 이 아","바 나 자","가 마 라"].map(x=>x.split(" "));
 function chrono(){
@@ -1877,9 +2095,9 @@ function chrono(){
 /* la liste de tous les sons nécessaires, pour les fabriquer et les vérifier (voir outils/) */
 function tousLesSons(){
   const m=new Map(),a=(t,v="F1")=>m.set(fichier(t,v),{t,v});
-  [...MOTS,...Object.values(LET),...PHR,...Object.values(EXS),...Object.values(AMIS.L),...Object.values(PLATS)].forEach(o=>a(o.ko));[...OREILLE,...FACILES].flat().forEach(x=>a(x));
+  [...MOTS,...Object.values(LET),...PHR,...Object.values(EXS),...Object.values(AMIS.L)].forEach(o=>a(o.ko));[...OREILLE,...FACILES].flat().forEach(x=>a(x));
   LE.forEach(L=>L.pt.forEach(p=>p.q.forEach(q=>{if(q.p)a(q.p.ko);if(q.k==="mont")a(q.w)})));
-  TX.forEach(t=>t.l.forEach(l=>a(l.ko,l.v==="A"?"F1":"M1")));CM.forEach(c=>a(c.ko,c.v));
+  TX.forEach(t=>t.l.forEach(l=>a(l.ko,l.v==="A"?"F1":"M1")));sonsStand(a);
   return [...m].map(([n,x])=>({n,...x}));
 }
 accueil();

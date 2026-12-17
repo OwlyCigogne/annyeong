@@ -49,7 +49,7 @@ const pousse=()=>{try{if(!(history.state&&history.state.n))history.pushState({n:
 function tete(r){
   retour=r||null;
   haut.innerHTML=r?`<button class="alt rt" id="bk" type="button">${ic('<path d="M15 4l-8 8 8 8"/>')}Retour</button><h1>${LOGO}</h1>`
-   :`<h1>${LOGO}</h1>${st.niv===null?"":`<button class="alt ic" id="rgl" type="button" aria-label="Réglages">${ic('<path d="M3 7h9M18 7h3M3 17h3M12 17h9"/><circle cx="15" cy="7" r="2.800"/><circle cx="9" cy="17" r="2.800"/>')}</button>`}`;
+   :`<h1>${LOGO}</h1>${st.niv===null?"":`<a class="cg" href="https://owlycigogne.github.io/" aria-label="Mes autres applications"><img src="cigogne.svg" alt="" width="44" height="44"></a><button class="alt ic" id="rgl" type="button" aria-label="Réglages">${ic('<path d="M3 7h9M18 7h3M3 17h3M12 17h9"/><circle cx="15" cy="7" r="2.800"/><circle cx="9" cy="17" r="2.800"/>')}</button>`}`;
   const b=document.getElementById("bk"),g=document.getElementById("rgl");if(b)b.onclick=()=>r();if(g)g.onclick=()=>reglages();
   if(r)pousse();
 }

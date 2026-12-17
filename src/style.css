@@ -14,7 +14,8 @@ button.txt{color:var(--enc);background:none;border-color:transparent;box-shadow:
 button:disabled{background:#332a63;color:#b3a8d3;box-shadow:none;cursor:default}
 @media(hover:hover){button:not(.txt):not(:disabled):hover{filter:brightness(1.04)}}
 header{position:relative;z-index:3;width:100%;max-width:680px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top)) 16px 6px;display:flex;align-items:center;gap:12px;min-height:66px}
-header h1{font-size:37px;line-height:1;flex:1}header button{flex:none;min-height:48px;font-size:17px;padding:6px 14px 8px}header .ic{width:52px;padding:0;display:grid;place-items:center}header svg{width:26px;height:26px;display:block}
+header h1{font-size:37px;line-height:1;flex:1}header button{flex:none;min-height:48px;font-size:17px;padding:6px 14px 8px}.cg{flex:none;display:block;width:48px;height:48px;border:3px solid var(--trait);border-radius:14px;overflow:hidden;box-shadow:0 3px 0 var(--trait)}.cg img{display:block;width:100%;height:100%}.cg:active{transform:translateY(2px)}.cg:focus-visible{outline:4px solid #fff;outline-offset:2px}
+header .ic{width:52px;padding:0;display:grid;place-items:center}header svg{width:26px;height:26px;display:block}
 header .rt{display:flex;align-items:center;gap:5px;padding-left:9px}header .rt svg{width:20px;height:20px}header .rt+h1{font-size:27px;text-align:right}
 body:not(.acc) header{position:sticky;top:0;background:var(--fond)}
 .lg{display:inline-flex;white-space:nowrap}.lg i{font-style:normal;display:inline-block;color:#ff7b6b;-webkit-text-stroke:.16em var(--trait);paint-order:stroke fill;transform:rotate(-7deg);margin-right:.035em}

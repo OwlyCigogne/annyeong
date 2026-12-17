@@ -32,3 +32,5 @@ Si un fichier manque, l'application essaie la voix coréenne de l'appareil. S'il
 ## Polices
 
 Lilita One, Jua, Noto Sans KR et Rubik, chargées depuis Google Fonts (licence SIL Open Font).
+
+L’image de partage `partage.png` (1200 × 630) se refait en ouvrant `outils/partage.html` avec le serveur d’essai et en photographiant la page à cette taille.
